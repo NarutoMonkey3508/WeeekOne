@@ -49,4 +49,6 @@ The 6 scene pictures in `launch-ad-v2/scenes/` were made with Higgsfield (Z Imag
 
 To re-render: `node launch-ad-v2/composite_phone.py` (only if the listing changed), then `AD=launch-ad-v2 node render.js`. Voice lines: edit `launch-ad-v2/voice/script.json`, then `python voice.py <kokoro folder> launch-ad-v2`.
 
+**Background music:** an original luxury-lounge track made for this ad (`launch-ad-v2/music/make_music.py` → `music.wav`): lush jazzy chords (Fmaj9, Em9, Dm9, Cmaj9) at 96 BPM, warm electric piano, soft bass and a light beat, with a whoosh at each scene change and a calm ending on the logo. It's synthesised from scratch, so there are no music rights to worry about. The music is mixed about 12–19 dB under the voice and dips further whenever the voice speaks. To change it, edit the script, run it with Python (needs numpy and soundfile), then `AD=launch-ad-v2 node render.js --encode-only` to redo only the sound and encoding.
+
 When you post it, turn on the platform's "AI-generated" label: the people in the scenes are AI pictures, not real clients.
