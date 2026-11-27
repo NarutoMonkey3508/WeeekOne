@@ -53,17 +53,16 @@ python3 -m http.server 8000
 
 Test on 3 phones in both light and dark mode: every button, plus the copy-email button.
 
-## Turning on the AI idea assistant
+## Turning on the AI idea assistant (Google Gemini)
 
-The assistant page works without any setup: until the AI is switched on, it says so and points visitors to the quick picks under the chat. To switch the AI on:
+The assistant page works without any setup: until a key is added, it says so and points visitors to the quick picks under the chat. It uses Google Gemini through `netlify/functions/idea-chat.mjs`.
 
-1. **Deploy from GitHub, not by dragging a folder.** Drag-and-drop deploys can't run the server function. In Netlify: **Add new site → Import an existing project → GitHub → WeeekOne**, pick your branch, and leave the build settings as they are (they come from `netlify.toml`).
-2. **Get an Anthropic API key (with a parent).** API accounts are for adults. A parent signs up at console.anthropic.com, adds a small amount of credit, and creates an API key.
-3. **Set a monthly spend limit** in the Anthropic Console, for example $10, so the bill can't surprise you.
-4. **Add the key to Netlify:** Site configuration → Environment variables → add `ANTHROPIC_API_KEY` with the key as its value. Never put the key in the code or on the page.
-5. **Redeploy** (Deploys → Trigger deploy). The assistant now replies.
+1. **Deploy from GitHub, not by dragging a folder.** Drag-and-drop deploys can't run the server function. In Netlify: **Add new site → Import an existing project → GitHub → WeeekOne**, pick your branch, and keep the build settings (they come from `netlify.toml`).
+2. **Make a Gemini API key** at **aistudio.google.com/apikey** (Google may require you to be 18, so a parent may need to create it).
+3. **Add it to Netlify:** Site configuration → Environment variables → **Add a variable** → key `GEMINI_API_KEY`, value = your key. Never put the key in the code, on the page or in a chat.
+4. **Redeploy:** Deploys → **Trigger deploy → Deploy site**. Then open `/idea-assistant.html` on your live site and send a message.
 
-**What it costs:** the assistant uses Claude Opus 5.5 ($4 per million input tokens, $20 per million output tokens). A full chat of about 5 replies is roughly 10 to 20 cents. Each reply is capped in length and each chat is limited to about 12 back-and-forths, so one visitor can't run up a big bill. A cheaper model can be swapped in by changing `MODEL` in `netlify/functions/idea-chat.mjs`.
+**Cost and limits:** it uses `gemini-flash-lite-latest`, Google's cheapest fast model. On Gemini's free tier there's no charge, but there are per-minute and daily limits; when they run out, visitors are pointed to the quick picks until the limit resets. On the free tier Google may use the chats to improve its products, which the page tells visitors. To use a different model, add a `GEMINI_MODEL` environment variable in Netlify. Each chat is limited to about 12 back-and-forths and each reply to about 1,000 tokens, so one visitor can't use up the limit.
 
 **To change how it talks**, edit the `SYSTEM` instructions in `netlify/functions/idea-chat.mjs`.
 

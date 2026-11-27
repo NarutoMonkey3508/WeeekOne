@@ -299,7 +299,7 @@
         </form>
       </div>
       <div class="chat-foot">
-        <p>The assistant is AI and can make mistakes. Ideas are starting points, not promises, so check your local rules. Please don't share private details like your address or passwords.</p>
+        <p>The assistant is AI (Google Gemini) and can make mistakes. Ideas are starting points, not promises, so check your local rules. Your messages are sent to Google to get a reply and may be used to improve Google's products, so please don't share private details like your address or passwords.</p>
         <a class="btn" href="#" id="send-idea" data-idea-send>Send my idea to WeeekOne</a>
       </div>
     </div>
@@ -722,7 +722,7 @@
     }
     history.pop(); // the message didn't go through, so it isn't part of the conversation
     const err = data && data.error;
-    if (err === "busy") addMsg("note", "Lots of people are chatting right now. Please try again in a minute.");
+    if (err === "busy") addMsg("note", 'The assistant has reached its limit for now. Try again later, or use the <a href="#quick-picks">quick picks</a> below.');
     else if (err === "too_long_or_invalid") addMsg("note", "That was a bit long for me. Try a shorter message, or tap <strong>New chat</strong>.");
     else addMsg("note", 'The AI assistant isn\'t switched on yet. In the meantime, try the <a href="#quick-picks">quick picks</a> below, or <a href="index.html#ideas">tell me your idea</a> directly.');
   }

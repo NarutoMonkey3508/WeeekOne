@@ -1,16 +1,17 @@
-// WeeekOne idea assistant: a Netlify Function that talks to Claude.
-// The browser sends the chat so far; this adds the instructions, calls Claude and
+// WeeekOne idea assistant: a Netlify Function that talks to Google Gemini.
+// The browser sends the chat so far; this adds the instructions, calls Gemini and
 // returns the reply. The API key lives in Netlify's environment variables
-// (ANTHROPIC_API_KEY) and never reaches the browser.
-import Anthropic from "@anthropic-ai/sdk";
+// (GEMINI_API_KEY) and never reaches the browser.
+import { GoogleGenAI, ApiError } from "@google/genai";
 
-const MODEL = "claude-opus-5-5";
+// Google's alias for its newest cheap, fast model. Set GEMINI_MODEL in Netlify to pick another.
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 
 // Limits that keep a public page from running up the bill.
 const MAX_MESSAGES = 24;          // about 12 back-and-forths per chat
 const MAX_CHARS_PER_MESSAGE = 1500;
 const MAX_TOTAL_CHARS = 16000;
-const MAX_TOKENS = 4000;          // per reply (includes the model's thinking)
+const MAX_TOKENS = 1024;          // per reply
 
 const SYSTEM = `You are the idea assistant on the WeeekOne website.
 
@@ -62,44 +63,41 @@ function allowedOrigin(req) {
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
   if (!allowedOrigin(req)) return json(403, { error: "forbidden" });
-  if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: "not_configured" });
+  if (!process.env.GEMINI_API_KEY) return json(503, { error: "not_configured" });
 
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "bad_request" }); }
   const messages = cleanMessages(body && body.messages);
   if (!messages) return json(400, { error: "too_long_or_invalid" });
 
-  const client = new Anthropic();
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   try {
-    const response = await client.beta.messages.create({
+    const response = await ai.models.generateContent({
       model: MODEL,
-      max_tokens: MAX_TOKENS,
-      system: SYSTEM,
-      output_config: { effort: "low" }, // chat: quick replies, lower cost
-      // If a safety check declines a reply, the API retries on a suitable fallback model.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      messages,
+      // Gemini calls the assistant's turns "model"
+      contents: messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+      config: { systemInstruction: SYSTEM, maxOutputTokens: MAX_TOKENS, temperature: 0.8 },
     });
 
-    if (response.stop_reason === "refusal") {
+    const finish = response.candidates?.[0]?.finishReason;
+    const blocked = response.promptFeedback?.blockReason || ["SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII"].includes(finish);
+    const text = (response.text || "").trim();
+    if (blocked || !text) {
+      if (!blocked) console.error("Idea assistant: empty reply, finishReason:", finish);
       return json(200, { reply: "I can't help with that one. Let's get back to finding a business idea that fits you. What do you enjoy doing?" });
     }
-    const text = response.content.filter(b => b.type === "text").map(b => b.text).join("\n").trim();
-    if (!text) return json(502, { error: "empty_reply" });
-    return json(200, { reply: text, cut_off: response.stop_reason === "max_tokens" });
+    return json(200, { reply: text, cut_off: finish === "MAX_TOKENS" });
   } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
-      console.error("Idea assistant: API key problem:", error.message);
-      return json(503, { error: "not_configured" });
-    }
-    if (error instanceof Anthropic.RateLimitError) return json(429, { error: "busy" });
-    if (error instanceof Anthropic.BadRequestError) {
-      console.error("Idea assistant: bad request:", error.message);
-      return json(400, { error: "bad_request" });
-    }
-    if (error instanceof Anthropic.APIError) {
-      console.error(`Idea assistant: API error ${error.status}:`, error.message);
+    if (error instanceof ApiError) {
+      // 429: too many chats at once, or the free daily limit is used up
+      if (error.status === 429) return json(429, { error: "busy" });
+      // A wrong or missing key comes back as 400 "API key not valid", or 401/403
+      if (error.status === 401 || error.status === 403 || (error.status === 400 && /api key/i.test(error.message))) {
+        console.error("Idea assistant: API key problem:", error.message);
+        return json(503, { error: "not_configured" });
+      }
+      if (error.status === 400) { console.error("Idea assistant: bad request:", error.message); return json(400, { error: "bad_request" }); }
+      console.error(`Idea assistant: Gemini error ${error.status}:`, error.message);
       return json(502, { error: "upstream" });
     }
     console.error("Idea assistant: unexpected error:", error);
