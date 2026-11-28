@@ -4,8 +4,10 @@
 // (GEMINI_API_KEY) and never reaches the browser.
 import { GoogleGenAI, ApiError } from "@google/genai";
 
-// Google's alias for its newest cheap, fast model. Set GEMINI_MODEL in Netlify to pick another.
-const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+// Models to try, in order. If Google says a model isn't available for this key (404),
+// the next one is tried. Set GEMINI_MODEL in Netlify to put your own choice first.
+const MODELS = [process.env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest",
+  "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
 
 // Limits that keep a public page from running up the bill.
 const MAX_MESSAGES = 24;          // about 12 back-and-forths per chat
@@ -72,12 +74,23 @@ export default async (req) => {
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   try {
-    const response = await ai.models.generateContent({
-      model: MODEL,
-      // Gemini calls the assistant's turns "model"
-      contents: messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-      config: { systemInstruction: SYSTEM, maxOutputTokens: MAX_TOKENS, temperature: 0.8 },
-    });
+    // Gemini calls the assistant's turns "model"
+    const contents = messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+    let response, lastError;
+    for (const model of MODELS) {
+      try {
+        response = await ai.models.generateContent({
+          model, contents,
+          config: { systemInstruction: SYSTEM, maxOutputTokens: MAX_TOKENS, temperature: 0.8 },
+        });
+        break;
+      } catch (e) {
+        lastError = e;
+        if (e instanceof ApiError && e.status === 404) { console.error(`Idea assistant: model ${model} not available, trying the next one`); continue; }
+        throw e;
+      }
+    }
+    if (!response) throw lastError;
 
     const finish = response.candidates?.[0]?.finishReason;
     const blocked = response.promptFeedback?.blockReason || ["SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII"].includes(finish);
@@ -98,10 +111,10 @@ export default async (req) => {
       }
       if (error.status === 400) { console.error("Idea assistant: bad request:", error.message); return json(400, { error: "bad_request" }); }
       console.error(`Idea assistant: Gemini error ${error.status}:`, error.message);
-      return json(502, { error: "upstream" });
+      return json(502, { error: "upstream", status: error.status });
     }
     console.error("Idea assistant: unexpected error:", error);
-    return json(500, { error: "server" });
+    return json(500, { error: "server", detail: String(error && error.message || error).slice(0, 200) });
   }
 };
 
