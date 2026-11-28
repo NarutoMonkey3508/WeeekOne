@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Reel covers (1080x1920). make-covers.cjs renders one picture per ?v= option.
+     All text sits inside the middle 1080x1440 area, which is what Instagram's profile grid shows. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; }
+  .bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .shade { position: absolute; inset: 0; }
+  .safe { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; }   /* profile-grid area */
+  .logo { position: absolute; left: 50%; transform: translateX(-50%); width: 430px; }
+  h1 { position: absolute; left: 60px; right: 60px; margin: 0; text-align: center; color: #fff;
+       font: 800 132px/0.96 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; text-shadow: 0 8px 50px rgba(2,7,10,.6); }
+  h1 .o { color: #FC734D; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
+          background: #FC734D; color: #02070A; font: 800 64px/1 "Figtree"; padding: 30px 50px; border-radius: 999px;
+          box-shadow: 0 0 0 8px #fff, 0 24px 60px -10px rgba(0,0,0,.6); }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font: 800 48px/1.25 "Figtree"; text-shadow: 0 4px 24px rgba(2,7,10,.85); }
+  .sub span { color: #FFB59E; }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="shade" id="shade"></div>
+<div class="safe">
+  <img class="logo" id="logo" src="../../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <h1 id="h1">Your business<br>online in<br><span class="o">1 week</span></h1>
+  <div class="pill" id="pill">FREE demo first</div>
+  <div id="tag" style="display:none;position:absolute;right:130px;top:700px;background:rgba(255,255,255,.95);color:#02070A;font:800 26px/1 Figtree;letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35)">Example listing</div>
+  <div class="sub" id="sub">Website · Google Maps · Instagram<br><span>From $75</span></div>
+</div>
+<script>
+  const v = new URLSearchParams(location.search).get('v') || 'open';
+  const $ = id => document.getElementById(id);
+  if (v === 'open') {
+    // OPEN-sign photo: sign glowing at the top, words below it over a dark fade
+    $('bg').style.backgroundImage = 'url(../scenes/scene4.png)';
+    $('bg').style.backgroundPosition = '50% 0%';
+    $('bg').style.transform = 'translateY(230px)';
+    $('shade').style.background = 'linear-gradient(180deg, rgba(2,7,10,1) 0%, rgba(2,7,10,.55) 13%, rgba(2,7,10,0) 22%, rgba(2,7,10,0) 40%, rgba(2,7,10,.82) 52%, rgba(2,7,10,.92) 100%)';
+    Object.assign($('logo').style, { top: '20px', width: '380px' });
+    Object.assign($('h1').style, { top: '660px', fontSize: '124px' });
+    Object.assign($('pill').style, { top: '1075px' });
+    Object.assign($('sub').style, { top: '1250px' });
+  } else {
+    // Phone with the example listing: text above and below the phone
+    $('bg').style.backgroundImage = 'url(../scenes/scene2-listing.png)';
+    $('bg').style.backgroundPosition = '50% 40%';
+    $('bg').style.transform = 'scale(.8) translateY(470px)';
+    $('shade').style.background = 'linear-gradient(180deg, rgba(2,7,10,.95) 0%, rgba(2,7,10,.6) 30%, rgba(2,7,10,0) 45%, rgba(2,7,10,0) 75%, rgba(2,7,10,.8) 100%)';
+    Object.assign($('logo').style, { top: '30px' });
+    Object.assign($('h1').style, { top: '150px', fontSize: '118px' });
+    Object.assign($('pill').style, { top: '1310px' });
+    Object.assign($('sub').style, { top: '-200px', display: 'none' });
+    $('tag').style.display = 'block';
+  }
+</script>
+</body>
+</html>
