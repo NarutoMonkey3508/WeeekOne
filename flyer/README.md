@@ -2,7 +2,7 @@
 
 `weeekone-flyer.pdf` is ready to print on US Letter (8.5 × 11 in). `weeekone-flyer.png` is for sharing online.
 
-The QR code currently goes to Instagram (@weeek.one). When the website is live, point it at the site:
+The QR code goes to https://weeekone.netlify.app/#business (the business page). To change it:
 
 ```sh
 cd flyer && npm install   # once
