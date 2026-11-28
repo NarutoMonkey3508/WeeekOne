@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- WeeekOne printable flyer, US Letter (8.5 x 11 in). Rendered to PDF and PNG by make-flyer.cjs,
+     which fills in the QR code (#qr) and the link text (#qr-url). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  html, body { margin: 0; }
+  body { width: 8.5in; height: 11in; font-family: "Figtree", sans-serif; color: #02070A; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 8.5in; height: 11in; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* Top band: the one dark, colourful area (keeps ink use low) */
+  .top { position: relative; padding: .45in .6in .36in; box-sizing: border-box; color: #fff; overflow: hidden;
+    background: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(2,151,222,.85), transparent 65%),
+                radial-gradient(ellipse 60% 70% at 0% 100%, rgba(252,115,77,.75), transparent 65%), #02070A; }
+  .logo { height: .62in; display: block; margin-left: -.1in; }
+  h1 { font: 800 .7in/0.98 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; margin: .26in 0 .16in; }
+  h1 .o { color: #FC734D; }
+  .sub { font: 600 .2in/1.4 "Figtree"; color: #D8E4EA; max-width: 5.2in; margin: 0; }
+  .sign { position: absolute; right: .55in; top: .5in; transform: rotate(6deg); background: #FC734D; color: #02070A; border-radius: .14in;
+    padding: .08in .2in .12in; text-align: center; box-shadow: 0 0 0 .04in #fff inset, 0 0 0 .065in #FC734D inset; }
+  .sign small { display: block; font: 800 .12in/1 "Figtree"; letter-spacing: .08em; text-transform: uppercase; }
+  .sign b { display: block; font: 800 .5in/1 "Bricolage Grotesque"; letter-spacing: .04em; }
+
+  .body { padding: .3in .6in 0; display: grid; grid-template-columns: 1fr 2.55in; gap: .45in; }
+  h2 { font: 800 .3in/1.1 "Bricolage Grotesque"; margin: 0 0 .16in; letter-spacing: -.01em; }
+  ul { list-style: none; padding: 0; margin: 0 0 .2in; display: grid; gap: .1in; }
+  li { display: flex; gap: .12in; align-items: baseline; font: 600 .19in/1.35 "Figtree"; }
+  li i { flex: none; width: .17in; height: .17in; border-radius: 50%; background: #FC734D; display: inline-block; transform: translateY(.02in); }
+  .steps { display: grid; gap: .08in; margin-bottom: .2in; }
+  .step { display: flex; gap: .14in; align-items: center; font: 600 .17in/1.3 "Figtree"; }
+  .step b { flex: none; width: .34in; height: .34in; border-radius: .09in; background: #02070A; color: #fff; display: grid; place-items: center; font: 800 .17in/1 "Bricolage Grotesque"; }
+  .price { display: flex; align-items: baseline; gap: .16in; }
+  .price b { font: 800 .44in/1 "Bricolage Grotesque"; letter-spacing: -.02em; white-space: nowrap; }
+  .price span { font: 600 .17in/1.3 "Figtree"; color: #46545E; }
+
+  .qrbox { border: .03in solid #02070A; border-radius: .22in; padding: .22in .2in .2in; text-align: center; align-self: start; }
+  .qrbox .label { font: 800 .23in/1.15 "Bricolage Grotesque"; margin-bottom: .12in; }
+  .qrbox .label span { color: #E9603A; }
+  #qr { width: 2.05in; height: 2.05in; display: block; margin: 0 auto; image-rendering: pixelated; }
+  #qr-url { margin-top: .1in; font: 700 .13in/1.3 "Figtree"; color: #46545E; word-break: break-all; }
+
+  .free { margin: .24in .6in .22in; border-radius: .2in; background: #FFF1EC; padding: .2in .26in; display: flex; gap: .2in; align-items: center; }
+  .free b { font: 800 .26in/1.1 "Bricolage Grotesque"; }
+  .free p { margin: 0; font: 600 .16in/1.4 "Figtree"; color: #46545E; }
+
+  .foot { margin: auto .6in .4in; display: flex; justify-content: space-between; align-items: flex-end; gap: .3in;
+    border-top: .02in solid #D9E1E7; padding-top: .18in; font: 700 .17in/1.4 "Figtree"; }
+  .foot .muted { font: 600 .13in/1.4 "Figtree"; color: #46545E; text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="top">
+    <img class="logo" src="../assets/logo/weeekone-logo-dark.svg" alt="WeeekOne">
+    <div class="sign"><small>Come in, we're</small><b>OPEN</b></div>
+    <h1>Your business,<br>open online in<br><span class="o">one week.</span></h1>
+    <p class="sub">I set up your website, Google Maps listing and Instagram for you. You don't touch any of the tech.</p>
+  </section>
+
+  <section class="body">
+    <div>
+      <h2>What you get</h2>
+      <ul>
+        <li><i></i>A website that looks great on phones</li>
+        <li><i></i>Your Google Maps listing, set up or fixed</li>
+        <li><i></i>Instagram, set up with your first posts</li>
+        <li><i></i>A logo and a menu or price list</li>
+      </ul>
+      <div class="steps">
+        <div class="step"><b>1</b>Send me a few details</div>
+        <div class="step"><b>2</b>See a free demo of your site in 3 days</div>
+        <div class="step"><b>3</b>Love it? Go live in about a week</div>
+      </div>
+      <div class="price"><b>From $75</b><span>Prices shown upfront. No hidden fees.</span></div>
+    </div>
+    <div class="qrbox">
+      <div class="label">Scan for your<br><span>free demo</span></div>
+      <img id="qr" alt="QR code">
+      <div id="qr-url"></div>
+    </div>
+  </section>
+
+  <div class="free">
+    <div><b>Free demo first.</b></div>
+    <p>No card, no commitment. You only pay if you love it.</p>
+  </div>
+
+  <footer class="foot">
+    <div>weeekone@gmail.com<br>Instagram @weeek.one</div>
+    <div class="muted">A student-run studio.<br>A parent handles invoices and agreements.</div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "weeekone-flyer",
+  "private": true,
+  "description": "Printable WeeekOne flyer with a QR code (rendered with Playwright)",
+  "dependencies": { "qrcode": "1.5.4", "jsqr": "1.4.0", "pngjs": "7.0.0" }
+}
