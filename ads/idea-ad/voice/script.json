@@ -1,0 +1,12 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    { "id": "hook",  "text": "Got a business idea, but no clue where to start?" },
+    { "id": "week",  "text": "Week One turns your idea into something real, in about a week." },
+    { "id": "what",  "text": "You get name ideas, a logo, a landing page with a waitlist, and a short brand guide." },
+    { "id": "test",  "text": "Then you find out if real people want it, before you spend money building it." },
+    { "id": "price", "text": "Your idea stays yours. One clear price: four hundred dollars." },
+    { "id": "end",   "text": "Tell me your idea today. Tap the link in my bio." }
+  ]
+}

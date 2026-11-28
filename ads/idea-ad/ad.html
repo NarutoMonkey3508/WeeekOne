@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- WeeekOne Idea Launch ad: about 26 s, 9:16 (1080x1920). Rendered by ../render.js (AD=idea-ad).
+     All scenes are drawn here (no photos). Example names and pages are made up and labelled. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne Idea Launch ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; opacity: .05; background: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 18px); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .h { position: absolute; left: 70px; right: 70px; text-align: center; font: 800 116px/1.0 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+  .h .w { display: inline-block; opacity: 0; }
+  .o { color: #FC734D; } .b { color: #5CC3FF; }
+  .s { position: absolute; left: 80px; right: 80px; text-align: center; font: 700 50px/1.3 "Figtree"; color: #DCE8EE; opacity: 0; }
+  .hl { position: relative; display: inline-block; padding: 0 18px; margin: 0 -6px; }
+  .hl::before { content: ""; position: absolute; inset: 8px 0 2px; border-radius: 18px; background: #FC734D; transform: scaleX(var(--k, 0)); transform-origin: 0 50%; z-index: -1; }
+  .tag { position: absolute; font: 800 28px/1 "Figtree"; letter-spacing: .12em; text-transform: uppercase; color: #02070A; background: rgba(255,255,255,.92); padding: 14px 22px; border-radius: 999px; opacity: 0; }
+  .sweep { position: absolute; top: -10%; height: 120%; width: 70%; left: 0; opacity: 0; mix-blend-mode: screen; z-index: 50; filter: blur(18px);
+    background: linear-gradient(100deg, transparent 0%, rgba(252,115,77,.75) 42%, rgba(2,151,222,.75) 62%, transparent 85%); }
+
+  /* 1: idea notes + lightbulb */
+  .note { position: absolute; width: 330px; padding: 34px 30px; border-radius: 14px; color: #2A2012; font: 800 44px/1.15 "Figtree"; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); opacity: 0; }
+  .bulb { position: absolute; left: 50%; top: 760px; width: 380px; height: 380px; margin-left: -190px; opacity: 0; }
+
+  /* 3: deliverable cards */
+  .card { position: absolute; width: 440px; border-radius: 34px; background: rgba(13,24,31,.92); border: 2px solid rgba(255,255,255,.12); padding: 34px; box-sizing: border-box; opacity: 0; box-shadow: 0 30px 70px -20px rgba(0,0,0,.65); }
+  .card .lbl { font: 800 26px/1 "Figtree"; letter-spacing: .14em; text-transform: uppercase; color: #8FB9CF; margin-bottom: 22px; }
+  .name { font: 800 44px/1.15 "Bricolage Grotesque"; padding: 12px 0; border-bottom: 2px dashed rgba(255,255,255,.12); display: flex; justify-content: space-between; align-items: center; }
+  .name i { font-style: normal; color: #4CC584; font-size: 40px; }
+  .badge { width: 210px; height: 210px; margin: 6px auto 0; border-radius: 50%; background: #2B3A67; display: grid; place-items: center; box-shadow: 0 0 0 10px #F2A541; }
+  .badge b { font: 800 40px/1 "Bricolage Grotesque"; color: #F7EFE2; text-align: center; }
+  .badge small { display: block; font: 800 20px/1 "Figtree"; letter-spacing: .2em; color: #F2A541; margin-top: 8px; }
+  .sw { display: flex; gap: 18px; margin-bottom: 22px; } .sw i { width: 78px; height: 78px; border-radius: 50%; display: block; border: 3px solid rgba(255,255,255,.2); }
+  .type { display: flex; align-items: baseline; gap: 22px; } .type b { font: 800 96px/1 "Bricolage Grotesque"; } .type span { font: 700 30px/1.3 "Figtree"; color: #B9CBD6; }
+
+  /* phone with example waitlist page */
+  .phone { position: absolute; width: 460px; height: 940px; border-radius: 64px; background: #0B1014; padding: 16px; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(255,255,255,.08), 0 40px 90px -20px rgba(0,0,0,.7); opacity: 0; }
+  .scr { width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #F7EFE2; color: #2B3A67; padding: 70px 34px 0; box-sizing: border-box; position: relative; }
+  .scr .isl { position: absolute; left: 50%; top: 18px; width: 120px; height: 34px; margin-left: -60px; background: #0B1014; border-radius: 20px; }
+  .lp-brand { display: flex; align-items: center; gap: 12px; font: 800 30px/1 "Figtree"; } .lp-brand i { width: 40px; height: 40px; border-radius: 12px; background: #F2A541; display: block; }
+  .lp-tag { display: inline-block; margin-top: 40px; background: #2B3A67; color: #F7EFE2; font: 800 20px/1 "Figtree"; letter-spacing: .1em; text-transform: uppercase; padding: 12px 18px; border-radius: 999px; }
+  .lp-h { font: 800 58px/1.02 "Bricolage Grotesque"; margin: 26px 0 20px; letter-spacing: -.02em; }
+  .lp-p { font: 600 26px/1.4 "Figtree"; color: #4B5880; }
+  .lp-field { margin-top: 34px; background: #fff; border: 3px solid #D9CDB8; border-radius: 22px; padding: 24px; font: 600 26px/1 "Figtree"; color: #8A8FA3; }
+  .lp-btn { margin-top: 16px; background: #2B3A67; color: #fff; text-align: center; font: 800 28px/1 "Figtree"; padding: 28px; border-radius: 22px; }
+  .toast { position: absolute; right: 60px; width: 480px; display: flex; gap: 20px; align-items: center; padding: 24px 28px; border-radius: 30px; background: rgba(255,255,255,.96); color: #02070A; box-shadow: 0 24px 50px -14px rgba(0,0,0,.6); opacity: 0; }
+  .toast i { flex: none; width: 70px; height: 70px; border-radius: 20px; background: #F2A541; display: grid; place-items: center; font: 800 34px/1 "Figtree"; font-style: normal; color: #2B3A67; }
+  .toast b { display: block; font: 800 32px/1.2 "Figtree"; } .toast span { font: 600 26px/1.2 "Figtree"; color: #46545E; }
+
+  /* 5: price */
+  .sticker { position: absolute; left: 50%; top: 700px; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FF9A7A, #FC734D 60%, #E5582F); color: #02070A; display: grid; place-items: center; text-align: center;
+    box-shadow: 0 0 0 16px rgba(255,255,255,.95), 0 0 120px rgba(252,115,77,.6); opacity: 0; }
+  .sticker small { display: block; font: 800 44px/1 "Figtree"; letter-spacing: .06em; text-transform: uppercase; }
+  .sticker b { display: block; font: 800 200px/1 "Bricolage Grotesque"; letter-spacing: -.04em; }
+
+  /* 6: end */
+  #logo { position: absolute; left: 50%; top: 560px; width: 860px; margin-left: -430px; opacity: 0; }
+  .cta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .pill { display: inline-block; font: 800 62px/1 "Figtree"; padding: 38px 64px; border-radius: 999px; background: #FC734D; color: #02070A; box-shadow: 0 0 60px rgba(252,115,77,.55); }
+  .handle { font: 800 54px/1.2 "Figtree"; } .url { font: 700 42px/1 "Figtree"; color: #B9CBD6; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="grain"></div>
+
+<!-- 1 hook -->
+<div class="scene" id="s1">
+  <div class="note" id="n1" style="left:70px;top:440px;background:#FFE08A">Snack box club?</div>
+  <div class="note" id="n2" style="right:70px;top:520px;background:#FFC3B0">Dog treat brand?</div>
+  <div class="note" id="n3" style="left:90px;top:1290px;background:#BFE6FF">Study app?</div>
+  <div class="note" id="n4" style="right:80px;top:1220px;background:#D9F2C4">Candle shop?</div>
+  <svg class="bulb" id="bulb" viewBox="0 0 24 24"><defs><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#FC734D"/></radialGradient></defs>
+    <path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.8.6 1.2 1.5 1.2 2.4h5.4c0-.9.4-1.8 1.2-2.4A6.5 6.5 0 0 0 12 2.5z" fill="url(#g)"/>
+    <rect x="9.3" y="17.6" width="5.4" height="1.6" rx=".8" fill="#DCE8EE"/><rect x="10" y="19.8" width="4" height="1.6" rx=".8" fill="#DCE8EE"/></svg>
+  <div class="h" id="t1" style="top:120px"><span class="w">Got</span> <span class="w">a</span> <span class="w">business</span> <span class="w o">idea?</span></div>
+  <div class="s" id="t1s" style="top:1600px">No clue where to start?</div>
+</div>
+
+<!-- 2 one week -->
+<div class="scene" id="s2">
+  <div class="h" id="t2" style="top:560px;font-size:150px"><span class="w">Idea</span> <span class="w">to</span> <span class="w">real</span><br><span class="w">in</span> <span class="w"><span class="hl" id="hl2">one week</span></span></div>
+  <div class="s" id="t2s" style="top:1080px">Name, logo, page and brand. Done for you.</div>
+</div>
+
+<!-- 3 what you get -->
+<div class="scene" id="s3">
+  <div class="h" id="t3" style="top:130px;font-size:100px"><span class="w">Everything</span> <span class="w">you</span> <span class="w o">get</span></div>
+  <div class="card" id="c1" style="left:70px;top:420px"><div class="lbl">Name ideas</div><div class="name">Snackbox Club <i>✓</i></div><div class="name" style="color:#B9CBD6">Crumble Co.</div><div class="name" style="color:#B9CBD6;border:0">Treat Drop</div></div>
+  <div class="card" id="c2" style="right:70px;top:420px"><div class="lbl">Logo</div><div class="badge"><div><b>Snackbox</b><small>CLUB</small></div></div></div>
+  <div class="phone" id="p3" style="left:70px;top:900px;width:440px;height:900px"><div class="scr"><div class="isl"></div>
+    <div class="lp-brand"><i></i>Snackbox Club</div><div class="lp-tag">Launching soon</div>
+    <div class="lp-h">Local snacks, at your door every month</div><div class="lp-field">you@email.com</div><div class="lp-btn">Join the waitlist</div></div></div>
+  <div class="card" id="c4" style="right:70px;top:1000px"><div class="lbl">Brand guide</div>
+    <div class="sw"><i style="background:#2B3A67"></i><i style="background:#F2A541"></i><i style="background:#F7EFE2"></i></div>
+    <div class="type"><b>Aa</b><span>Fonts, colours<br>and logo rules</span></div></div>
+  <div class="tag" id="tag3" style="left:50%;top:1830px;transform:translateX(-50%)">Example idea</div>
+</div>
+
+<!-- 4 test it -->
+<div class="scene" id="s4">
+  <div class="h" id="t4" style="top:130px;font-size:104px"><span class="w">See</span> <span class="w">who</span> <span class="w b">wants</span> <span class="w b">it</span></div>
+  <div class="phone" id="p4" style="left:90px;top:520px"><div class="scr"><div class="isl"></div>
+    <div class="lp-brand"><i></i>Snackbox Club</div><div class="lp-tag">Launching soon</div>
+    <div class="lp-h">Local snacks, at your door every month</div><div class="lp-p">Treats from bakers in your town. Join the waitlist and be first to hear.</div>
+    <div class="lp-field">you@email.com</div><div class="lp-btn">Join the waitlist</div></div></div>
+  <div class="toast" id="o1" style="top:640px"><i>S</i><div><b>New sign-up</b><span>Snackbox Club waitlist</span></div></div>
+  <div class="toast" id="o2" style="top:820px"><i>S</i><div><b>New sign-up</b><span>Snackbox Club waitlist</span></div></div>
+  <div class="toast" id="o3" style="top:1000px"><i>S</i><div><b>New sign-up</b><span>Snackbox Club waitlist</span></div></div>
+  <div class="s" id="t4s" style="top:1520px">before you spend money building it</div>
+  <div class="tag" id="tag4" style="left:50%;top:1700px;transform:translateX(-50%)">Example</div>
+</div>
+
+<!-- 5 price -->
+<div class="scene" id="s5">
+  <div class="h" id="t5" style="top:220px"><span class="w">Your</span> <span class="w">idea</span> <span class="w">stays</span> <span class="w o">yours</span></div>
+  <div class="sticker" id="st5"><div><small>One price</small><b>$400</b></div></div>
+  <div class="s" id="t5s" style="top:1350px">Talking it through first is free.</div>
+</div>
+
+<!-- 6 end -->
+<div class="scene" id="s6">
+  <img id="logo" src="../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <div class="cta" id="e1" style="top:880px"><div style="font:700 56px/1.3 Figtree">Launch your idea in one week.</div></div>
+  <div class="cta" id="e2" style="top:1060px"><span class="pill">Tell me your idea</span></div>
+  <div class="cta" id="e3" style="top:1290px"><span class="handle">Link in bio · @weeek.one</span></div>
+  <div class="cta" id="e4" style="top:1400px"><span class="url">weeekone.netlify.app</span></div>
+</div>
+<div class="sweep" id="sweep"></div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = p => 1 - Math.pow(1 - p, 4);
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+
+const ORDER = ['hook', 'week', 'what', 'test', 'price', 'end'];
+const SCENE = { hook: 's1', week: 's2', what: 's3', test: 's4', price: 's5', end: 's6' };
+const LEAD = .5, GAP = .45, TAIL = 2.6;
+let S = {}; window.VOICE_STARTS = {};
+async function buildTimeline() {
+  const d = await (await fetch('voice/durations.json')).json();
+  let cur = LEAD;
+  ORDER.forEach(id => { window.VOICE_STARTS[id] = cur; cur += d[id] + GAP; });
+  window.DURATION = cur - GAP + TAIL;
+  ORDER.forEach((id, i) => { S[id] = [i ? window.VOICE_STARTS[id] - .3 : 0, i < ORDER.length - 1 ? window.VOICE_STARTS[ORDER[i + 1]] - .3 : window.DURATION]; });
+}
+
+// background glow moves between scenes
+const GLOW = { hook: [30, 10, 70, 95], week: [50, 30, 50, 80], what: [80, 0, 20, 100], test: [20, 15, 80, 90], price: [50, 45, 50, 55], end: [50, 0, 50, 100] };
+function background(t) {
+  let a = GLOW.hook;
+  ORDER.forEach(id => { const g = GLOW[id], p = out(prog(t, S[id][0] - .3, S[id][0] + .5)); a = a.map((v, i) => lerp(v, g[i], p)); });
+  $('bg').style.background = `radial-gradient(ellipse 70% 45% at ${a[0]}% ${a[1]}%, rgba(2,151,222,.55), transparent 70%),
+    radial-gradient(ellipse 65% 40% at ${a[2]}% ${a[3]}%, rgba(252,115,77,.45), transparent 70%), #02070A`;
+}
+function scenes(t) {
+  ORDER.forEach((id, i) => {
+    const [a, b] = S[id], el = $(SCENE[id]);
+    const vis = t >= a - .15 && t < b + .35;
+    el.style.opacity = vis ? (i === 0 ? 1 : out(prog(t, a - .15, a + .3))) * (1 - prog(t, b, b + .35)) : 0;
+    const punch = i === 0 ? 0 : (1 - out(prog(t, a - .15, a + .5))) * .06;
+    el.style.transform = `scale(${1 + punch + prog(t, a, b) * .03})`;
+  });
+  let sw = 0, swp = 0;
+  ORDER.slice(1).forEach(id => { const c = S[id][0], q = prog(t, c - .35, c + .35); if (q > 0 && q < 1) { sw = Math.sin(q * Math.PI); swp = q; } });
+  $('sweep').style.opacity = sw; $('sweep').style.transform = `translateX(${lerp(-90, 190, swp)}%) skewX(-12deg)`;
+}
+function words(id, t, a, step = .09) {
+  $(id).querySelectorAll('.w').forEach((w, i) => {
+    const p = back(prog(t, a + i * step, a + i * step + .4));
+    w.style.opacity = clamp(p * 1.4); w.style.transform = `translateY(${(1 - p) * 60}px) scale(${.85 + .15 * clamp(p)})`;
+  });
+}
+function pop(id, t, a, from = 70, rot = 0) {
+  const el = $(id), p = back(prog(t, a, a + .5));
+  el.style.opacity = clamp(p * 1.5);
+  const base = el.style.getPropertyValue('--base') || '';
+  el.style.transform = `${base} translateY(${(1 - p) * from}px) scale(${.75 + .25 * clamp(p)}) rotate(${rot * (1 - clamp(p))}deg)`;
+}
+function fadeIn(id, t, a, rise = 30) { const el = $(id), p = out(prog(t, a, a + .45)); el.style.opacity = p; el.style.transform = (el.id.startsWith('tag') ? 'translateX(-50%) ' : '') + `translateY(${(1 - p) * rise}px)`; }
+
+window.renderFrame = (t) => {
+  background(t); scenes(t);
+  const V = window.VOICE_STARTS, D = id => S[id][1] - V[id];
+  // 1
+  words('t1', t, V.hook - .1);
+  [['n1', 0, -8], ['n2', .25, 7], ['n3', .5, 6], ['n4', .75, -6]].forEach(([id, d, r]) => {
+    const el = $(id); pop(id, t, V.hook + d, 90, r * 3);
+    el.style.transform += ` rotate(${r}deg) translateY(${Math.sin(t * 1.3 + d * 6) * 8}px)`;
+  });
+  const bp = back(prog(t, V.hook + .2, V.hook + .9)); $('bulb').style.opacity = clamp(bp * 1.4);
+  $('bulb').style.transform = `scale(${.6 + .4 * clamp(bp, 0, 1.1)})`;
+  $('bulb').style.filter = `drop-shadow(0 0 ${40 + 30 * Math.sin(t * 4)}px rgba(252,115,77,.8))`;
+  fadeIn('t1s', t, V.hook + 1.2);
+  // 2
+  words('t2', t, V.week - .1, .11);
+  $('hl2').style.setProperty('--k', out(prog(t, V.week + 1.6, V.week + 2.1)));
+  fadeIn('t2s', t, V.week + 1.9);
+  // 3: each item pops as it's said
+  words('t3', t, V.what - .15);
+  const W = d => V.what + D('what') * d;
+  pop('c1', t, W(.08), 80, -4); pop('c2', t, W(.27), 80, 4); pop('p3', t, W(.42), 120, -3); pop('c4', t, W(.72), 80, 3);
+  fadeIn('tag3', t, W(.5), 0);
+  // 4
+  words('t4', t, V.test - .1);
+  pop('p4', t, V.test - .2, 140);
+  ['o1', 'o2', 'o3'].forEach((id, i) => pop(id, t, V.test + .5 + i * .55, 60, 4));
+  fadeIn('t4s', t, V.test + 1.6); fadeIn('tag4', t, V.test + 1.0, 0);
+  // 5
+  words('t5', t, V.price - .1);
+  const sp = back(prog(t, V.price + 1.9, V.price + 2.5));
+  $('st5').style.opacity = clamp(sp * 1.5); $('st5').style.transform = `scale(${clamp(sp, 0, 1.2)}) rotate(${lerp(-25, -6, clamp(sp))}deg)`;
+  fadeIn('t5s', t, V.price + 2.6);
+  // 6
+  const lg = back(prog(t, S.end[0] + .1, S.end[0] + .7));
+  $('logo').style.opacity = clamp(lg * 1.4); $('logo').style.transform = `scale(${.8 + .2 * clamp(lg, 0, 1.1)})`;
+  [['e1', .5], ['e2', .8], ['e3', 1.5], ['e4', 1.8]].forEach(([id, d]) => fadeIn(id, t, S.end[0] + d));
+  $('e2').querySelector('.pill').style.transform = `scale(${1 + .03 * Math.sin(Math.max(0, t - S.end[0] - 1.2) * 5)})`;
+};
+
+window.ready = (async () => {
+  await buildTimeline();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.renderFrame(0);
+  return true;
+})();
+</script>
+</body>
+</html>

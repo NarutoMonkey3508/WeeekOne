@@ -52,3 +52,18 @@ To re-render: `node launch-ad-v2/composite_phone.py` (only if the listing change
 **Background music:** an original luxury-lounge track made for this ad (`launch-ad-v2/music/make_music.py` → `music.wav`): lush jazzy chords (Fmaj9, Em9, Dm9, Cmaj9) at 96 BPM, warm electric piano, soft bass and a light beat, with a whoosh at each scene change and a calm ending on the logo. It's synthesised from scratch, so there are no music rights to worry about. The music is mixed about 12–19 dB under the voice and dips further whenever the voice speaks. To change it, edit the script, run it with Python (needs numpy and soundfile), then `AD=launch-ad-v2 node render.js --encode-only` to redo only the sound and encoding.
 
 When you post it, turn on the platform's "AI-generated" label: the people in the scenes are AI pictures, not real clients.
+
+## Idea Launch ad (`idea-ad/`)
+
+`idea-ad/weeekone-idea-ad.mp4` (and `weeekone-idea-ad-phone.mp4`, a smaller copy that saves well to a phone's photo library): about 27 seconds, 9:16, with voice and the same kind of original lounge music. Every scene is drawn in `idea-ad/ad.html`, so there are no AI pictures. "Snackbox Club" is a made-up example and is labelled "Example" on screen.
+
+| Voiceover | On screen |
+| --- | --- |
+| "Got a business idea, but no clue where to start?" | Glowing lightbulb with idea sticky notes |
+| "Week One turns your idea into something real, in about a week." | "Idea to real in one week" |
+| "You get name ideas, a logo, a landing page with a waitlist, and a short brand guide." | Name ideas, logo, waitlist page and brand guide cards pop in as each is said |
+| "Then you find out if real people want it, before you spend money building it." | Waitlist page with "New sign-up" notifications (labelled "Example") |
+| "Your idea stays yours. One clear price: four hundred dollars." | $400 sticker |
+| "Tell me your idea today. Tap the link in my bio." | Logo, "Tell me your idea", @weeek.one, website |
+
+To re-render: `AD=idea-ad node render.js`. Voice: edit `idea-ad/voice/script.json`, then `python voice.py <kokoro folder> idea-ad`, then run `idea-ad/music/make_music.py` again so the music cuts line up.
