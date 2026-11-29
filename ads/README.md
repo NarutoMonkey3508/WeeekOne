@@ -67,3 +67,11 @@ When you post it, turn on the platform's "AI-generated" label: the people in the
 | "Tell me your idea today. Tap the link in my bio." | Logo, "Tell me your idea", @weeek.one, website |
 
 To re-render: `AD=idea-ad node render.js`. Voice: edit `idea-ad/voice/script.json`, then `python voice.py <kokoro folder> idea-ad`, then run `idea-ad/music/make_music.py` again so the music cuts line up.
+
+## Story ad (`story-ad/`)
+
+`story-ad/weeekone-story-ad.mp4` (and the smaller `-phone.mp4` copy): about 27 seconds, 9:16. A drawn cartoon story with bold word-by-word captions: an empty bakery at night, it can't be found on maps, the owner finds WeeekOne while scrolling, one week later it has a website, a Google Maps listing and Instagram, and customers start coming in, slowly and then faster. "Crumb & Co." and the other shop names are made up, and the busy scene says "Dramatization. Example story; results vary."
+
+The music (`story-ad/music/make_music.py`) is the same original lounge track, but it starts dark and quiet with no beat, and the bass and drums come in when the bakery gets online.
+
+To re-render: `AD=story-ad node render.js`. Voice: edit `story-ad/voice/script.json` (and the matching caption text in `TEXT` in `ad.html`), run `python voice.py <kokoro folder> story-ad`, then run the music script again.

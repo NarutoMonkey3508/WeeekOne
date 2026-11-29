@@ -1,0 +1,12 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    { "id": "empty",  "text": "This bakery makes the best bread in town. But nobody comes in." },
+    { "id": "why",    "text": "Why? Online, it doesn't exist. Search for a bakery nearby, and it's not there." },
+    { "id": "scroll", "text": "Then, scrolling late one night, the owner finds Week One." },
+    { "id": "week",   "text": "One week later: a website, a Google Maps listing, and Instagram." },
+    { "id": "busy",   "text": "And slowly, people start finding it. Then more. Then more." },
+    { "id": "end",    "text": "Get your business online in one week. Free demo first. Link in bio." }
+  ]
+}

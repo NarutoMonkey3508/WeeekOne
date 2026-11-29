@@ -1,0 +1,435 @@
+<!doctype html>
+<!-- WeeekOne story ad: about 27 s, 9:16 (1080x1920). Rendered by ../render.js (AD=story-ad).
+     A drawn cartoon story: an empty bakery, the owner finds WeeekOne, gets online, customers start coming.
+     "Crumb & Co." and the other shop names are made up. Marked as a dramatization on screen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne story ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; color: #fff; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  #bg { position: absolute; inset: 0; }
+  svg text { font-family: "Figtree", sans-serif; font-weight: 800; }
+
+  /* captions: one bold word at a time */
+  #cap { position: absolute; left: 0; right: 0; top: 120px; height: 200px; text-align: center; z-index: 40; }
+  #cap span { position: absolute; left: 0; right: 0; font: 800 128px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  #capB { -webkit-text-stroke: 26px #02070A; color: #02070A; }
+  #capF { color: #fff; }
+
+  .chip { position: absolute; left: 60px; top: 890px; padding: 22px 30px; border-radius: 26px; background: rgba(2,7,10,.82); border: 2px solid rgba(255,255,255,.15); font: 800 34px/1.1 "Figtree"; }
+  .chip small { display: block; font: 700 22px/1 "Figtree"; letter-spacing: .14em; text-transform: uppercase; color: #9DB3C0; margin-bottom: 10px; }
+  .chip b { font: 800 84px/1 "Bricolage Grotesque"; }
+  .note { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font: 700 26px/1 "Figtree"; color: rgba(255,255,255,.75); text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+
+  /* phones */
+  .phone { position: absolute; left: 190px; top: 380px; width: 700px; height: 1300px; border-radius: 90px; background: #0B1014; padding: 22px; box-sizing: border-box;
+           box-shadow: 0 0 0 3px rgba(255,255,255,.1), 0 50px 120px -20px rgba(0,0,0,.8); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 70px; overflow: hidden; }
+  .isl { position: absolute; left: 50%; top: 22px; width: 170px; height: 48px; margin-left: -85px; background: #0B1014; border-radius: 30px; z-index: 5; }
+  .status { position: absolute; left: 60px; top: 30px; font: 800 30px/1 "Figtree"; z-index: 5; }
+
+  /* search scene */
+  .search { position: absolute; left: 36px; right: 36px; top: 110px; height: 96px; border-radius: 48px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+            display: flex; align-items: center; padding: 0 36px; font: 700 36px/1 "Figtree"; color: #202124; gap: 22px; z-index: 3; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: #fff; border-radius: 44px 44px 0 0; color: #202124; padding: 26px 40px; box-sizing: border-box; box-shadow: 0 -10px 30px rgba(0,0,0,.15); }
+  .sheet .grab { width: 90px; height: 10px; border-radius: 5px; background: #D5D8DC; margin: 0 auto 22px; }
+  .res { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 2px solid #EEF0F2; font: 800 34px/1.2 "Figtree"; }
+  .res span { font: 700 28px/1 "Figtree"; color: #E37400; }
+  .res.miss { color: #C5221F; border: 0; opacity: 0; }
+
+  /* feed scene */
+  .post { position: absolute; left: 0; right: 0; height: 640px; padding: 24px 30px; box-sizing: border-box; }
+  .post .who { display: flex; align-items: center; gap: 18px; font: 800 30px/1 "Figtree"; color: #DCE3E8; margin-bottom: 20px; }
+  .post .who i { width: 64px; height: 64px; border-radius: 50%; display: block; }
+  .post .img { height: 520px; border-radius: 30px; }
+  .wk { background: #02070A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; border: 3px solid #FC734D;
+        background-image: radial-gradient(ellipse at 30% 10%, rgba(2,151,222,.5), transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(252,115,77,.45), transparent 60%); }
+  .wk img { width: 420px; }
+  .wk b { font: 800 60px/1.02 "Bricolage Grotesque"; color: #fff; padding: 0 30px; }
+  .wk b em { font-style: normal; color: #FC734D; }
+  .wk span { background: #FC734D; color: #02070A; font: 800 34px/1 "Figtree"; padding: 22px 38px; border-radius: 999px; }
+  .ripple { position: absolute; width: 60px; height: 60px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+  #heart { position: absolute; right: 40px; top: 760px; width: 150px; opacity: 0; }
+
+  /* week scene */
+  #day { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 800 54px/1 "Figtree"; letter-spacing: .14em; color: #9DB3C0; }
+  #day b { display: block; font: 800 230px/1 "Bricolage Grotesque"; letter-spacing: -.03em; color: #fff; margin-top: 10px; }
+  #day b em { font-style: normal; color: #FC734D; }
+  .card { position: absolute; border-radius: 36px; background: #fff; color: #202124; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); opacity: 0; }
+  .card .lbl { position: absolute; bottom: 18px; right: 18px; background: #02070A; color: #fff; font: 800 22px/1 "Figtree"; letter-spacing: .12em; padding: 10px 16px; border-radius: 999px; text-transform: uppercase; z-index: 2; }
+  .tag { position: absolute; left: 50%; top: 1790px; transform: translateX(-50%); font: 800 26px/1 "Figtree"; letter-spacing: .12em; text-transform: uppercase; color: #02070A; background: rgba(255,255,255,.92); padding: 14px 22px; border-radius: 999px; }
+
+  /* end */
+  #logo { position: absolute; left: 50%; top: 600px; width: 860px; margin-left: -430px; }
+  .cta { position: absolute; left: 0; right: 0; text-align: center; }
+  .pill { display: inline-block; font: 800 62px/1 "Figtree"; padding: 38px 64px; border-radius: 999px; background: #FC734D; color: #02070A; box-shadow: 0 0 60px rgba(252,115,77,.55); }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- SHOP (scene 1 at night, empty; scene 5 by day, busy) -->
+<div class="layer" id="shopL">
+<svg id="shop" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DFC0"/><stop offset="1" stop-color="#EFCFA6"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9875C"/><stop offset="1" stop-color="#8E623E"/></linearGradient>
+  </defs>
+  <rect width="1080" height="1300" fill="url(#wall)"/>
+  <rect y="1300" width="1080" height="620" fill="url(#floor)"/>
+  <g stroke="rgba(0,0,0,.08)" stroke-width="4">
+    <line x1="0" y1="1420" x2="1080" y2="1420"/><line x1="0" y1="1580" x2="1080" y2="1580"/><line x1="0" y1="1780" x2="1080" y2="1780"/>
+  </g>
+  <!-- window -->
+  <rect x="70" y="330" width="440" height="520" rx="18" fill="#6B4A33"/>
+  <g clip-path="inset(0)">
+    <rect x="92" y="352" width="396" height="476" fill="#14213A"/>
+    <rect id="sky" x="92" y="352" width="396" height="476" fill="#9AD4F5" opacity="0"/>
+    <circle id="moon" cx="410" cy="430" r="36" fill="#F4F1D0"/>
+    <circle id="sun" cx="410" cy="430" r="44" fill="#FFD25A" opacity="0"/>
+    <path d="M92 828 V650 h70 V600 h80 V680 h60 V560 h90 V700 h96 V828 z" fill="#0D1628" id="city"/>
+    <g id="cityLights" fill="#FFD98A"><rect x="110" y="680" width="16" height="22"/><rect x="262" y="600" width="16" height="22"/><rect x="368" y="610" width="16" height="22"/><rect x="420" y="740" width="16" height="22"/></g>
+  </g>
+  <rect x="284" y="352" width="12" height="476" fill="#6B4A33"/><rect x="92" y="584" width="396" height="12" fill="#6B4A33"/>
+  <!-- shop name on the wall -->
+  <text x="540" y="300" text-anchor="middle" font-size="44" fill="#8B4A2B" style="font-family:'Bricolage Grotesque';letter-spacing:.06em" display="none">CRUMB &amp; CO.</text>
+  <!-- clock -->
+  <g transform="translate(605 450)">
+    <circle r="78" fill="#fff" stroke="#6B4A33" stroke-width="12"/>
+    <line id="hourH" x1="0" y1="0" x2="0" y2="-40" stroke="#2B2B2B" stroke-width="10" stroke-linecap="round"/>
+    <line id="minH" x1="0" y1="0" x2="0" y2="-60" stroke="#2B2B2B" stroke-width="7" stroke-linecap="round"/>
+    <circle r="9" fill="#FC734D"/>
+  </g>
+  <!-- door -->
+  <rect x="700" y="370" width="300" height="930" rx="14" fill="#6B4A33"/>
+  <rect x="718" y="388" width="264" height="912" fill="#2A1C12"/>
+  <rect x="718" y="388" width="264" height="912" fill="#FFF3DB" id="doorLight" opacity="0"/>
+  <g id="door">
+    <rect x="718" y="388" width="264" height="912" fill="#A8693F"/>
+    <rect x="752" y="420" width="196" height="330" rx="10" fill="#14213A" id="doorGlass"/>
+    <rect x="752" y="800" width="196" height="200" rx="10" fill="#93592F"/>
+    <circle cx="950" cy="880" r="14" fill="#E8C27A"/>
+    <g id="sign" transform="translate(850 640)"><line x1="-50" y1="-150" x2="0" y2="-60" stroke="#E8C27A" stroke-width="4"/><line x1="50" y1="-150" x2="0" y2="-60" stroke="#E8C27A" stroke-width="4"/>
+      <rect x="-80" y="-60" width="160" height="70" rx="12" fill="#fff"/><text id="signT" y="-12" text-anchor="middle" font-size="40" fill="#C5221F">OPEN</text></g>
+  </g>
+  <!-- bell -->
+  <g id="bell" transform="translate(700 360)"><path d="M-18 0 Q-18 -30 0 -32 Q18 -30 18 0 Z" fill="#E8C27A"/><circle cy="6" r="6" fill="#E8C27A"/></g>
+  <!-- owner (behind the counter) -->
+  <g id="owner">
+    <path d="M390 1190 Q390 990 540 975 Q690 990 690 1190 Z" fill="#2B3A67"/>
+    <path d="M455 1190 L455 1010 Q540 1035 625 1010 L625 1190 Z" fill="#FC734D"/>
+    <rect x="515" y="935" width="50" height="60" rx="20" fill="#B97A50"/>
+    <g id="head">
+      <circle cx="540" cy="860" r="100" fill="#C68B5C"/>
+      <path d="M440 850 Q440 740 545 745 Q645 748 640 850 Q610 790 540 795 Q470 790 440 850 Z" fill="#2A1A12"/>
+      <path d="M455 770 Q540 690 625 770 L625 800 Q540 760 455 800 Z" fill="#fff"/>
+      <rect x="455" y="735" width="170" height="40" rx="20" fill="#fff"/>
+      <circle cx="505" cy="865" r="10" fill="#1A120D" id="eyeL"/><circle cx="575" cy="865" r="10" fill="#1A120D" id="eyeR"/>
+      <path id="browL" d="M485 835 L522 835" stroke="#2A1A12" stroke-width="8" stroke-linecap="round"/>
+      <path id="browR" d="M558 835 L595 835" stroke="#2A1A12" stroke-width="8" stroke-linecap="round"/>
+      <path id="mouth" d="M510 905 Q540 905 570 905" stroke="#5A2A1A" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="480" cy="895" r="16" fill="#E58A6A" opacity=".45" id="blushL"/><circle cx="600" cy="895" r="16" fill="#E58A6A" opacity=".45" id="blushR"/>
+    </g>
+  </g>
+  <!-- counter with bread -->
+  <rect x="110" y="1170" width="860" height="40" rx="12" fill="#EAD7BA"/>
+  <rect x="130" y="1210" width="820" height="300" fill="#9C5A33"/>
+  <rect x="170" y="1240" width="740" height="230" rx="16" fill="#F7EBD8" opacity=".9"/>
+  <g id="bread">
+    <ellipse cx="260" cy="1420" rx="72" ry="38" fill="#C9813F"/><path d="M215 1410 l18 -16 M250 1404 l18 -16 M285 1404 l18 -16" stroke="#E7B079" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="420" cy="1425" rx="60" ry="34" fill="#B5702F"/><ellipse cx="560" cy="1420" rx="70" ry="38" fill="#D6964F"/>
+    <path d="M520 1410 l14 -14 M555 1404 l14 -14 M590 1410 l14 -14" stroke="#F0C48E" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="710" cy="1425" rx="58" ry="32" fill="#C9813F"/><ellipse cx="840" cy="1420" rx="62" ry="36" fill="#B5702F"/>
+    <circle cx="330" cy="1320" r="34" fill="#E4A35B"/><circle cx="480" cy="1315" r="30" fill="#D0884A"/><circle cx="640" cy="1320" r="34" fill="#E4A35B"/><circle cx="790" cy="1315" r="30" fill="#D0884A"/>
+  </g>
+  <!-- tumbleweed (empty shop joke) -->
+  <g id="tumble"><circle r="60" fill="none" stroke="#9C7A4A" stroke-width="7"/><path d="M-50 -20 Q0 40 50 -25 M-40 30 Q0 -40 45 30 M-10 -55 Q20 0 -15 55 M20 -50 Q-25 5 25 52" stroke="#9C7A4A" stroke-width="6" fill="none"/></g>
+  <!-- customers get added here -->
+  <g id="crowd"></g>
+  <!-- dim overlay for the night -->
+  <rect id="night" width="1080" height="1920" fill="#061226" opacity=".5"/>
+</svg>
+<div class="chip" id="chip"><small>Customers today</small><b id="count">0</b></div>
+<div class="note" id="note">Dramatization. Example story; results vary.</div>
+</div>
+
+<!-- SCENE 2: search, the bakery isn't there -->
+<div class="layer" id="s2">
+  <div class="phone" id="ph2"><div class="scr" style="background:#E8EEE4">
+    <div class="isl"></div><div class="status" style="color:#202124">9:41</div>
+    <svg width="656" height="1256" viewBox="0 0 656 1256" style="position:absolute;inset:0">
+      <rect width="656" height="1256" fill="#E9EFE3"/>
+      <g stroke="#fff" stroke-width="34" fill="none"><path d="M-20 420 H700"/><path d="M-20 760 H700"/><path d="M180 0 V1256"/><path d="M470 0 V1256"/><path d="M-20 1000 L700 560"/></g>
+      <rect x="230" y="460" width="190" height="250" fill="#CFE5C3" rx="20"/>
+      <rect x="40" y="200" width="100" height="180" fill="#D6DEE6" rx="12"/><rect x="520" y="200" width="110" height="170" fill="#D6DEE6" rx="12"/>
+      <g id="pins"></g>
+      <g id="missing" opacity="0"><circle cx="320" cy="300" r="70" fill="none" stroke="#C5221F" stroke-width="6" stroke-dasharray="16 12"/><text x="320" y="324" text-anchor="middle" font-size="72" fill="#C5221F">?</text></g>
+    </svg>
+    <div class="search"><svg width="40" height="40" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#5F6368" stroke-width="2.6" fill="none"/><path d="M15 15l6 6" stroke="#5F6368" stroke-width="2.6" stroke-linecap="round"/></svg><span id="q"></span></div>
+    <div class="sheet" id="sheet"><div class="grab"></div>
+      <div class="res">Corner Café <span>★ 4.6</span></div>
+      <div class="res">Daily Bread <span>★ 4.5</span></div>
+      <div class="res">Sweet Spot <span>★ 4.4</span></div>
+      <div class="res miss" id="miss">Crumb &amp; Co. Bakery <span style="color:#C5221F">Not found</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SCENE 3: scrolling late at night, finds WeeekOne -->
+<div class="layer" id="s3">
+  <div class="phone" id="ph3"><div class="scr" style="background:#0E1418">
+    <div class="isl"></div><div class="status">11:48</div>
+    <div id="feed" style="position:absolute;left:0;right:0;top:110px"></div>
+    <div class="ripple" id="rip"></div>
+    <svg id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.2 1.7-2 3.1-3.2 5.3-3.2 3.7 0 5.9 3.7 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#FC734D"/></svg>
+  </div></div>
+</div>
+
+<!-- SCENE 4: one week later -->
+<div class="layer" id="s4">
+  <div id="day">DAY<b><span id="dn">1</span></b></div>
+  <!-- website -->
+  <div class="card" id="cWeb" style="left:60px;top:780px;width:600px;height:520px">
+    <div style="height:56px;background:#EDEFF1;display:flex;align-items:center;gap:12px;padding:0 22px"><i style="width:16px;height:16px;border-radius:50%;background:#FF6159;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#FFBD2E;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#28C941;display:block"></i><span style="margin-left:16px;background:#fff;border-radius:12px;padding:8px 18px;font:700 20px Figtree;color:#5F6368">crumbandco.ca</span></div>
+    <div style="height:464px;background:linear-gradient(135deg,#7A3F22,#C9813F);padding:50px 40px;box-sizing:border-box;color:#FFF3DB">
+      <div style="font:800 26px Figtree;letter-spacing:.14em">CRUMB &amp; CO.</div>
+      <div style="font:800 70px/1 'Bricolage Grotesque';margin:40px 0 24px">Fresh bread,<br>baked daily</div>
+      <div style="display:inline-block;background:#FFF3DB;color:#7A3F22;font:800 28px Figtree;padding:20px 30px;border-radius:999px">See the menu</div>
+    </div><div class="lbl">Website</div></div>
+  <!-- maps -->
+  <div class="card" id="cMap" style="right:60px;top:1060px;width:520px;height:450px">
+    <svg width="520" height="210" viewBox="0 0 520 210"><rect width="520" height="210" fill="#E9EFE3"/><g stroke="#fff" stroke-width="22"><path d="M0 120 H520"/><path d="M200 0 V210"/></g>
+      <path d="M300 40 c-26 0 -44 20 -44 44 c0 32 44 74 44 74 s44 -42 44 -74 c0 -24 -18 -44 -44 -44z" fill="#EA4335"/><circle cx="300" cy="84" r="16" fill="#fff"/></svg>
+    <div style="padding:26px 30px"><div style="font:800 38px Figtree">Crumb &amp; Co. Bakery</div><div style="font:700 26px Figtree;color:#5F6368;margin:10px 0 22px">Bakery · <span style="color:#188038">Open now</span></div>
+      <div style="display:flex;gap:14px"><span style="background:#0B57D0;color:#fff;font:800 24px Figtree;padding:14px 24px;border-radius:999px">Directions</span><span style="border:2px solid #C4C7C5;color:#0B57D0;font:800 24px Figtree;padding:12px 24px;border-radius:999px">Website</span></div></div>
+    <div class="lbl">Google Maps</div></div>
+  <!-- instagram -->
+  <div class="card" id="cIg" style="left:110px;top:1360px;width:500px;height:400px">
+    <div style="display:flex;align-items:center;gap:24px;padding:80px 30px 22px"><i style="width:110px;height:110px;border-radius:50%;display:block;background:linear-gradient(135deg,#7A3F22,#E4A35B);box-shadow:0 0 0 5px #fff,0 0 0 9px #E1306C"></i>
+      <div><div style="font:800 34px Figtree">@crumbandco</div><div style="font:700 24px Figtree;color:#5F6368;margin-top:8px">Bakery · Fresh daily</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px"><i style="height:150px;background:#C9813F;display:block"></i><i style="height:150px;background:#E4A35B;display:block"></i><i style="height:150px;background:#7A3F22;display:block"></i></div>
+    <div class="lbl">Instagram</div></div>
+  <div class="tag" id="tag4">Example business</div>
+</div>
+
+<!-- END -->
+<div class="layer" id="s6">
+  <img id="logo" src="../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <div class="cta" id="e1" style="top:920px"><div style="font:700 58px/1.3 Figtree">Your business online<br>in <span style="color:#FC734D">one week</span>.</div></div>
+  <div class="cta" id="e2" style="top:1170px"><span class="pill">Get a free demo</span></div>
+  <div class="cta" id="e3" style="top:1400px"><span style="font:800 54px/1.2 Figtree">Link in bio · @weeek.one</span></div>
+  <div class="cta" id="e4" style="top:1500px"><span style="font:700 42px/1 Figtree;color:#B9CBD6">weeekone.netlify.app</span></div>
+</div>
+
+<div id="cap"><span id="capB"></span><span id="capF"></span></div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = p => 1 - Math.pow(1 - p, 4);
+const inout = p => p < .5 ? 8 * p ** 4 : 1 - Math.pow(-2 * p + 2, 4) / 2;
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+
+const ORDER = ['empty', 'why', 'scroll', 'week', 'busy', 'end'];
+const TEXT = {
+  empty: 'This bakery makes the best bread in town. But nobody comes in.',
+  why: "Why? Online, it doesn't exist. Search for a bakery nearby, and it's not there.",
+  scroll: 'Then, scrolling late one night, the owner finds WeeekOne.',
+  week: 'One week later: a website, a Google Maps listing, and Instagram.',
+  busy: 'And slowly, people start finding it. Then more. Then more.',
+  end: 'Get your business online in one week. Free demo first. Link in bio.',
+};
+const HOT = new Set(['nobody', "doesn't", 'exist', 'not', 'WeeekOne', 'week', 'website', 'Google', 'Maps', 'Instagram', 'people', 'more', 'online', 'Free', 'demo']);
+const LEAD = .5, GAP = .45, TAIL = 2.6;
+let S = {}, V = {}, WORDS = [];
+async function buildTimeline() {
+  const d = await (await fetch('voice/durations.json')).json();
+  let cur = LEAD;
+  ORDER.forEach(id => { V[id] = cur; cur += d[id] + GAP; });
+  window.VOICE_STARTS = V;
+  window.DURATION = cur - GAP + TAIL;
+  ORDER.forEach((id, i) => { S[id] = [i ? V[id] - .3 : 0, i < ORDER.length - 1 ? V[ORDER[i + 1]] - .3 : window.DURATION]; });
+  // caption timing: spread each line's words over its voice clip, longer words and pauses get more time
+  ORDER.forEach(id => {
+    const ws = TEXT[id].split(' ');
+    const wt = ws.map(w => w.replace(/[^\w']/g, '').length + 2.5 + (/[.,:?]$/.test(w) ? 3 : 0));
+    const tot = wt.reduce((a, b) => a + b, 0), span = d[id] - .15;
+    let c = V[id] + .05;
+    ws.forEach((w, i) => { WORDS.push({ w: w.replace(/[.,:]$/, ''), a: c, b: c + span * wt[i] / tot }); c += span * wt[i] / tot; });
+  });
+}
+
+// people (seen from behind, waiting at the counter)
+const LOOKS = [['#3E7CB1', '#2A1A12', '#8D5A3B'], ['#4CAF7A', '#E3B23C', '#F1C9A5'], ['#8E5BC0', '#1C1C1C', '#C68B5C'], ['#E0565B', '#6B3E26', '#F1C9A5'],
+  ['#2D9CDB', '#B5651D', '#8D5A3B'], ['#F2A541', '#1C1C1C', '#C68B5C'], ['#6C8E3A', '#2A1A12', '#F1C9A5'], ['#D94F8A', '#6B3E26', '#8D5A3B'], ['#3D5A80', '#E3B23C', '#C68B5C']];
+const SPOTS = [[300, 1740, .8], [530, 1735, .8], [760, 1740, .8], [180, 1930, 1], [420, 1935, 1], [660, 1930, 1], [900, 1935, 1], [960, 1745, .8], [80, 1750, .8]];
+let ARRIVE = [];
+function makeCrowd() {
+  const g = $('crowd');
+  LOOKS.forEach(([shirt, hair, skin], i) => {
+    const p = document.createElementNS(NS, 'g');
+    p.innerHTML = `<path d="M-120 0 Q-125 -290 0 -300 Q125 -290 120 0 Z" fill="${shirt}"/><rect x="-28" y="-330" width="56" height="50" rx="20" fill="${skin}"/>
+      <circle cy="-400" r="82" fill="${skin}"/><path d="M-84 -395 Q-90 -490 0 -490 Q90 -490 84 -395 Q84 -360 70 -345 Q0 -330 -70 -345 Q-84 -360 -84 -395 Z" fill="${hair}"/>
+      <path d="M-120 -40 Q-140 -200 -95 -260" stroke="${shirt}" stroke-width="44" fill="none" stroke-linecap="round" filter="brightness(.9)"/>`;
+    p.setAttribute('opacity', 0); g.appendChild(p);
+  });
+}
+function person(i, t) {
+  const el = $('crowd').children[i], a = ARRIVE[i];
+  if (a === undefined || t < a) { el.setAttribute('opacity', 0); return false; }
+  const p = inout(prog(t, a, a + 1.1)), [x, y, s] = SPOTS[i];
+  const X = lerp(850, x, p), Y = lerp(1300, y, p), sc = lerp(.42, s, p), bob = Math.abs(Math.sin((t - a) * 9)) * 14 * (1 - p);
+  el.setAttribute('opacity', clamp((t - a) * 5));
+  el.setAttribute('transform', `translate(${X} ${Y - bob}) scale(${sc})`);
+  return p > .55;
+}
+
+const FEED = [['#3A6EA5', 'travel.pics'], ['#E07A5F', 'foodie_daily'], ['#81B29A', 'plant.club'], ['#F2CC8F', 'cat.memes'], ['#6D597A', 'gym.goals'], ['WK', 'weeek.one']];
+function makeFeed() {
+  $('feed').innerHTML = FEED.map(([c, n], i) => c === 'WK'
+    ? `<div class="post" style="top:${i * 640}px"><div class="who"><i style="background:#FC734D"></i>${n}<span style="color:#7E8C95;font-weight:700"> · Sponsored</span></div>
+       <div class="img wk"><img src="../../assets/logo/weeekone-logo-dark.svg" alt=""><b>Your business online in <em>1 week</em></b><span id="wkBtn">Get a free demo</span></div></div>`
+    : `<div class="post" style="top:${i * 640}px"><div class="who"><i style="background:${c}"></i>${n}</div><div class="img" style="background:linear-gradient(160deg,${c},#1D262C)"></div></div>`).join('');
+}
+const PINS = [[110, 520, 'Corner Café'], [520, 640, 'Daily Bread'], [400, 880, 'Sweet Spot']];
+function makePins() {
+  $('pins').innerHTML = PINS.map(([x, y, n]) => `<g class="pin" transform="translate(${x} ${y})" opacity="0"><path d="M0 0 c-30 -36 -42 -52 -42 -74 a42 42 0 0 1 84 0 c0 22 -12 38 -42 74z" fill="#EA4335"/><circle cy="-74" r="15" fill="#fff"/>
+    <text x="${x > 400 ? -56 : 56}" y="-60" text-anchor="${x > 400 ? 'end' : 'start'}" font-size="30" fill="#202124" stroke="#fff" stroke-width="8" paint-order="stroke">${n}</text></g>`).join('');
+}
+
+function layer(id, a, b, t, first) {
+  const el = $(id);
+  const vis = t >= a - .2 && t < b + .4;
+  const o = vis ? (first ? 1 : out(prog(t, a - .2, a + .25))) * (1 - prog(t, b, b + .4)) : 0;
+  el.style.opacity = o;
+  return o > 0;
+}
+
+window.renderFrame = (t) => {
+  const D = id => S[id][1] - V[id];
+  // background
+  const night = t < S.week[0];
+  $('bg').style.background = night
+    ? 'radial-gradient(ellipse 80% 50% at 50% 40%, rgba(2,151,222,.35), transparent 70%), #02070A'
+    : 'radial-gradient(ellipse 70% 45% at 30% 15%, rgba(2,151,222,.5), transparent 70%), radial-gradient(ellipse 65% 40% at 70% 90%, rgba(252,115,77,.45), transparent 70%), #02070A';
+
+  // SHOP: night & empty, then day & busy
+  const inEmpty = t < S.why[0] + .4, busyA = S.busy[0];
+  const shopOn = layer('shopL', inEmpty ? 0 : busyA, inEmpty ? S.empty[1] : S.busy[1], t, inEmpty);
+  if (shopOn) {
+    const day = inEmpty ? 0 : 1;
+    $('night').setAttribute('opacity', day ? 0 : .45);
+    $('sky').setAttribute('opacity', day); $('sun').setAttribute('opacity', day); $('moon').setAttribute('opacity', 1 - day);
+    $('city').setAttribute('fill', day ? '#7F9BB5' : '#0D1628'); $('cityLights').setAttribute('opacity', 1 - day);
+    $('doorGlass').setAttribute('fill', day ? '#9AD4F5' : '#14213A');
+    $('signT').textContent = 'OPEN';
+    // clock: spins fast while nobody comes; ticks normally later
+    const spin = inEmpty ? (t * 900) : (t * 40);
+    $('minH').setAttribute('transform', `rotate(${spin})`); $('hourH').setAttribute('transform', `rotate(${spin / 12 + 120})`);
+    // owner face: sad -> happy
+    const happy = day;
+    const sigh = inEmpty ? Math.sin(t * 1.6) * 6 : Math.sin(t * 6) * 4;
+    $('head').setAttribute('transform', `translate(0 ${inEmpty ? 14 + sigh : sigh}) rotate(${inEmpty ? -4 : 3 * Math.sin(t * 3)} 540 860)`);
+    $('mouth').setAttribute('d', happy ? 'M505 895 Q540 940 575 895' : 'M512 915 Q540 895 568 915');
+    $('browL').setAttribute('d', happy ? 'M485 830 L522 826' : 'M485 842 L522 826');
+    $('browR').setAttribute('d', happy ? 'M558 826 L595 830' : 'M558 826 L595 842');
+    // tumbleweed rolls across in the empty shop
+    const tw = prog(t, V.empty + .8, V.empty + 3.6);
+    $('tumble').setAttribute('opacity', inEmpty && tw > 0 && tw < 1 ? 1 : 0);
+    $('tumble').setAttribute('transform', `translate(${lerp(-80, 1160, tw)} ${1640 - Math.abs(Math.sin(tw * 9)) * 70}) rotate(${tw * 900})`);
+    // customers arrive slowly, then faster
+    let n = 0, doorOpen = 0;
+    LOOKS.forEach((_, i) => {
+      if (inEmpty) { $('crowd').children[i].setAttribute('opacity', 0); return; }
+      if (person(i, t)) n++;
+      const a = ARRIVE[i]; doorOpen = Math.max(doorOpen, Math.sin(clamp(prog(t, a - .3, a + .5)) * Math.PI));
+    });
+    $('door').setAttribute('transform', `translate(718 0) scale(${1 - .75 * doorOpen} 1) translate(-718 0)`);
+    $('doorLight').setAttribute('opacity', doorOpen);
+    $('bell').setAttribute('transform', `translate(700 360) rotate(${doorOpen * 25 * Math.sin(t * 30)})`);
+    $('count').textContent = n;
+    const cp = n ? back(clamp((t - Math.max(...ARRIVE.filter(a => a + .6 <= t), 0) - .6) / .3)) : 1;
+    $('chip').style.transform = `scale(${n ? .9 + .1 * clamp(cp, 0, 1.2) : 1})`;
+    $('chip').style.borderColor = n ? 'rgba(252,115,77,.8)' : 'rgba(255,255,255,.15)';
+    $('note').style.opacity = inEmpty ? 0 : 1;
+    $('shop').style.transform = `scale(${1.04 - prog(t, inEmpty ? 0 : busyA, inEmpty ? S.empty[1] : S.busy[1]) * .04})`;
+  }
+
+  // SCENE 2: search
+  if (layer('s2', S.why[0], S.why[1], t)) {
+    $('ph2').style.transform = `translateY(${(1 - out(prog(t, S.why[0], S.why[0] + .6))) * 200}px)`;
+    const q = 'bakery near me', k = Math.floor(clamp((t - V.why - 1.2) / 1.0) * q.length);
+    $('q').textContent = q.slice(0, k) + (k < q.length && Math.floor(t * 3) % 2 ? '|' : '');
+    document.querySelectorAll('.pin').forEach((p, i) => { const a = back(prog(t, V.why + 2.3 + i * .2, V.why + 2.7 + i * .2)); p.setAttribute('opacity', clamp(a * 2));
+      p.setAttribute('transform', `translate(${PINS[i][0]} ${PINS[i][1] - (1 - clamp(a)) * 60})`); });
+    const m = prog(t, V.why + 3.1, V.why + 3.5);
+    $('missing').setAttribute('opacity', m); $('miss').style.opacity = m;
+    $('miss').style.transform = `translateX(${Math.sin(clamp((t - V.why - 3.4) * 2) * Math.PI * 5) * 12}px)`;
+  }
+
+  // SCENE 3: late-night scroll, lands on the WeeekOne post
+  if (layer('s3', S.scroll[0], S.scroll[1], t)) {
+    const f = inout(prog(t, S.scroll[0], V.scroll + 1.9));
+    $('feed').style.transform = `translateY(${(-5 * 640 + 300) * f}px)`;
+    const tap = V.scroll + 2.3, r = prog(t, tap, tap + .6);
+    const btn = $('wkBtn');
+    const br = btn.getBoundingClientRect(), sr = $('ph3').firstElementChild.getBoundingClientRect();
+    $('rip').style.left = (br.left - sr.left + br.width / 2 - 30) + 'px'; $('rip').style.top = (br.top - sr.top + br.height / 2 - 30) + 'px';
+    $('rip').style.opacity = r > 0 && r < 1 ? 1 - r : 0; $('rip').style.transform = `scale(${1 + r * 4})`;
+    btn.style.transform = `scale(${1 - .08 * Math.sin(clamp((t - tap) / .25) * Math.PI)})`;
+    const h = back(prog(t, tap + .2, tap + .7)); $('heart').style.opacity = clamp(h * 2) * (1 - prog(t, tap + 1.2, tap + 1.6));
+    $('heart').style.transform = `scale(${clamp(h, 0, 1.2)})`;
+    $('ph3').style.boxShadow = `0 0 0 3px rgba(255,255,255,.1), 0 0 ${120 + 40 * Math.sin(t * 2)}px rgba(2,151,222,.45)`;
+  }
+
+  // SCENE 4: one week later
+  if (layer('s4', S.week[0], S.week[1], t)) {
+    const dn = 1 + Math.floor(clamp((t - S.week[0]) / 1.0) * 6);
+    $('dn').innerHTML = dn === 7 ? '<em>7</em>' : dn;
+    $('dn').parentNode.style.transform = `scale(${dn === 7 ? 1 + .08 * Math.sin(clamp((t - S.week[0] - 1) / .3) * Math.PI) : 1})`;
+    [['cWeb', .3, -4], ['cMap', .5, 4], ['cIg', .78, -3]].forEach(([id, f, r]) => {
+      const p = back(prog(t, V.week + D('week') * f, V.week + D('week') * f + .5));
+      $(id).style.opacity = clamp(p * 1.5);
+      $(id).style.transform = `translateY(${(1 - p) * 100}px) scale(${.8 + .2 * clamp(p)}) rotate(${r * (1 - clamp(p)) + r * .4}deg)`;
+    });
+    $('tag4').style.opacity = prog(t, V.week + 1, V.week + 1.4);
+  }
+
+  // END
+  if (layer('s6', S.end[0], window.DURATION + 1, t)) {
+    const lg = back(prog(t, S.end[0] + .1, S.end[0] + .7));
+    $('logo').style.opacity = clamp(lg * 1.4); $('logo').style.transform = `scale(${.8 + .2 * clamp(lg, 0, 1.1)})`;
+    [['e1', .5], ['e2', 1.6], ['e3', 2.6], ['e4', 2.9]].forEach(([id, d]) => { const p = out(prog(t, S.end[0] + d, S.end[0] + d + .45)); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - p) * 30}px)`; });
+    $('e2').querySelector('.pill').style.transform = `scale(${1 + .03 * Math.sin(Math.max(0, t - S.end[0] - 2) * 5)})`;
+  }
+
+  // captions (hidden on the end card, which has its own text)
+  const w = t < S.end[0] + .2 ? WORDS.find(x => t >= x.a && t < x.b + .12) : null;
+  ['capB', 'capF'].forEach(id => { $(id).textContent = w ? w.w : ''; });
+  if (w) {
+    const p = back(clamp((t - w.a) / .16));
+    $('cap').style.transform = `scale(${.7 + .3 * clamp(p, 0, 1.15)})`;
+    $('capF').style.color = HOT.has(w.w.replace(/[^\w']/g, '')) ? '#FC734D' : '#fff';
+  }
+};
+
+window.ready = (async () => {
+  await buildTimeline();
+  // customers: first one slowly, then quicker and quicker ("then more, then more")
+  const b0 = V.busy, Db = S.busy[1] - V.busy;
+  ARRIVE = [.1, .32, .5, .62, .72, .8, .87, .93, .98].map(f => b0 - .2 + Db * f);
+  makeCrowd(); makeFeed(); makePins();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.renderFrame(0);
+  return true;
+})();
+</script>
+</body>
+</html>
