@@ -1,0 +1,523 @@
+<!doctype html>
+<!-- WeeekOne "In this town" ad, blocky 3D version: about 45 s, 9:16 (1080x1920). Rendered by ../render.js (AD=blocky-ad).
+     Original blocky characters and town built with three.js (no game assets). Same voice and music as ../town-ad.
+     The kid, his friends and "SpokeFix" are made up; marked as a dramatization on screen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne blocky ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; color: #fff; }
+  canvas#gl { position: absolute; inset: 0; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  #cap { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; z-index: 40; }
+  #cap span { position: absolute; left: 0; right: 0; font: 800 92px/1 "Figtree", sans-serif; }
+  #capB { -webkit-text-stroke: 18px #02070A; color: #02070A; }
+  #capF { color: #fff; }
+  .chip { position: absolute; padding: 22px 30px; border-radius: 26px; background: rgba(2,7,10,.82); border: 2px solid rgba(252,115,77,.8); }
+  .chip small { display: block; font: 700 22px/1 "Figtree"; letter-spacing: .14em; text-transform: uppercase; color: #9DB3C0; margin-bottom: 10px; }
+  .chip b { font: 800 84px/1 "Bricolage Grotesque"; }
+  .note { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font: 700 26px/1 "Figtree"; color: rgba(255,255,255,.85); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+  .shade { position: absolute; inset: 0; background: rgba(2,7,10,.62); }
+
+  .phone { position: absolute; left: 190px; top: 380px; width: 700px; height: 1300px; border-radius: 90px; background: #0B1014; padding: 22px; box-sizing: border-box;
+           box-shadow: 0 0 0 3px rgba(255,255,255,.1), 0 50px 120px -20px rgba(0,0,0,.8); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 70px; overflow: hidden; }
+  .isl { position: absolute; left: 50%; top: 22px; width: 170px; height: 48px; margin-left: -85px; background: #0B1014; border-radius: 30px; z-index: 5; }
+  .card { position: absolute; border-radius: 36px; background: #fff; color: #202124; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); opacity: 0; }
+  .card .lbl { position: absolute; bottom: 18px; right: 18px; background: #02070A; color: #fff; font: 800 22px/1 "Figtree"; letter-spacing: .12em; padding: 10px 16px; border-radius: 999px; text-transform: uppercase; z-index: 2; }
+  .tag { position: absolute; left: 50%; transform: translateX(-50%); font: 800 26px/1 "Figtree"; letter-spacing: .12em; text-transform: uppercase; color: #02070A; background: rgba(255,255,255,.92); padding: 14px 22px; border-radius: 999px; white-space: nowrap; }
+  #day { position: absolute; left: 0; right: 0; top: 370px; text-align: center; font: 800 54px/1 "Figtree"; letter-spacing: .14em; color: #DCE8EE; }
+  #day b { display: block; font: 800 220px/1 "Bricolage Grotesque"; color: #fff; margin-top: 10px; } #day b em { font-style: normal; color: #FC734D; }
+  .ia { background: #02070A; color: #fff; padding: 100px 34px 0; box-sizing: border-box; }
+  .ia .url { text-align: center; font: 700 24px/1 "Figtree"; color: #8FA3AE; margin-bottom: 26px; }
+  .ia h3 { margin: 0 0 8px; font: 800 64px/1 "Bricolage Grotesque"; } .ia h3 em { font-style: normal; color: #FC734D; }
+  .ia p { margin: 0 0 30px; font: 600 26px/1.35 "Figtree"; color: #B9CBD6; }
+  .msg { max-width: 82%; padding: 24px 28px; border-radius: 30px; font: 700 30px/1.3 "Figtree"; margin-bottom: 18px; opacity: 0; }
+  .msg.bot { background: #142029; border: 2px solid rgba(255,255,255,.08); border-bottom-left-radius: 8px; }
+  .msg.me { background: #FC734D; color: #02070A; margin-left: auto; border-bottom-right-radius: 8px; }
+  .msg b { color: #FFB59E; }
+  #endL { background: radial-gradient(ellipse 70% 45% at 30% 15%, rgba(2,151,222,.5), transparent 70%), radial-gradient(ellipse 65% 40% at 70% 90%, rgba(252,115,77,.45), transparent 70%), rgba(2,7,10,.94); }
+  #logo { position: absolute; left: 50%; top: 520px; width: 860px; margin-left: -430px; }
+  .cta { position: absolute; left: 0; right: 0; text-align: center; }
+  .pill { display: inline-block; font: 800 54px/1 "Figtree"; padding: 34px 56px; border-radius: 999px; background: #FC734D; color: #02070A; box-shadow: 0 0 60px rgba(252,115,77,.55); }
+  .pill.ghost { background: transparent; color: #fff; box-shadow: none; border: 4px solid #5CC3FF; }
+</style>
+<script>window.ready = new Promise(r => { window._ready = r; });</script>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+<div class="layer" id="growL">
+  <div class="chip" style="left:60px;top:380px"><small>Customers</small><b id="count">0</b></div>
+  <div class="note">Dramatization. Made-up story; results vary.</div>
+</div>
+
+<div class="layer" id="onlineL"><div class="shade"></div>
+  <div id="day">DAY<b><span id="dn">1</span></b></div>
+  <div class="card" id="cMap" style="left:60px;top:760px;width:560px;height:450px">
+    <svg width="560" height="210" viewBox="0 0 560 210"><rect width="560" height="210" fill="#E9EFE3"/><g stroke="#fff" stroke-width="22"><path d="M0 120 H560"/><path d="M220 0 V210"/></g>
+      <path d="M320 40 c-26 0 -44 20 -44 44 c0 32 44 74 44 74 s44 -42 44 -74 c0 -24 -18 -44 -44 -44z" fill="#EA4335"/><circle cx="320" cy="84" r="16" fill="#fff"/></svg>
+    <div style="padding:26px 30px"><div style="font:800 38px Figtree">SpokeFix Bike Repair</div><div style="font:700 26px Figtree;color:#5F6368;margin:10px 0 22px">Bike repair · <span style="color:#188038">Open now</span></div>
+      <div style="display:flex;gap:14px"><span style="background:#0B57D0;color:#fff;font:800 24px Figtree;padding:14px 24px;border-radius:999px">Directions</span><span style="border:2px solid #C4C7C5;color:#0B57D0;font:800 24px Figtree;padding:12px 24px;border-radius:999px">Website</span></div></div>
+    <div class="lbl">Google listing</div></div>
+  <div class="card" id="cWeb" style="right:60px;top:1040px;width:560px;height:470px">
+    <div style="height:56px;background:#EDEFF1;display:flex;align-items:center;gap:12px;padding:0 22px"><i style="width:16px;height:16px;border-radius:50%;background:#FF6159;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#FFBD2E;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#28C941;display:block"></i><span style="margin-left:16px;background:#fff;border-radius:12px;padding:8px 18px;font:700 20px Figtree;color:#5F6368">spokefix.ca</span></div>
+    <div style="height:414px;background:linear-gradient(135deg,#0F5132,#2BA36A);padding:44px 40px;box-sizing:border-box;color:#EFFFF6">
+      <div style="font:800 26px Figtree;letter-spacing:.14em">SPOKEFIX</div><div style="font:800 66px/1 'Bricolage Grotesque';margin:30px 0 24px">Flat tire?<br>Fixed today.</div>
+      <div style="display:inline-block;background:#EFFFF6;color:#0F5132;font:800 28px Figtree;padding:20px 30px;border-radius:999px">Book a fix</div></div>
+    <div class="lbl">Website</div></div>
+  <div class="card" id="cIg" style="left:110px;top:1360px;width:500px;height:380px">
+    <div style="display:flex;align-items:center;gap:24px;padding:40px 30px 22px"><i style="width:110px;height:110px;border-radius:50%;display:block;background:linear-gradient(135deg,#0F5132,#2BA36A);box-shadow:0 0 0 5px #fff,0 0 0 9px #E1306C"></i>
+      <div><div style="font:800 34px Figtree">@spokefix</div><div style="font:700 24px Figtree;color:#5F6368;margin-top:8px">Bike repair · Book in bio</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px"><i style="height:150px;background:#2BA36A;display:block"></i><i style="height:150px;background:#0F5132;display:block"></i><i style="height:150px;background:#7CD3A6;display:block"></i></div>
+    <div class="lbl">Instagram</div></div>
+  <div class="tag" style="top:1790px">Example business</div>
+</div>
+
+<div class="layer" id="finderL"><div class="shade"></div>
+  <div class="phone" id="ph10"><div class="scr ia"><div class="isl"></div>
+    <div class="url">weeekone.netlify.app</div>
+    <h3>Find your <em>idea</em></h3><p>Free idea assistant. Answer a few questions and get ideas that fit you.</p>
+    <div class="msg bot" id="m1">What do you enjoy doing, or what are you good at?</div>
+    <div class="msg me" id="m2">Drawing and sneakers</div>
+    <div class="msg bot" id="m3">Here are 3 ideas that fit you:<br><b>Custom sneaker art</b><br><b>Sticker shop</b><br><b>Pet portraits</b></div>
+  </div></div>
+  <div class="tag" style="top:1730px">Example chat</div>
+</div>
+
+<div class="layer" id="endL">
+  <img id="logo" src="../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <div class="cta" id="e1" style="top:820px"><div style="font:700 56px/1.3 Figtree">Got a business, or just an idea?</div></div>
+  <div class="cta" id="e2" style="top:1000px"><span class="pill">Get online in 1 week</span></div>
+  <div class="cta" id="e3" style="top:1180px"><span class="pill ghost">Find your idea, free</span></div>
+  <div class="cta" id="e4" style="top:1400px"><span style="font:800 54px/1.2 Figtree">Link in bio · @weeek.one</span></div>
+  <div class="cta" id="e5" style="top:1500px"><span style="font:700 42px/1 Figtree;color:#B9CBD6">weeekone.netlify.app</span></div>
+</div>
+
+<div id="cap"><span id="capB"></span><span id="capF"></span></div>
+
+<script type="module">
+import * as THREE from '../../assets/vendor/three.module.min.js';
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = p => 1 - Math.pow(1 - p, 3);
+const inout = p => p < .5 ? 4 * p ** 3 : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------- timeline (same voice lines and timing as town-ad) ----------
+const ORDER = ['town', 'kid', 'fail', 'found', 'online', 'grow', 'ask', 'answer', 'noidea', 'finder', 'end'];
+const TEXT = {
+  town: 'In this town, money was tight, and jobs were hard to find.',
+  kid: 'But one kid worked harder than anyone. He started his own business, fixing bikes.',
+  fail: 'He made flyers. He knocked on doors. Nothing worked. Nobody could find him.',
+  found: 'Then, he found WeeekOne.',
+  online: 'One week later, he had a Google listing, a website, and an Instagram page.',
+  grow: 'And the customers kept coming. More, and more.',
+  ask: 'Yo, how did you do that?',
+  answer: 'Easy. I used WeeekOne.',
+  noidea: "But we don't even have a business idea.",
+  finder: 'No worries. Use the free idea assistant on their website. It helps you find one.',
+};
+const LEAD = .5, GAP = .4, TAIL = 2.8;
+const S = {}, V = {}; let Dur = {}; const WORDS = [];
+async function buildTimeline() {
+  Dur = await (await fetch('voice/durations.json')).json();
+  let cur = LEAD;
+  ORDER.forEach(id => { V[id] = cur; cur += Dur[id] + GAP; });
+  window.VOICE_STARTS = V; window.DURATION = cur - GAP + TAIL;
+  ORDER.forEach((id, i) => { S[id] = [i ? V[id] - .3 : 0, i < ORDER.length - 1 ? V[ORDER[i + 1]] - .3 : window.DURATION]; });
+  Object.keys(TEXT).forEach(id => {
+    const ws = TEXT[id].split(' ');
+    const wt = ws.map(w => w.replace(/[^\w']/g, '').length + 2.5 + (/[.,:?]$/.test(w) ? 3 : 0));
+    const tot = wt.reduce((a, b) => a + b, 0), span = Dur[id] - .15;
+    let c = V[id] + .05;
+    ws.forEach((w, i) => { WORDS.push({ w: w.replace(/[.,:]$/, ''), a: c, b: c + span * wt[i] / tot }); c += span * wt[i] / tot; });
+  });
+}
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, .1, 400);
+
+// ---------- canvas textures ----------
+function canvasTex(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); }
+  return t;
+}
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+// herringbone brick paving
+const paving = canvasTex(512, 512, (g, w) => {
+  g.fillStyle = '#8C5A48'; g.fillRect(0, 0, w, w);
+  const L = 64, H = 32;
+  for (let i = -10; i < 20; i++) for (let j = -10; j < 20; j++) {
+    const x = i * L + j * H, y = j * H - i * H + i * 0;
+    for (const [dx, dy, bw, bh] of [[0, 0, L, H], [L, -L + H, H, L]]) {
+      const v = 120 + rnd() * 40;
+      g.fillStyle = `rgb(${v + 50},${v - 10},${v - 30})`;
+      g.fillRect(x + dx + 2, y + dy + 2, bw - 4, bh - 4);
+    }
+  }
+}, [30, 30]);
+const asphalt = canvasTex(256, 256, (g, w) => {
+  g.fillStyle = '#3C3F45'; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 900; i++) { const v = 50 + rnd() * 30; g.fillStyle = `rgb(${v},${v},${v + 4})`; g.fillRect(rnd() * w, rnd() * w, 2, 2); }
+  g.fillStyle = '#F2C53D'; g.fillRect(0, w / 2 - 6, w / 2, 12);
+}, [40, 1]);
+const brickWall = (base) => canvasTex(256, 256, (g, w) => {
+  g.fillStyle = '#E8DCCB'; g.fillRect(0, 0, w, w);
+  for (let r = 0; r < 16; r++) for (let c = -1; c < 5; c++) {
+    const v = rnd() * 30 - 15, [R, G, B] = base;
+    g.fillStyle = `rgb(${R + v},${G + v},${B + v})`;
+    g.fillRect(c * 64 + (r % 2) * 32 + 2, r * 16 + 2, 60, 12);
+  }
+}, [2, 2]);
+const grassT = canvasTex(256, 256, (g, w) => {
+  g.fillStyle = '#5DA84A'; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = rnd() > .5 ? '#6BBB55' : '#4F9640'; g.fillRect(rnd() * w, rnd() * w, 3, 5); }
+}, [12, 12]);
+function signTex(text, bg = '#F3EBDD', fg = '#B2361E', w = 512, h = 192, size = 92) {
+  return canvasTex(w, h, (g) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = '#4A3A2C'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14);
+    g.fillStyle = fg; g.font = `800 ${size}px Figtree`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    text.split('\n').forEach((l, i, a) => g.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * size * 1.05));
+  });
+}
+// faces: my own simple style (tall oval eyes, thick brows)
+const faceCache = {};
+function faceTex(skin, expr) {
+  const k = skin + expr; if (faceCache[k]) return faceCache[k];
+  return faceCache[k] = canvasTex(256, 256, (g) => {
+    g.fillStyle = skin; g.fillRect(0, 0, 256, 256);
+    const eye = (x, h = 40) => { g.fillStyle = '#16110E'; g.beginPath(); g.ellipse(x, 118, 14, h / 2, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 4, 108, 5, 0, 7); g.fill(); };
+    const brow = (x1, y1, x2, y2) => { g.strokeStyle = '#2A1A12'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    g.strokeStyle = '#4A1E14'; g.lineWidth = 10; g.lineCap = 'round';
+    if (expr === 'happy') { eye(88, 34); eye(168, 34); brow(68, 76, 106, 70); brow(150, 70, 188, 76);
+      g.fillStyle = '#4A1E14'; g.beginPath(); g.moveTo(84, 170); g.quadraticCurveTo(128, 222, 172, 170); g.closePath(); g.fill();
+      g.fillStyle = '#E8736A'; g.beginPath(); g.ellipse(128, 194, 22, 9, 0, 0, 7); g.fill(); }
+    else if (expr === 'sad') { eye(88, 32); eye(168, 32); brow(68, 72, 106, 86); brow(150, 86, 188, 72);
+      g.beginPath(); g.moveTo(92, 196); g.quadraticCurveTo(128, 168, 164, 196); g.stroke(); }
+    else if (expr === 'talk') { eye(88); eye(168); brow(68, 76, 106, 72); brow(150, 72, 188, 76);
+      g.fillStyle = '#4A1E14'; g.beginPath(); g.ellipse(128, 184, 26, 22, 0, 0, 7); g.fill(); g.fillStyle = '#E8736A'; g.beginPath(); g.ellipse(128, 196, 14, 7, 0, 0, 7); g.fill(); }
+    else if (expr === 'shock') { eye(88, 46); eye(168, 46); brow(68, 66, 106, 62); brow(150, 62, 188, 66);
+      g.fillStyle = '#4A1E14'; g.beginPath(); g.ellipse(128, 186, 16, 20, 0, 0, 7); g.fill(); }
+    else if (expr === 'determined') { eye(88, 32); eye(168, 32); brow(68, 80, 106, 88); brow(150, 88, 188, 80);
+      g.beginPath(); g.moveTo(96, 184); g.quadraticCurveTo(128, 196, 160, 180); g.stroke(); }
+    else { eye(88); eye(168); brow(68, 78, 106, 76); brow(150, 76, 188, 78); g.beginPath(); g.moveTo(100, 184); g.quadraticCurveTo(128, 196, 156, 184); g.stroke(); }
+    g.fillStyle = 'rgba(230,120,100,.35)'; g.beginPath(); g.arc(62, 162, 18, 0, 7); g.arc(194, 162, 18, 0, 7); g.fill();
+  });
+}
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
+function box(w, h, d, m, x = 0, y = 0, z = 0, parent) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; if (parent) parent.add(b); return b;
+}
+
+// ---------- characters (original blocky style) ----------
+function makeChar({ skin = '#C68B5C', shirt = '#3E7CB1', pants = '#2B3A67', shoes = '#1E1E1E', hair = '#2A1A12', style = 'short', cap = null, jacket = null }) {
+  const g = new THREE.Group(), sm = mat(skin);
+  const leg = side => { const p = new THREE.Group(); p.position.set(side * .26, 1.0, 0); box(.48, .82, .5, mat(pants), 0, -.41, 0, p); box(.5, .2, .58, mat(shoes), 0, -.9, .04, p); g.add(p); return p; };
+  const legL = leg(-1), legR = leg(1);
+  const torso = box(1.04, 1.0, .54, mat(shirt), 0, 1.5, 0, g);
+  if (jacket) { box(1.1, 1.02, .6, mat(jacket), 0, 1.5, 0, g); box(.36, 1.0, .02, mat(shirt), 0, 1.5, .31, g); }
+  const arm = side => { const p = new THREE.Group(); p.position.set(side * .77, 1.95, 0); box(.46, .8, .5, mat(jacket || shirt), 0, -.38, 0, p); box(.42, .22, .44, sm, 0, -.88, 0, p); g.add(p); return p; };
+  const armL = arm(-1), armR = arm(1);
+  const headG = new THREE.Group(); headG.position.set(0, 2.05, 0); g.add(headG);
+  box(.36, .14, .36, sm, 0, .05, 0, headG);
+  const faceM = new THREE.MeshStandardMaterial({ map: faceTex(skin, 'neutral'), roughness: .8 });
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.92, .92, .92), [sm, sm, sm, sm, faceM, sm]);
+  head.position.y = .58; head.castShadow = true; headG.add(head);
+  const hm = mat(hair);
+  if (style === 'short') { box(.98, .26, .98, hm, 0, 1.08, -.01, headG); box(.98, .5, .2, hm, 0, .9, -.4, headG); box(.5, .14, .2, hm, -.2, .96, .42, headG); }
+  if (style === 'spiky') { box(.98, .22, .98, hm, 0, 1.08, 0, headG); for (let i = 0; i < 4; i++) box(.22, .2, .5, hm, -.33 + i * .22, 1.24, -.05 + (i % 2) * .1, headG).rotation.z = (i - 1.5) * .25; box(.98, .5, .2, hm, 0, .9, -.4, headG); }
+  if (style === 'puffs') { box(.98, .24, .98, hm, 0, 1.08, 0, headG); box(.44, .44, .44, hm, -.62, 1.02, -.1, headG); box(.44, .44, .44, hm, .62, 1.02, -.1, headG); box(.98, .6, .2, hm, 0, .82, -.4, headG); }
+  if (style === 'long') { box(1.0, .26, 1.0, hm, 0, 1.08, 0, headG); box(1.0, 1.2, .24, hm, 0, .5, -.42, headG); box(.16, .9, .9, hm, -.5, .66, -.04, headG); box(.16, .9, .9, hm, .5, .66, -.04, headG); }
+  if (cap) { box(1.0, .3, 1.0, mat(cap), 0, 1.14, 0, headG); box(.9, .06, .5, mat(cap), 0, 1.0, -.66, headG); }
+  const c = { g, legL, legR, armL, armR, headG, faceM, skin, expr: 'neutral' };
+  c.face = e => { if (c.expr !== e) { c.expr = e; faceM.map = faceTex(skin, e); faceM.needsUpdate = true; } };
+  return c;
+}
+function pose(c, { walk = 0, phase = 0, armR = null, armL = null, tilt = 0, turn = 0, sit = 0, bob = 0 } = {}) {
+  const sw = Math.sin(phase) * .7 * walk;
+  c.legL.rotation.x = sw - sit * 1.5; c.legR.rotation.x = -sw - sit * 1.5;
+  c.armL.rotation.set(armL ?? -sw * .9, 0, 0); c.armR.rotation.set(armR ?? sw * .9, 0, 0);
+  c.headG.rotation.set(tilt, turn, 0);
+  c.g.children.forEach(() => {});
+  c.bob = Math.abs(Math.sin(phase)) * .08 * walk + bob;
+}
+function place(c, x, z, ry = 0, sit = 0) { c.g.position.set(x, c.bob || 0 - sit * .55, z); c.g.position.y = (c.bob || 0) - sit * .55; c.g.rotation.y = ry; }
+
+// ---------- bikes, props ----------
+function makeBike(color) {
+  const g = new THREE.Group(), fm = mat(color, { roughness: .4, metalness: .3 }), tm = mat('#1A1A1A', { roughness: .9 });
+  for (const x of [-.75, .75]) { const w = new THREE.Mesh(new THREE.TorusGeometry(.5, .08, 10, 28), tm); w.position.set(x, .58, 0); w.castShadow = true; g.add(w);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .12, 10), mat('#999')); hub.rotation.x = Math.PI / 2; hub.position.set(x, .58, 0); g.add(hub); }
+  const bar = (x1, y1, x2, y2, m = fm, th = .09) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); const b = box(L, th, th, m, (x1 + x2) / 2, (y1 + y2) / 2, 0, g); b.rotation.z = Math.atan2(dy, dx); };
+  bar(-.75, .58, -.05, .58); bar(-.05, .58, .45, 1.2); bar(-.25, 1.25, .45, 1.2); bar(-.75, .58, -.25, 1.25); bar(-.05, .58, -.25, 1.25); bar(.45, 1.2, .75, .58); bar(.45, 1.2, .5, 1.5);
+  box(.36, .08, .2, tm, -.28, 1.32, 0, g); box(.08, .08, .6, tm, .52, 1.52, 0, g);
+  return g;
+}
+function makeTree(x, z, s = 1) {
+  const g = new THREE.Group(); box(.5, 2.4, .5, mat('#7A5233'), 0, 1.2, 0, g);
+  const lm = mat('#4E9A3E'); box(2.4, 1.6, 2.4, lm, 0, 3, 0, g); box(1.7, 1.1, 1.7, mat('#5DB24A'), .3, 4.1, .2, g); box(1.2, 1, 1.2, lm, -.6, 3.6, .8, g);
+  g.position.set(x, 0, z); g.scale.setScalar(s); scene.add(g); return g;
+}
+function makeLamp(x, z) {
+  const g = new THREE.Group(); box(.18, 4.6, .18, mat('#22262C'), 0, 2.3, 0, g); box(.5, .7, .5, mat('#22262C'), 0, 4.8, 0, g);
+  const bulb = box(.36, .46, .36, new THREE.MeshStandardMaterial({ color: '#FFE3A0', emissive: '#FFC861', emissiveIntensity: 0 }), 0, 4.75, 0, g);
+  g.position.set(x, 0, z); scene.add(g); return bulb;
+}
+function makeShop(x, z, w, color, sign, awning) {
+  const g = new THREE.Group();
+  box(w, 6, 5, new THREE.MeshStandardMaterial({ map: brickWall(color), roughness: .9 }), 0, 3, 0, g);
+  box(w + .2, .4, 5.2, mat('#5A4A3C'), 0, 6.1, 0, g);
+  const win = mat('#1D2630', { roughness: .2, metalness: .3 });
+  box(w * .55, 2.2, .1, win, -w * .14, 2.0, 2.52, g); box(1.4, 2.6, .1, mat('#4A3A2C'), w * .3, 1.3, 2.52, g);
+  for (let i = 0; i < 2; i++) box(1.3, 1.3, .1, win, -w / 4 + i * w / 2, 4.6, 2.52, g);
+  const aw = box(w * .7, .2, 1.4, mat(awning), -w * .08, 3.35, 3.1, g); aw.rotation.x = .25;
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), new THREE.MeshStandardMaterial({ map: signTex(sign), roughness: .8 }));
+  sp.position.set(-w * .14, 2.1, 2.6); sp.rotation.z = (x % 3 ? -.06 : .05); g.add(sp);
+  g.position.set(x, 0, z); scene.add(g); return g;
+}
+
+// ---------- the world ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ map: paving, roughness: .95 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(240, 8), new THREE.MeshStandardMaterial({ map: asphalt, roughness: .9 }));
+road.rotation.x = -Math.PI / 2; road.position.set(0, .02, 12); road.receiveShadow = true; scene.add(road);
+for (const z of [7.9, 16.1]) box(240, .25, .4, mat('#B9B4AA'), 0, .12, z, scene);
+// shops on main street (behind the sidewalk)
+makeShop(-16, -6, 8, [190, 92, 70], 'CLOSED', '#7A2E2E'); makeShop(-7, -6, 8, [168, 120, 86], 'FOR LEASE', '#2E5A7A');
+makeShop(2, -6, 8, [150, 82, 74], 'NOT HIRING', '#5A3E7A'); makeShop(11, -6, 8, [196, 140, 98], 'CLOSED', '#2E7A4A');
+// pink doors wall like a school / block across the road
+for (let i = 0; i < 6; i++) { const b = makeShop(-30 + i * 12, 30, 10, [170 + (i % 2) * 20, 100, 84], ['SALE', 'CLOSED', 'OPEN SOON', 'CLOSED', 'FOR RENT', 'CLOSED'][i], ['#C33', '#36C', '#3A3', '#C93', '#639', '#C36'][i]); b.rotation.y = Math.PI; }
+[[-21, 3], [-2.5, 3], [16, 3], [-12, 22], [8, 22], [22, 3], [52, 4], [-48, 4]].forEach(([x, z], i) => makeTree(x, z, .9 + (i % 3) * .1));
+const lamps = [[-11.5, 6.8], [6.5, 6.8], [26, 6.8], [-34, 6.8]].map(([x, z]) => makeLamp(x, z));
+// kid's house + garage at x≈40
+const house = new THREE.Group(); house.position.set(40, 0, -6); scene.add(house);
+box(14, 6, 7, new THREE.MeshStandardMaterial({ map: brickWall([210, 200, 180]), roughness: .9 }), 0, 3, 0, house);
+const roof = box(15, .6, 8, mat('#5C3A2E'), 0, 6.3, 0, house);
+box(5.6, 4.2, 3.2, mat('#2A221B'), -3, 2.1, 2.0, house);                 // garage opening (dark inside)
+box(5.6, .4, .3, mat('#EDE6D8'), -3, 4.3, 3.55, house);
+box(4.8, .2, 3, mat('#8C6A48'), -3, 3.3, 1.5, house);                    // shelf
+box(1.6, 2.8, .1, mat('#6B4A33'), 3.5, 1.4, 3.52, house);                // front door
+for (const x of [1.4, 5.6]) box(1.4, 1.4, .1, mat('#1D2630', { roughness: .2 }), x, 4.4, 3.52, house);
+const fixSign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshStandardMaterial({ map: signTex('BIKE FIX\n$10', '#C9A26B', '#2A221B', 512, 256, 96), roughness: .9 }));
+fixSign.position.set(37.5, 1.6, -2.3); fixSign.rotation.set(-.15, .25, .05); scene.add(fixSign);
+box(.12, 1.6, .12, mat('#6B4A33'), 37.5, .8, -2.35, scene);
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(20, 9), new THREE.MeshStandardMaterial({ map: grassT })); lawn.rotation.x = -Math.PI / 2; lawn.position.set(47, .03, 1); lawn.receiveShadow = true; scene.add(lawn);
+const kidBike = makeBike('#E0453A'); kidBike.position.set(36, 0, .2); kidBike.rotation.y = .3; scene.add(kidBike);
+// house with a door to knock on (x≈-40)
+const house2 = new THREE.Group(); house2.position.set(-40, 0, -6); scene.add(house2);
+box(10, 6, 7, new THREE.MeshStandardMaterial({ map: brickWall([120, 140, 170]), roughness: .9 }), 0, 3, 0, house2);
+box(11, .6, 8, mat('#3E3A44'), 0, 6.3, 0, house2);
+const door2 = new THREE.Group(); door2.position.set(-.8, 0, 3.55); house2.add(door2); box(1.6, 3, .14, mat('#8C2F39'), .8, 1.5, 0, door2); box(.12, .12, .2, mat('#E8C27A'), 1.4, 1.5, .1, door2);
+box(2.4, .3, 1.4, mat('#9A948A'), 0, .15, 4.2, house2);
+// pole with flyers (x≈-30)
+box(.3, 6, .3, mat('#6B4E36'), -30, 3, 4, scene);
+const flyerM = new THREE.MeshStandardMaterial({ map: signTex('BIKE FIX\n$10', '#F7F3E8', '#B2361E', 256, 320, 56), side: THREE.DoubleSide, roughness: .9 });
+const flyers = [0, 1, 2, 3].map(i => { const f = new THREE.Mesh(new THREE.PlaneGeometry(.8, 1.0), flyerM); scene.add(f); return f; });
+// bench (x≈-8, z≈18 across the road, facing the road)
+const bench = new THREE.Group(); bench.position.set(0, 0, 4.2); scene.add(bench);
+box(2.6, .14, .7, mat('#8C5A33'), 0, .9, 0, bench); box(2.6, .7, .12, mat('#8C5A33'), 0, 1.35, -.33, bench); for (const x of [-1.1, 1.1]) box(.12, .9, .6, mat('#2A2A2A'), x, .45, 0, bench);
+// rain (dusk scenes)
+const rainGeo = new THREE.BufferGeometry(), RN = 1600, rp = new Float32Array(RN * 6);
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: '#AFC2D8', transparent: true, opacity: .5 })); scene.add(rain);
+const rainSeed = [...Array(RN)].map(() => [rnd() * 60 - 30, rnd() * 20, rnd() * 40 - 15]);
+
+// ---------- cast ----------
+const kid = makeChar({ skin: '#B97A50', shirt: '#F4F1EA', jacket: '#4F86C6', pants: '#1E2433', hair: '#3A2214', style: 'spiky', cap: null });
+const fr1 = makeChar({ skin: '#F1C9A5', shirt: '#8E5BC0', pants: '#2B3A67', hair: '#E8B04A', style: 'long' });
+const fr2 = makeChar({ skin: '#8D5A3B', shirt: '#2FA36B', pants: '#222', hair: '#1C1C1C', style: 'short', cap: '#C23B3B' });
+const walkers = [makeChar({ skin: '#D9A77E', shirt: '#59606B', pants: '#2E3138', hair: '#3A3A3A' }), makeChar({ skin: '#9A6A48', shirt: '#4C5562', pants: '#2A2D33', hair: '#1C1C1C', style: 'puffs' })];
+const LOOKS = [['#E0565B', '#2A1A12', '#F1C9A5', 'short', null], ['#F2A541', '#1C1C1C', '#8D5A3B', 'puffs', null], ['#3D5A80', '#6B3E26', '#C68B5C', 'short', '#222'], ['#6C8E3A', '#E8B04A', '#F1C9A5', 'long', null],
+  ['#D94F8A', '#1C1C1C', '#B97A50', 'spiky', null], ['#2D9CDB', '#E3B23C', '#F1C9A5', 'short', '#F2A541'], ['#8E5BC0', '#2A1A12', '#8D5A3B', 'puffs', null]];
+const customers = LOOKS.map(([shirt, hair, skin, style, cap]) => { const c = makeChar({ shirt, hair, skin, style, cap }); c.bike = makeBike(shirt); c.g.add(c.bike); c.bike.position.set(1.1, 0, .2); c.bike.rotation.y = Math.PI / 2; return c; });
+const phoneM = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveIntensity: 1 });
+const phone = new THREE.Group(); box(.5, .9, .06, mat('#111'), 0, 0, 0, phone); const pscr = new THREE.Mesh(new THREE.PlaneGeometry(.44, .82), phoneM); pscr.position.z = .035; pscr.rotation.z = Math.PI; phone.add(pscr);
+const phoneLight = new THREE.PointLight('#9FD8FF', 0, 3.5, 1.5); phoneLight.position.set(0, 0, .5); phone.add(phoneLight);
+const wrench = box(.08, .5, .08, mat('#AEB6BF', { metalness: .6, roughness: .3 }));
+[kid, fr1, fr2, ...walkers, ...customers].forEach(c => scene.add(c.g));
+
+// ---------- lighting: dusk (sad part) and sunny day (after WeeekOne) ----------
+const hemi = new THREE.HemisphereLight('#BFD8FF', '#6B5A48', 1); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff', 2.4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 1, far: 120 }); sun.shadow.bias = -.0004;
+scene.add(sun); scene.add(sun.target);
+const skyTex = (top, bot, sunGlow) => canvasTex(16, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(.75, bot); gr.addColorStop(1, sunGlow); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const SKY = { dusk: skyTex('#253247', '#6E7486', '#9A8C88'), night: skyTex('#0B1324', '#1E2B45', '#2E3B55'), day: skyTex('#4FA8E8', '#A8DBFF', '#FFE9C4') };
+function light(mode, focus) {
+  const m = { dusk: ['#AFC0DA', '#4A4038', .9, '#C9B6A6', 1.1, '#7D8494', .55], night: ['#8296C2', '#3A342E', .95, '#A9BCE6', 1.0, '#2A3350', .45], day: ['#CDE7FF', '#8A7A5A', 1.25, '#FFF1DC', 2.6, '#BFE3FF', 0] }[mode];
+  hemi.color.set(m[0]); hemi.groundColor.set(m[1]); hemi.intensity = m[2]; sun.color.set(m[3]); sun.intensity = m[4];
+  scene.background = SKY[mode]; scene.fog = new THREE.Fog(m[5], 30, mode === 'day' ? 140 : 70);
+  sun.position.set(focus.x - 18, 30, focus.z + 22); sun.target.position.copy(focus);
+  lamps.forEach(b => { b.material.emissiveIntensity = mode === 'day' ? 0 : 2; });
+  rain.visible = mode !== 'day';
+}
+
+// ---------- shots ----------
+const hideAll = () => [kid, fr1, fr2, ...walkers, ...customers].forEach(c => { c.g.visible = false; c.g.rotation.set(0, 0, 0); });
+function shoot(pos, look) { camera.position.copy(pos); camera.lookAt(look); }
+const talk = (c, id, t, rest = 'happy') => { const on = t >= V[id] && t < V[id] + Dur[id] - .05; c.face(on ? (Math.floor((t - V[id]) * 8) % 3 === 2 ? rest : 'talk') : rest); };
+function holdItem(c, item, side = 1, off = V3(0, -.95, .2)) { const arm = side > 0 ? c.armR : c.armL; if (item.parent !== arm) arm.add(item); item.position.copy(off); item.visible = true; }
+
+function renderWorld(t) {
+  hideAll(); phone.visible = false; wrench.visible = false;
+  flyers.forEach(f => f.visible = false);
+  const D = id => S[id][1] - V[id];
+  const k = t < S.kid[0] ? 'town' : t < S.fail[0] ? 'kid' : t < S.found[0] ? 'fail' : t < S.online[0] ? 'found' : t < S.grow[0] ? 'online' : t < S.ask[0] ? 'grow' : t < S.finder[0] ? 'talk' : 'finder';
+  const lt = t - (k === 'talk' ? S.ask[0] : S[k][0]);
+
+  if (k === 'town') {
+    light('dusk', V3(0, 0, 0));
+    walkers.forEach((w, i) => { w.g.visible = true; w.face('sad'); const x = lerp(8 - i * 4, -6 - i * 4, prog(t, 0, 5));
+      pose(w, { walk: 1, phase: t * 5 + i, tilt: .35 }); place(w, x, 3.4 + i * 1.6, -Math.PI / 2); });
+    const p = prog(t, 0, S.town[1]);
+    shoot(V3(lerp(6, -2, p), lerp(4.2, 3.4, p), 19), V3(lerp(2, -3, p), 2.6, -2));
+  }
+  if (k === 'kid') {
+    light('dusk', V3(38, 0, 0));
+    kid.g.visible = true; kid.face('determined');
+    const fix = Math.sin(lt * 7);
+    if (lt < 2.2) { pose(kid, { tilt: -.05, armR: -.3 }); place(kid, 38.2, 1.6, -.15); shoot(V3(38.6, 3.0, 6.4), V3(38.1, 2.6, 1.6)); }
+    else { pose(kid, { armR: -1.2 + .35 * fix, armL: -.4, tilt: .25, turn: -.3 }); place(kid, 37.6, 1.5, -.9); holdItem(kid, wrench);
+      const p = out(prog(lt, 2.2, D('kid')));
+      shoot(V3(lerp(39, 42, p), lerp(3, 4.2, p), lerp(7, 10.5, p)), V3(37.2, 1.8, .2)); }
+  }
+  if (k === 'fail') {
+    light('dusk', V3(-36, 0, 0));
+    kid.g.visible = true;
+    if (lt < 2.0) {            // knock on the door, nobody comes
+      const knock = lt < 1.2 ? Math.abs(Math.sin(lt * 14)) : 0;
+      kid.face(lt < 1.3 ? 'neutral' : 'sad');
+      pose(kid, { armR: lt < 1.2 ? -1.9 + .4 * knock : 0, tilt: lt < 1.3 ? -.05 : .3 }); place(kid, -40, 0.4, Math.PI);
+      door2.rotation.y = 0;
+      shoot(V3(-35.2, 2.9, 3.8), V3(-40, 2.0, -1.2));
+    } else {                   // flyers on the pole blow away
+      kid.face('sad'); pose(kid, { tilt: .35 }); place(kid, -27.2, 6.0, .35);
+      flyers.forEach((f, i) => {
+        f.visible = true; const fly = prog(t, V.fail + 2.4 + i * .35, V.fail + 4.4 + i * .35);
+        f.position.set(-30 + .2 + fly * (8 + i * 2), 1.6 + i * .9 + fly * (3 + i), 4.18 + fly * 3); f.rotation.set(fly * 4, fly * 6, (i % 2 ? .1 : -.1) + fly * 3);
+      });
+      const p = prog(lt, 2.0, D('fail') + .3);
+      shoot(V3(lerp(-26, -26.6, p), lerp(3.4, 3.0, p), lerp(14, 12.4, p)), V3(-28.6, 2.8, 4.8));
+    }
+  }
+  if (k === 'found') {
+    light('night', V3(0, 0, 4));
+    kid.g.visible = true; pose(kid, { sit: 1, armR: -1.1, armL: -1.1, tilt: .35 }); place(kid, 0, 4.4, 0, 1);
+    holdItem(kid, phone, 1, V3(-.35, -.9, .35)); phone.rotation.set(-.9, 0, 0);
+    phoneLight.intensity = lt < 1.1 ? .5 : .12;
+    const tapT = V.found + 1.2;
+    kid.face(t > tapT ? 'shock' : 'sad');
+    if (lt < 1.1) shoot(V3(1.9, 3.2, 3.1), V3(.2, 1.3, 5.3));   // over his shoulder: the WeeekOne post on his phone       // kid on the bench at night, phone glowing
+    else shoot(V3(.35, 2.2, 6.9), V3(0, 2.0, 4.4));               // close-up: his face lights up
+  }
+  if (k === 'online') {
+    light('day', V3(0, 0, 0));
+    const p = prog(lt, 0, 6); shoot(V3(lerp(-10, 6, p), 9, 24), V3(0, 2, -2));
+  }
+  if (k === 'grow') {
+    light('day', V3(40, 0, 2));
+    kid.g.visible = true; kid.face('happy'); pose(kid, { armR: -2.6 + .3 * Math.sin(t * 6), tilt: -.05 }); place(kid, 37.8, 1.4, .25);
+    const arrive = [.0, .28, .46, .6, .7, .78, .86].map(f => V.grow - .3 + D('grow') * f);
+    let n = 0;
+    customers.forEach((c, i) => {
+      if (t < arrive[i]) return; c.g.visible = true; c.face('happy');
+      const p = prog(t, arrive[i], arrive[i] + 1.6), spot = V3(41 + (i % 4) * 1.9, 0, 3.4 + Math.floor(i / 4) * 2.4);
+      const x = lerp(56, spot.x, inout(p)); if (p > .7) n++;
+      pose(c, { walk: p < 1 ? 1 : 0, phase: t * 7 + i, armR: -.5 }); place(c, x, spot.z, p < 1 ? -Math.PI / 2 : -Math.PI * .82);
+    });
+    $('count').textContent = n;
+    const p = prog(lt, 0, D('grow') + .3);
+    shoot(V3(lerp(45, 43.5, p), lerp(6.8, 6, p), lerp(22, 20, p)), V3(41, 1.6, 2));
+  }
+  if (k === 'talk') {
+    light('day', V3(30, 0, 4));
+    [kid, fr1, fr2].forEach(c => c.g.visible = true);
+    const walkIn = prog(t, S.ask[0] - .2, V.ask + .9);
+    pose(kid, { armR: t > V.answer && t < V.noidea ? -1.6 : 0, tilt: -.05 }); place(kid, 29.6, 4.2, Math.PI * .5);
+    pose(fr1, { walk: walkIn < 1 ? 1 : 0, phase: t * 7 }); place(fr1, lerp(38, 31.8, walkIn), 4.0, -Math.PI * .5);
+    pose(fr2, { walk: walkIn < 1 ? 1 : 0, phase: t * 7 + 2, armL: t > V.noidea ? -.4 : null, armR: t > V.noidea ? -.4 : null, tilt: t > V.noidea ? .15 : 0 }); place(fr2, lerp(39, 33.6, walkIn), 4.7, -Math.PI * .55);
+    talk(fr1, 'ask', t, 'neutral'); talk(kid, 'answer', t, 'happy'); talk(fr2, 'noidea', t, t > V.noidea ? 'sad' : 'neutral');
+    if (t < S.answer[0]) shoot(V3(31.6, 3.0, 15.5), V3(31.6, 2.0, 4.2));               // friends walk up
+    else if (t < S.noidea[0]) shoot(V3(32.2, 2.75, 6.0), V3(29.6, 2.55, 4.2));              // kid answers
+    else shoot(V3(31.2, 2.75, 7.4), V3(33.6, 2.55, 4.7));                               // friend: no idea
+  }
+  if (k === 'finder') {
+    light('day', V3(30, 0, 4));
+    [kid, fr1, fr2].forEach(c => c.g.visible = true);
+    talk(kid, 'finder', t, 'happy'); fr1.face('neutral'); fr2.face('shock');
+    pose(kid, { armR: -1.6, tilt: -.05 }); place(kid, 29.6, 4.2, Math.PI * .5); pose(fr1, {}); place(fr1, 31.8, 4.0, -Math.PI * .5); pose(fr2, {}); place(fr2, 33.6, 4.7, -Math.PI * .55);
+    shoot(V3(32.2, 2.9, 9.2), V3(30.6, 2.3, 4.2));
+  }
+  // rain
+  if (rain.visible) {
+    const c = camera.position;
+    rainSeed.forEach(([x, y, z], i) => { const yy = ((y - t * 14) % 20 + 20) % 20; const X = c.x + x, Z = c.z - 6 + z - 20;
+      rp.set([X, yy, Z, X - .05, yy + .5, Z], i * 6); });
+    rainGeo.attributes.position.needsUpdate = true;
+  }
+  renderer.render(scene, camera);
+}
+
+// ---------- overlays ----------
+function layer(id, a, b, t) { const vis = t >= a - .2 && t < b + .4; const o = vis ? out(prog(t, a - .2, a + .25)) * (1 - prog(t, b, b + .4)) : 0; $(id).style.opacity = o; return o > 0; }
+window.renderFrame = (t) => {
+  renderWorld(t);
+  const D = id => S[id][1] - V[id];
+  layer('growL', S.grow[0], S.grow[1], t);
+  if (layer('onlineL', S.online[0], S.online[1], t)) {
+    const dn = 1 + Math.floor(clamp((t - S.online[0]) / 1.0) * 6); $('dn').innerHTML = dn === 7 ? '<em>7</em>' : dn;
+    [['cMap', .3, -3], ['cWeb', .5, 3], ['cIg', .72, -3]].forEach(([id, f, r]) => {
+      const p = back(prog(t, V.online + D('online') * f, V.online + D('online') * f + .5));
+      $(id).style.opacity = clamp(p * 1.5); $(id).style.transform = `translateY(${(1 - p) * 100}px) scale(${.8 + .2 * clamp(p)}) rotate(${r * (1 - clamp(p)) + r * .4}deg)`;
+    });
+  }
+  if (layer('finderL', V.finder + 1.0, S.finder[1], t)) {
+    $('ph10').style.transform = `translateY(${(1 - out(prog(t, V.finder + .8, V.finder + 1.4))) * 200}px)`;
+    [['m1', 1.6], ['m2', 2.4], ['m3', 3.2]].forEach(([id, d]) => { const p = back(prog(t, V.finder + d, V.finder + d + .4)); $(id).style.opacity = clamp(p * 2); $(id).style.transform = `translateY(${(1 - clamp(p)) * 30}px)`; });
+  }
+  if (layer('endL', S.end[0], window.DURATION + 1, t)) {
+    const lg = back(prog(t, S.end[0] + .1, S.end[0] + .7));
+    $('logo').style.opacity = clamp(lg * 1.4); $('logo').style.transform = `scale(${.8 + .2 * clamp(lg, 0, 1.1)})`;
+    [['e1', .3], ['e2', 1.2], ['e3', 1.6], ['e4', 2.7], ['e5', 3.0]].forEach(([id, d]) => { const p = out(prog(t, S.end[0] + d, S.end[0] + d + .45)); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - p) * 30}px)`; });
+  }
+  // captions: one word at a time, white with a black outline (hidden while the phone or end card is up)
+  const overlay = (t > V.finder + 1.0 && t < S.end[0]) || t >= S.end[0] - .1;
+  const w = !overlay ? WORDS.find(x => t >= x.a && t < x.b + .12) : null;
+  ['capB', 'capF'].forEach(id => { $(id).textContent = w ? w.w : ''; });
+  if (w) { const p = back(clamp((t - w.a) / .14)); $('cap').style.transform = `scale(${.75 + .25 * clamp(p, 0, 1.15)})`; }
+};
+
+(async () => {
+  await buildTimeline();
+  // the phone screen shows the WeeekOne post
+  const logo = new Image(); logo.src = '../../assets/logo/weeekone-logo-dark.svg'; await logo.decode().catch(() => {});
+  await document.fonts.ready;
+  phoneM.emissiveMap = canvasTex(220, 410, (g, w, h) => {
+    g.fillStyle = '#02070A'; g.fillRect(0, 0, w, h);
+    const gr = g.createRadialGradient(60, 60, 10, 60, 60, 260); gr.addColorStop(0, 'rgba(2,151,222,.7)'); gr.addColorStop(1, 'rgba(2,151,222,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.drawImage(logo, 20, 110, 180, 180 * logo.naturalHeight / logo.naturalWidth || 40);
+    g.fillStyle = '#fff'; g.font = '800 26px Figtree'; g.textAlign = 'center'; g.fillText('Online in', w / 2, 230); g.fillStyle = '#FC734D'; g.fillText('1 week', w / 2, 262);
+    g.fillStyle = '#FC734D'; g.beginPath(); g.roundRect(40, 300, 140, 40, 20); g.fill(); g.fillStyle = '#02070A'; g.font = '800 16px Figtree'; g.fillText('Free demo', w / 2, 326);
+  });
+  phoneM.needsUpdate = true;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.renderFrame(0);
+  window._ready(true);
+})();
+</script>
+</body>
+</html>

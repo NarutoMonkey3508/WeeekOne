@@ -1,0 +1,17 @@
+{
+  "voice": "am_onyx",
+  "speed": 0.95,
+  "lines": [
+    { "id": "town",    "text": "In this town, money was tight, and jobs were hard to find." },
+    { "id": "kid",     "text": "But one kid worked harder than anyone. He started his own business, fixing bikes." },
+    { "id": "fail",    "text": "He made flyers. He knocked on doors. Nothing worked. Nobody could find him." },
+    { "id": "found",   "text": "Then, he found Week One." },
+    { "id": "online",  "text": "One week later, he had a Google listing, a website, and an Instagram page." },
+    { "id": "grow",    "text": "And the customers kept coming. More, and more." },
+    { "id": "ask",     "text": "Yo, how did you do that?", "voice": "af_nova", "speed": 1.05 },
+    { "id": "answer",  "text": "Easy. I used Week One.", "voice": "am_puck", "speed": 1.05 },
+    { "id": "noidea",  "text": "But we don't even have a business idea.", "voice": "am_liam", "speed": 1.05 },
+    { "id": "finder",  "text": "No worries. Use the free idea assistant on their website. It helps you find one.", "voice": "am_puck", "speed": 1.05 },
+    { "id": "end",     "text": "Got a business, or just an idea? Week One. Link in bio." }
+  ]
+}
