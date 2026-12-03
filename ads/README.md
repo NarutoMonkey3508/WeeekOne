@@ -81,3 +81,7 @@ To re-render: `AD=story-ad node render.js`. Voice: edit `story-ad/voice/script.j
 `town-ad/weeekone-town-ad.mp4` (and the smaller `-phone.mp4` copy): about 45 seconds, 9:16. A drawn cartoon story told by a deep "In this town…" narrator: money is tight and jobs are hard to find, a hard-working kid starts a bike-fixing business, flyers and knocking on doors don't work, he finds WeeekOne, one week later he has a Google listing, a website and Instagram, and customers start coming. His friends ask how he did it ("I used WeeekOne"), say they don't have an idea, and he points them to the free idea assistant on the website. The kid and his friends have their own voices (`voice` per line in `script.json`; `voice.py` supports that now). The kid, his friends and "SpokeFix" are made up, and the busy scene says "Dramatization. Made-up story; results vary."
 
 To re-render: `AD=town-ad node render.js`. Voice: edit `town-ad/voice/script.json` (and `TEXT` in `ad.html` for the narrator captions, or the speech bubbles), run `python voice.py <kokoro folder> town-ad`, then `town-ad/music/make_music.py`.
+
+## Blocky 3D version of the "In this town" ad (`blocky-ad/`)
+
+`blocky-ad/weeekone-blocky-ad.mp4` (and the smaller `-phone.mp4` copy): the same story, voices and music as `town-ad`, rebuilt as a 3D blocky town with three.js. The characters, faces, buildings and textures are original, drawn in code. Captions show one word at a time, white with a black outline, in the middle of the screen. To re-render (about 25 minutes): `AD=blocky-ad node render.js`.
