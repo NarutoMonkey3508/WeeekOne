@@ -7,7 +7,7 @@ cfg = json.load(open(os.path.join(vdir, 'script.json')))
 k = Kokoro(os.path.join(sys.argv[1], 'kokoro-v1.0.onnx'), os.path.join(sys.argv[1], 'voices-v1.0.bin'))
 durs = {}
 for line in cfg['lines']:
-    audio, sr = k.create(line['text'], voice=cfg['voice'], speed=cfg['speed'], lang='en-us')
+    audio, sr = k.create(line['text'], voice=line.get('voice', cfg['voice']), speed=line.get('speed', cfg['speed']), lang='en-us')  # a line can pick its own voice
     sf.write(os.path.join(vdir, line['id'] + '.wav'), audio, sr)
     durs[line['id']] = round(len(audio) / sr, 3)
 json.dump(durs, open(os.path.join(vdir, 'durations.json'), 'w'), indent=2)

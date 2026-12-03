@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- WeeekOne "In this town" story ad: about 45 s, 9:16 (1080x1920). Rendered by ../render.js (AD=town-ad).
+     A drawn cartoon story. The kid, his friends and "SpokeFix" are made up; marked as a dramatization on screen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne town ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; color: #fff; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  svg text { font-family: "Figtree", sans-serif; font-weight: 800; }
+  #bg { position: absolute; inset: 0; }
+  #cap { position: absolute; left: 0; right: 0; top: 120px; height: 200px; text-align: center; z-index: 40; }
+  #cap span { position: absolute; left: 0; right: 0; font: 800 128px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  #capB { -webkit-text-stroke: 26px #02070A; color: #02070A; }
+  #capF { color: #fff; }
+  .chip { position: absolute; padding: 22px 30px; border-radius: 26px; background: rgba(2,7,10,.82); border: 2px solid rgba(255,255,255,.15); }
+  .chip small { display: block; font: 700 22px/1 "Figtree"; letter-spacing: .14em; text-transform: uppercase; color: #9DB3C0; margin-bottom: 10px; }
+  .chip b { font: 800 84px/1 "Bricolage Grotesque"; }
+  .note { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font: 700 26px/1 "Figtree"; color: rgba(255,255,255,.8); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+  .bubble { position: absolute; background: #fff; color: #02070A; font: 800 50px/1.15 "Figtree"; padding: 30px 38px; border-radius: 40px; box-shadow: 0 20px 50px -10px rgba(0,0,0,.5); opacity: 0; max-width: 640px; }
+  .bubble::after { content: ""; position: absolute; bottom: -26px; width: 0; height: 0; border: 20px solid transparent; border-top: 30px solid #fff; }
+  .bubble.l::after { left: 70px; } .bubble.r::after { right: 70px; } .bubble.c::after { left: 50%; margin-left: -20px; }
+  .bubble em { font-style: normal; color: #FC734D; }
+
+  .phone { position: absolute; left: 190px; top: 380px; width: 700px; height: 1300px; border-radius: 90px; background: #0B1014; padding: 22px; box-sizing: border-box;
+           box-shadow: 0 0 0 3px rgba(255,255,255,.1), 0 50px 120px -20px rgba(0,0,0,.8); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 70px; overflow: hidden; }
+  .isl { position: absolute; left: 50%; top: 22px; width: 170px; height: 48px; margin-left: -85px; background: #0B1014; border-radius: 30px; z-index: 5; }
+  .status { position: absolute; left: 60px; top: 30px; font: 800 30px/1 "Figtree"; z-index: 5; }
+  .post { position: absolute; left: 0; right: 0; height: 640px; padding: 24px 30px; box-sizing: border-box; }
+  .post .who { display: flex; align-items: center; gap: 18px; font: 800 30px/1 "Figtree"; color: #DCE3E8; margin-bottom: 20px; }
+  .post .who i { width: 64px; height: 64px; border-radius: 50%; display: block; }
+  .post .img { height: 520px; border-radius: 30px; }
+  .wk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; border: 3px solid #FC734D; background: #02070A;
+        background-image: radial-gradient(ellipse at 30% 10%, rgba(2,151,222,.5), transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(252,115,77,.45), transparent 60%); }
+  .wk img { width: 420px; } .wk b { font: 800 60px/1.02 "Bricolage Grotesque"; color: #fff; padding: 0 30px; } .wk b em { font-style: normal; color: #FC734D; }
+  .wk span { background: #FC734D; color: #02070A; font: 800 34px/1 "Figtree"; padding: 22px 38px; border-radius: 999px; }
+  .ripple { position: absolute; width: 60px; height: 60px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+
+  .card { position: absolute; border-radius: 36px; background: #fff; color: #202124; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); opacity: 0; }
+  .card .lbl { position: absolute; bottom: 18px; right: 18px; background: #02070A; color: #fff; font: 800 22px/1 "Figtree"; letter-spacing: .12em; padding: 10px 16px; border-radius: 999px; text-transform: uppercase; z-index: 2; }
+  .tag { position: absolute; left: 50%; transform: translateX(-50%); font: 800 26px/1 "Figtree"; letter-spacing: .12em; text-transform: uppercase; color: #02070A; background: rgba(255,255,255,.92); padding: 14px 22px; border-radius: 999px; white-space: nowrap; }
+  #day { position: absolute; left: 0; right: 0; top: 370px; text-align: center; font: 800 54px/1 "Figtree"; letter-spacing: .14em; color: #9DB3C0; }
+  #day b { display: block; font: 800 220px/1 "Bricolage Grotesque"; color: #fff; margin-top: 10px; } #day b em { font-style: normal; color: #FC734D; }
+
+  /* idea assistant mock */
+  .ia { background: #02070A; color: #fff; padding: 100px 34px 0; box-sizing: border-box; }
+  .ia .url { text-align: center; font: 700 24px/1 "Figtree"; color: #8FA3AE; margin-bottom: 26px; }
+  .ia h3 { margin: 0 0 8px; font: 800 64px/1 "Bricolage Grotesque"; } .ia h3 em { font-style: normal; color: #FC734D; }
+  .ia p { margin: 0 0 30px; font: 600 26px/1.35 "Figtree"; color: #B9CBD6; }
+  .msg { max-width: 82%; padding: 24px 28px; border-radius: 30px; font: 700 30px/1.3 "Figtree"; margin-bottom: 18px; opacity: 0; }
+  .msg.bot { background: #142029; border: 2px solid rgba(255,255,255,.08); border-bottom-left-radius: 8px; }
+  .msg.me { background: #FC734D; color: #02070A; margin-left: auto; border-bottom-right-radius: 8px; }
+  .msg b { color: #FFB59E; }
+
+  #logo { position: absolute; left: 50%; top: 520px; width: 860px; margin-left: -430px; }
+  .cta { position: absolute; left: 0; right: 0; text-align: center; }
+  .pill { display: inline-block; font: 800 54px/1 "Figtree"; padding: 34px 56px; border-radius: 999px; background: #FC734D; color: #02070A; box-shadow: 0 0 60px rgba(252,115,77,.55); }
+  .pill.ghost { background: transparent; color: #fff; box-shadow: none; border: 4px solid #5CC3FF; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- 1: the town -->
+<div class="layer" id="L1"><svg width="1080" height="1920" viewBox="0 0 1080 1920" id="townSvg">
+  <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3A4F"/><stop offset="1" stop-color="#5B6577"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="url(#dusk)"/>
+  <g id="townRow"></g>
+  <rect y="1500" width="1080" height="420" fill="#3A3F48"/><rect y="1490" width="1080" height="24" fill="#6C727C"/>
+  <g stroke="#C9CED6" stroke-width="10" stroke-dasharray="80 70" opacity=".5"><line x1="-40" y1="1760" x2="1200" y2="1760"/></g>
+  <g id="lamp"><rect x="930" y="900" width="18" height="600" fill="#22262C"/><rect x="890" y="880" width="100" height="30" rx="10" fill="#22262C"/><ellipse cx="940" cy="920" rx="40" ry="14" fill="#FFE3A0" opacity=".8"/></g>
+  <g id="paper"><rect x="-40" y="-26" width="80" height="52" rx="4" fill="#D9D3C5"/><path d="M-28 -10 h56 M-28 4 h40" stroke="#8A8577" stroke-width="5"/></g>
+  <g id="rain" stroke="#B8C4D6" stroke-width="3" opacity=".45"></g>
+  <g id="walkers"></g>
+</svg></div>
+
+<!-- 2 & 6: the garage (night = starting out, day = busy) -->
+<div class="layer" id="L2"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#D9C4A3" id="gWall"/>
+  <rect x="60" y="360" width="960" height="1180" rx="10" fill="#4A3A2C" id="gOpen"/>
+  <rect x="80" y="380" width="920" height="1140" fill="#2A221B" id="gIn"/>
+  <g id="pegboard"><rect x="140" y="440" width="380" height="260" rx="10" fill="#8C6A48"/>
+    <g fill="#C8CDD3"><rect x="180" y="480" width="16" height="120" rx="6"/><rect x="230" y="480" width="16" height="150" rx="6"/><circle cx="320" cy="520" r="34" fill="none" stroke="#C8CDD3" stroke-width="10"/><rect x="400" y="470" width="60" height="20" rx="8"/><rect x="420" y="490" width="20" height="120" rx="6"/></g></g>
+  <g id="sign" transform="translate(760 520) rotate(4)"><rect x="-170" y="-80" width="340" height="170" rx="8" fill="#C9A26B"/><text y="-8" text-anchor="middle" font-size="54" fill="#2A221B">BIKE FIX</text><text y="60" text-anchor="middle" font-size="58" fill="#B2361E">$10</text></g>
+  <rect y="1540" width="1080" height="380" fill="#8E8A84" id="gFloor"/>
+  <g id="gBike"></g>
+  <g id="gKid"></g>
+  <g id="queue"></g>
+  <rect id="gNight" width="1080" height="1920" fill="#0B1428" opacity=".35"/>
+</svg>
+<div class="chip" id="chip2" style="left:110px;top:760px"><small>Customers</small><b id="count2">0</b></div>
+<div class="note" id="note2">Dramatization. Made-up story; results vary.</div>
+</div>
+
+<!-- 3: nothing worked -->
+<div class="layer" id="L3"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#46505F"/>
+  <rect y="1500" width="1080" height="420" fill="#3A3F48"/>
+  <rect x="170" y="330" width="60" height="1200" fill="#6B4E36"/><rect x="80" y="400" width="240" height="22" fill="#6B4E36"/>
+  <g id="flyers"></g>
+  <g id="door3"><rect x="640" y="760" width="330" height="740" fill="#7A5A3E"/><rect x="670" y="790" width="270" height="710" fill="#9C7650" id="door3p"/><circle cx="910" cy="1150" r="14" fill="#E8C27A"/></g>
+  <g id="kid3"></g>
+</svg>
+<div class="bubble r" id="nope" style="left:560px;top:590px">No thanks.</div>
+<div class="chip" id="chip3" style="left:60px;top:880px"><small>Customers</small><b>0</b></div>
+</div>
+
+<!-- 4: finds WeeekOne -->
+<div class="layer" id="L4">
+  <div class="phone" id="ph4"><div class="scr" style="background:#0E1418"><div class="isl"></div><div class="status">10:52</div>
+    <div id="feed" style="position:absolute;left:0;right:0;top:110px"></div><div class="ripple" id="rip"></div></div></div>
+</div>
+
+<!-- 5: one week later -->
+<div class="layer" id="L5">
+  <div id="day">DAY<b><span id="dn">1</span></b></div>
+  <div class="card" id="cMap" style="left:60px;top:760px;width:560px;height:450px">
+    <svg width="560" height="210" viewBox="0 0 560 210"><rect width="560" height="210" fill="#E9EFE3"/><g stroke="#fff" stroke-width="22"><path d="M0 120 H560"/><path d="M220 0 V210"/></g>
+      <path d="M320 40 c-26 0 -44 20 -44 44 c0 32 44 74 44 74 s44 -42 44 -74 c0 -24 -18 -44 -44 -44z" fill="#EA4335"/><circle cx="320" cy="84" r="16" fill="#fff"/></svg>
+    <div style="padding:26px 30px"><div style="font:800 38px Figtree">SpokeFix Bike Repair</div><div style="font:700 26px Figtree;color:#5F6368;margin:10px 0 22px">Bike repair · <span style="color:#188038">Open now</span></div>
+      <div style="display:flex;gap:14px"><span style="background:#0B57D0;color:#fff;font:800 24px Figtree;padding:14px 24px;border-radius:999px">Directions</span><span style="border:2px solid #C4C7C5;color:#0B57D0;font:800 24px Figtree;padding:12px 24px;border-radius:999px">Website</span></div></div>
+    <div class="lbl">Google listing</div></div>
+  <div class="card" id="cWeb" style="right:60px;top:1040px;width:560px;height:470px">
+    <div style="height:56px;background:#EDEFF1;display:flex;align-items:center;gap:12px;padding:0 22px"><i style="width:16px;height:16px;border-radius:50%;background:#FF6159;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#FFBD2E;display:block"></i><i style="width:16px;height:16px;border-radius:50%;background:#28C941;display:block"></i><span style="margin-left:16px;background:#fff;border-radius:12px;padding:8px 18px;font:700 20px Figtree;color:#5F6368">spokefix.ca</span></div>
+    <div style="height:414px;background:linear-gradient(135deg,#0F5132,#2BA36A);padding:44px 40px;box-sizing:border-box;color:#EFFFF6">
+      <div style="font:800 26px Figtree;letter-spacing:.14em">SPOKEFIX</div><div style="font:800 66px/1 'Bricolage Grotesque';margin:30px 0 24px">Flat tire?<br>Fixed today.</div>
+      <div style="display:inline-block;background:#EFFFF6;color:#0F5132;font:800 28px Figtree;padding:20px 30px;border-radius:999px">Book a fix</div></div>
+    <div class="lbl">Website</div></div>
+  <div class="card" id="cIg" style="left:110px;top:1360px;width:500px;height:380px">
+    <div style="display:flex;align-items:center;gap:24px;padding:40px 30px 22px"><i style="width:110px;height:110px;border-radius:50%;display:block;background:linear-gradient(135deg,#0F5132,#2BA36A);box-shadow:0 0 0 5px #fff,0 0 0 9px #E1306C"></i>
+      <div><div style="font:800 34px Figtree">@spokefix</div><div style="font:700 24px Figtree;color:#5F6368;margin-top:8px">Bike repair · Book in bio</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px"><i style="height:150px;background:#2BA36A;display:block"></i><i style="height:150px;background:#0F5132;display:block"></i><i style="height:150px;background:#7CD3A6;display:block"></i></div>
+    <div class="lbl">Instagram</div></div>
+  <div class="tag" style="top:1790px">Example business</div>
+</div>
+
+<!-- 7-9: friends -->
+<div class="layer" id="L7"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F2"/><stop offset="1" stop-color="#CBEBFF"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="url(#sky7)"/>
+  <g fill="#9FB7C9"><rect x="0" y="700" width="220" height="760"/><rect x="240" y="820" width="180" height="640"/><rect x="660" y="760" width="200" height="700"/><rect x="880" y="660" width="200" height="800"/></g>
+  <rect y="1460" width="1080" height="460" fill="#B8B3AA"/><rect y="1450" width="1080" height="20" fill="#D6D1C7"/>
+  <g id="friends"></g>
+</svg>
+<div class="bubble l" id="b1" style="left:40px;top:640px">Yo, how did you <em>do that?</em></div>
+<div class="bubble c" id="b2" style="left:300px;top:560px">Easy. I used <em>WeeekOne.</em></div>
+<div class="bubble r" id="b3" style="left:340px;top:640px">But we don't even have a <em>business idea.</em></div>
+</div>
+
+<!-- 10: idea assistant -->
+<div class="layer" id="L10">
+  <div class="phone" id="ph10"><div class="scr ia"><div class="isl"></div>
+    <div class="url">weeekone.netlify.app</div>
+    <h3>Find your <em>idea</em></h3><p>Free idea assistant. Answer a few questions and get ideas that fit you.</p>
+    <div class="msg bot" id="m1">What do you enjoy doing, or what are you good at?</div>
+    <div class="msg me" id="m2">Drawing and sneakers</div>
+    <div class="msg bot" id="m3">Here are 3 ideas that fit you:<br><b>Custom sneaker art</b><br><b>Sticker shop</b><br><b>Pet portraits</b></div>
+  </div></div>
+  <div class="tag" style="top:1730px">Example chat</div>
+</div>
+
+<!-- end -->
+<div class="layer" id="L11">
+  <img id="logo" src="../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <div class="cta" id="e1" style="top:820px"><div style="font:700 56px/1.3 Figtree">Got a business, or just an idea?</div></div>
+  <div class="cta" id="e2" style="top:1000px"><span class="pill">Get online in 1 week</span></div>
+  <div class="cta" id="e3" style="top:1180px"><span class="pill ghost">Find your idea, free</span></div>
+  <div class="cta" id="e4" style="top:1400px"><span style="font:800 54px/1.2 Figtree">Link in bio · @weeek.one</span></div>
+  <div class="cta" id="e5" style="top:1500px"><span style="font:700 42px/1 Figtree;color:#B9CBD6">weeekone.netlify.app</span></div>
+</div>
+
+<div id="cap"><span id="capB"></span><span id="capF"></span></div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = p => 1 - Math.pow(1 - p, 4);
+const inout = p => p < .5 ? 8 * p ** 4 : 1 - Math.pow(-2 * p + 2, 4) / 2;
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+
+const ORDER = ['town', 'kid', 'fail', 'found', 'online', 'grow', 'ask', 'answer', 'noidea', 'finder', 'end'];
+const TEXT = {
+  town: 'In this town, money was tight, and jobs were hard to find.',
+  kid: 'But one kid worked harder than anyone. He started his own business, fixing bikes.',
+  fail: 'He made flyers. He knocked on doors. Nothing worked. Nobody could find him.',
+  found: 'Then, he found WeeekOne.',
+  online: 'One week later, he had a Google listing, a website, and an Instagram page.',
+  grow: 'And the customers kept coming. More, and more.',
+  finder: 'No worries. Use the free idea assistant on their website. It helps you find one.',
+};
+const HOT = new Set(['town', 'tight', 'jobs', 'harder', 'business', 'Nothing', 'Nobody', 'WeeekOne', 'week', 'Google', 'website', 'Instagram', 'customers', 'more', 'free', 'idea', 'assistant']);
+const LEAD = .5, GAP = .4, TAIL = 2.8;
+let S = {}, V = {}, Dur = {}, WORDS = [];
+async function buildTimeline() {
+  const d = await (await fetch('voice/durations.json')).json(); Dur = d;
+  let cur = LEAD;
+  ORDER.forEach(id => { V[id] = cur; cur += d[id] + GAP; });
+  window.VOICE_STARTS = V; window.DURATION = cur - GAP + TAIL;
+  ORDER.forEach((id, i) => { S[id] = [i ? V[id] - .3 : 0, i < ORDER.length - 1 ? V[ORDER[i + 1]] - .3 : window.DURATION]; });
+  Object.keys(TEXT).forEach(id => {
+    const ws = TEXT[id].split(' ');
+    const wt = ws.map(w => w.replace(/[^\w']/g, '').length + 2.5 + (/[.,:?]$/.test(w) ? 3 : 0));
+    const tot = wt.reduce((a, b) => a + b, 0), span = d[id] - .15;
+    let c = V[id] + .05;
+    ws.forEach((w, i) => { WORDS.push({ w: w.replace(/[.,:]$/, ''), a: c, b: c + span * wt[i] / tot }); c += span * wt[i] / tot; });
+  });
+}
+
+// ---------- drawing helpers ----------
+// A front-facing cartoon person, feet at (0,0), about 700 tall at scale 1.
+// mood: -1 sad .. 1 happy; talk: 0..1 mouth open; arm: right-arm raise 0..1; hair: 'cap' | 'short' | 'curly' | 'puffs'
+function person({ shirt = '#3E7CB1', skin = '#C68B5C', hairC = '#2A1A12', hair = 'short', mood = 0, talk = 0, arm = 0, wrench = false, look = 0 }) {
+  const my = 0, mouth = talk > .05
+    ? `<ellipse cx="0" cy="${-505}" rx="${22}" ry="${6 + 16 * talk}" fill="#5A2A1A"/>`
+    : `<path d="M-30 -510 Q0 ${-510 + 28 * mood} 30 -510" stroke="#5A2A1A" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const bl = mood < 0 ? 'M-62 -600 L-24 -612' : 'M-62 -610 L-24 -614', br = mood < 0 ? 'M24 -612 L62 -600' : 'M24 -614 L62 -610';
+  const hairs = {
+    short: `<path d="M-100 -560 Q-104 -680 0 -680 Q104 -680 100 -560 Q80 -630 0 -630 Q-80 -630 -100 -560Z" fill="${hairC}"/>`,
+    cap: `<path d="M-100 -580 Q-100 -690 0 -690 Q100 -690 100 -580 Z" fill="#FC734D"/><path d="M60 -600 Q130 -600 150 -575 L100 -570 Z" fill="#E0593A"/><rect x="-100" y="-596" width="200" height="20" rx="8" fill="#E0593A"/>`,
+    curly: [...Array(9)].map((_, i) => `<circle cx="${-88 + i * 22}" cy="${-640 - Math.sin(i / 8 * Math.PI) * 40}" r="36" fill="${hairC}"/>`).join(''),
+    puffs: `<path d="M-100 -560 Q-104 -680 0 -680 Q104 -680 100 -560 Q80 -630 0 -630 Q-80 -630 -100 -560Z" fill="${hairC}"/><circle cx="-110" cy="-650" r="46" fill="${hairC}"/><circle cx="110" cy="-650" r="46" fill="${hairC}"/>`,
+  };
+  const ax = 120 + 30 * arm, ay = -260 - 230 * arm;
+  return `<g>
+    <rect x="-70" y="-180" width="58" height="180" rx="20" fill="#2B3A67"/><rect x="12" y="-180" width="58" height="180" rx="20" fill="#2B3A67"/>
+    <ellipse cx="-44" cy="0" rx="46" ry="18" fill="#1A1A1A"/><ellipse cx="44" cy="0" rx="46" ry="18" fill="#1A1A1A"/>
+    <path d="M-125 -160 Q-140 -420 0 -430 Q140 -420 125 -160 Z" fill="${shirt}"/>
+    <path d="M-115 -390 Q-160 -300 -140 -200" stroke="${shirt}" stroke-width="52" fill="none" stroke-linecap="round"/><circle cx="-140" cy="-195" r="26" fill="${skin}"/>
+    <path d="M115 -390 Q${ax + 20} ${(ay - 390) / 2} ${ax} ${ay}" stroke="${shirt}" stroke-width="52" fill="none" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="26" fill="${skin}"/>
+    ${wrench ? `<g transform="translate(${ax} ${ay}) rotate(${-30 - 40 * arm})"><rect x="-10" y="-110" width="20" height="100" rx="8" fill="#AEB6BF"/><path d="M-26 -130 a26 26 0 1 1 52 0 l-12 0 l0 18 l-28 0 l0 -18 z" fill="#AEB6BF"/></g>` : ''}
+    <rect x="-28" y="-460" width="56" height="50" rx="20" fill="${skin}"/>
+    <circle cx="0" cy="-560" r="100" fill="${skin}"/>
+    ${hairs[hair]}
+    <circle cx="${-38 + look * 10}" cy="-570" r="11" fill="#1A120D"/><circle cx="${38 + look * 10}" cy="-570" r="11" fill="#1A120D"/>
+    <path d="${bl}" stroke="#2A1A12" stroke-width="8" stroke-linecap="round"/><path d="${br}" stroke="#2A1A12" stroke-width="8" stroke-linecap="round"/>
+    ${mouth}
+    <circle cx="-62" cy="-525" r="15" fill="#E58A6A" opacity=".4"/><circle cx="62" cy="-525" r="15" fill="#E58A6A" opacity=".4"/>
+  </g>`;
+}
+function bike(color = '#E0565B') {
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="-170" cy="0" r="110" stroke="#1E1E1E" stroke-width="22"/><circle cx="170" cy="0" r="110" stroke="#1E1E1E" stroke-width="22"/>
+    <circle cx="-170" cy="0" r="10" fill="#888"/><circle cx="170" cy="0" r="10" fill="#888"/>
+    <path d="M-170 0 L-40 0 L60 -150 L-80 -150 Z M-40 0 L-90 -190 M60 -150 L170 0 M60 -150 L40 -230" stroke="${color}" stroke-width="20"/>
+    <path d="M-130 -195 L-50 -195" stroke="#1E1E1E" stroke-width="24"/><path d="M10 -235 L70 -235" stroke="#1E1E1E" stroke-width="16"/></g>`;
+}
+const KID = { shirt: '#2D9CDB', skin: '#B97A50', hairC: '#1C1C1C', hair: 'cap' };
+const FRIEND1 = { shirt: '#8E5BC0', skin: '#F1C9A5', hairC: '#6B3E26', hair: 'puffs' };
+const FRIEND2 = { shirt: '#4CAF7A', skin: '#8D5A3B', hairC: '#1C1C1C', hair: 'curly' };
+
+// town row
+function makeTown() {
+  const shops = [[30, 'CLOSED', '#7A6F66'], [370, 'FOR LEASE', '#6E7A72'], [710, 'NOT HIRING', '#7A6870']];
+  $('townRow').innerHTML = shops.map(([x, sgn, c]) => `<g transform="translate(${x} 0)">
+    <rect y="760" width="340" height="740" fill="${c}"/><rect x="-10" y="740" width="360" height="40" fill="#4C4640"/>
+    <rect x="30" y="860" width="280" height="360" fill="#262B33"/><rect x="30" y="1260" width="120" height="240" fill="#3A3530"/>
+    <g transform="translate(170 1040) rotate(${x % 3 ? -6 : 5})"><rect x="-120" y="-44" width="240" height="88" rx="8" fill="#EFE7D6"/><text y="18" text-anchor="middle" font-size="44" fill="#B2361E">${sgn}</text></g>
+    <path d="M-10 780 l40 60 l40 -60 l40 60 l40 -60 l40 60 l40 -60 l40 60 l40 -60 l40 60" fill="none" stroke="#4C4640" stroke-width="10" opacity=".7"/></g>`).join('');
+  let r = ''; for (let i = 0; i < 90; i++) r += `<line data-x="${(i * 137) % 1100}" data-y="${(i * 271) % 1920}" x1="0" y1="0" x2="-14" y2="60"/>`;
+  $('rain').innerHTML = r;
+}
+const FEED = [['#3A6EA5', 'travel.pics'], ['#E07A5F', 'foodie_daily'], ['#81B29A', 'skate.clips'], ['#F2CC8F', 'cat.memes'], ['#6D597A', 'gym.goals'], ['WK', 'weeek.one']];
+function makeFeed() {
+  $('feed').innerHTML = FEED.map(([c, n], i) => c === 'WK'
+    ? `<div class="post" style="top:${i * 640}px"><div class="who"><i style="background:#FC734D"></i>${n}<span style="color:#7E8C95;font-weight:700"> · Sponsored</span></div>
+       <div class="img wk"><img src="../../assets/logo/weeekone-logo-dark.svg" alt=""><b>Your business online in <em>1 week</em></b><span id="wkBtn">Get a free demo</span></div></div>`
+    : `<div class="post" style="top:${i * 640}px"><div class="who"><i style="background:${c}"></i>${n}</div><div class="img" style="background:linear-gradient(160deg,${c},#1D262C)"></div></div>`).join('');
+}
+const LOOKS = [['#E0565B', '#2A1A12', '#F1C9A5', 'short'], ['#F2A541', '#1C1C1C', '#8D5A3B', 'curly'], ['#3D5A80', '#6B3E26', '#C68B5C', 'puffs'], ['#6C8E3A', '#2A1A12', '#F1C9A5', 'short'],
+  ['#D94F8A', '#1C1C1C', '#B97A50', 'curly'], ['#2D9CDB', '#E3B23C', '#F1C9A5', 'short'], ['#8E5BC0', '#2A1A12', '#8D5A3B', 'puffs']];
+
+function layer(id, a, b, t, first) {
+  const vis = t >= a - .2 && t < b + .4;
+  const o = vis ? (first ? 1 : out(prog(t, a - .2, a + .25))) * (1 - prog(t, b, b + .4)) : 0;
+  $(id).style.opacity = o; return o > 0;
+}
+const talking = (t, id) => t >= V[id] && t < V[id] + Dur[id] - .05 ? .25 + .75 * Math.abs(Math.sin((t - V[id]) * 15)) : 0;
+
+window.renderFrame = (t) => {
+  const D = id => S[id][1] - V[id];
+  const dark = t < S.found[0];
+  $('bg').style.background = dark ? 'radial-gradient(ellipse 80% 50% at 50% 40%, rgba(2,151,222,.3), transparent 70%), #02070A'
+    : 'radial-gradient(ellipse 70% 45% at 30% 15%, rgba(2,151,222,.5), transparent 70%), radial-gradient(ellipse 65% 40% at 70% 90%, rgba(252,115,77,.45), transparent 70%), #02070A';
+
+  // 1 town
+  if (layer('L1', 0, S.town[1], t, true)) {
+    $('townSvg').style.transform = `scale(${1.08 - .06 * prog(t, 0, S.town[1])}) translateX(${lerp(20, -20, prog(t, 0, S.town[1]))}px)`;
+    [...$('rain').children].forEach(l => { const y = (+l.dataset.y + t * 1400) % 1980 - 60, x = +l.dataset.x - (t * 230) % 60; l.setAttribute('transform', `translate(${x} ${y})`); });
+    const pp = prog(t, .3, S.town[1]); $('paper').setAttribute('transform', `translate(${lerp(-60, 1140, pp)} ${1640 - Math.abs(Math.sin(pp * 10)) * 90}) rotate(${pp * 700})`);
+    $('walkers').innerHTML = [[0, '#55606E'], [1.6, '#4C5562']].map(([d, c]) => { const p = prog(t, d, d + 4.5);
+      return `<g transform="translate(${lerp(1150, -150, p)} ${1700 + Math.abs(Math.sin(t * 6 + d)) * 8}) scale(.55)" opacity=".85">${person({ shirt: c, skin: '#9A8B80', hairC: '#3A3A3A', hair: 'short', mood: -1, look: -1 })}</g>`; }).join('');
+  }
+
+  // 2 & 6 garage
+  const inKid = t < S.fail[0] + .4;
+  if (layer('L2', inKid ? S.kid[0] : S.grow[0], inKid ? S.kid[1] : S.grow[1], t)) {
+    const day = inKid ? 0 : 1;
+    $('gNight').setAttribute('opacity', day ? 0 : .38);
+    $('gIn').setAttribute('fill', day ? '#4A3B2E' : '#2A221B');
+    const a = inKid ? S.kid[0] : S.grow[0];
+    const fix = inKid ? Math.abs(Math.sin((t - a) * 4)) : .2;
+    $('gBike').innerHTML = `<g transform="translate(330 1400) scale(.95)">${bike('#E0565B')}</g>`;
+    $('gKid').innerHTML = `<g transform="translate(${inKid ? 760 : 760} ${inKid ? 1560 : 1530}) scale(${inKid ? 1.15 : .85})">${person({ ...KID, mood: inKid ? .6 : 1, arm: inKid ? .3 + .3 * fix : .9, wrench: inKid, look: inKid ? -1 : 0 })}</g>`;
+    let n = 0, q = '';
+    if (!inKid) {
+      const arrive = [.05, .3, .48, .62, .72, .8, .88].map(f => V.grow - .2 + D('grow') * f);
+      LOOKS.forEach(([shirt, hairC, skin, hair], i) => {
+        const a2 = arrive[i]; if (t < a2) return;
+        const p = inout(prog(t, a2, a2 + 1)); if (p > .6) n++;
+        const sx = 1250 - p * (1250 - (i >= 4 ? 200 + (i - 4) * 300 : 140 + i * 270)), sy = i >= 4 ? 1830 : 1700;
+        q += `<g transform="translate(${sx} ${sy - Math.abs(Math.sin((t - a2) * 8)) * 12 * (1 - p)}) scale(${i >= 4 ? .62 : .5})">${bike(shirt)}<g transform="translate(-260 120)">${person({ shirt, skin, hairC, hair, mood: .8, look: -1 })}</g></g>`;
+      });
+    }
+    $('queue').innerHTML = q;
+    $('count2').textContent = n; $('chip2').style.opacity = inKid ? 0 : 1; $('note2').style.opacity = inKid ? 0 : 1;
+    $('sign').setAttribute('transform', `translate(760 520) rotate(${4 + Math.sin(t * 2) * 1.5})`);
+  }
+
+  // 3 nothing worked
+  if (layer('L3', S.fail[0], S.fail[1], t)) {
+    let f = '';
+    for (let i = 0; i < 4; i++) {
+      const fly = prog(t, V.fail + 2.2 + i * .35, V.fail + 3.6 + i * .35);
+      const x = 200 + (i % 2 ? 40 : -40) + fly * (900 + i * 80), y = 560 + i * 200 - fly * (500 + i * 60);
+      f += `<g transform="translate(${x} ${y}) rotate(${(i % 2 ? 6 : -5) + fly * 400})" opacity="${prog(t, V.fail + i * .2, V.fail + i * .2 + .2)}"><rect x="-90" y="-70" width="180" height="140" fill="#F7F3E8"/><text y="-12" text-anchor="middle" font-size="30" fill="#2A221B">BIKE FIX</text><text y="34" text-anchor="middle" font-size="34" fill="#B2361E">$10</text></g>`;
+    }
+    $('flyers').innerHTML = f;
+    const knock = V.fail + 1.1;
+    $('door3p').setAttribute('transform', `translate(670 0) scale(${1 - .6 * Math.sin(clamp(prog(t, knock + .3, knock + 1.6)) * Math.PI)} 1) translate(-670 0)`);
+    const nb = back(prog(t, knock + .5, knock + .9)); $('nope').style.opacity = clamp(nb * 2) * (1 - prog(t, knock + 1.5, knock + 1.8)); $('nope').style.transform = `scale(${clamp(nb, 0, 1.1)})`;
+    const sad = t > V.fail + 2.4 ? -1 : .2;
+    $('kid3').innerHTML = `<g transform="translate(470 1620) scale(1.05)">${person({ ...KID, mood: sad, arm: t < knock + .6 ? .6 + .2 * Math.abs(Math.sin(t * 18)) : 0, look: t < V.fail + 2.4 ? 1 : 0 })}</g>`;
+  }
+
+  // 4 finds WeeekOne
+  if (layer('L4', S.found[0], S.found[1], t)) {
+    const f = inout(prog(t, S.found[0], V.found + 1.1));
+    $('feed').style.transform = `translateY(${(-5 * 640 + 300) * f}px)`;
+    const tap = V.found + 1.5, r = prog(t, tap, tap + .6), btn = $('wkBtn');
+    const br = btn.getBoundingClientRect(), sr = $('ph4').firstElementChild.getBoundingClientRect();
+    $('rip').style.left = (br.left - sr.left + br.width / 2 - 30) + 'px'; $('rip').style.top = (br.top - sr.top + br.height / 2 - 30) + 'px';
+    $('rip').style.opacity = r > 0 && r < 1 ? 1 - r : 0; $('rip').style.transform = `scale(${1 + r * 4})`;
+    $('ph4').style.boxShadow = `0 0 0 3px rgba(255,255,255,.1), 0 0 ${120 + 40 * Math.sin(t * 2)}px rgba(2,151,222,.45)`;
+  }
+
+  // 5 one week later
+  if (layer('L5', S.online[0], S.online[1], t)) {
+    const dn = 1 + Math.floor(clamp((t - S.online[0]) / 1.0) * 6);
+    $('dn').innerHTML = dn === 7 ? '<em>7</em>' : dn;
+    [['cMap', .3, -3], ['cWeb', .5, 3], ['cIg', .72, -3]].forEach(([id, f, r]) => {
+      const p = back(prog(t, V.online + D('online') * f, V.online + D('online') * f + .5));
+      $(id).style.opacity = clamp(p * 1.5); $(id).style.transform = `translateY(${(1 - p) * 100}px) scale(${.8 + .2 * clamp(p)}) rotate(${r * (1 - clamp(p)) + r * .4}deg)`;
+    });
+  }
+
+  // 7-9 friends
+  if (layer('L7', S.ask[0], S.noidea[1], t)) {
+    const k = talking(t, 'answer'), f1 = talking(t, 'ask'), f2 = talking(t, 'noidea');
+    const proud = t > V.answer ? 1 : .6;
+    $('friends').innerHTML =
+      `<g transform="translate(200 1660) scale(.95)">${person({ ...FRIEND1, mood: t > V.noidea ? -.6 : .5, talk: f1, look: 1 })}</g>` +
+      `<g transform="translate(880 1660) scale(.95)">${person({ ...FRIEND2, mood: t > V.noidea ? -.8 : .4, talk: f2, look: -1 })}</g>` +
+      `<g transform="translate(540 1760) scale(1.1)">${person({ ...KID, mood: proud, talk: k, arm: t > V.answer && t < V.noidea ? .7 : 0 })}</g>`;
+    [['b1', 'ask'], ['b2', 'answer'], ['b3', 'noidea']].forEach(([b, id]) => {
+      const p = back(prog(t, V[id] - .1, V[id] + .25)), o = clamp(p * 2) * (1 - prog(t, S[id][1] - .1, S[id][1] + .15));
+      $(b).style.opacity = o; $(b).style.transform = `scale(${clamp(p, 0, 1.1)})`;
+    });
+  }
+
+  // 10 idea assistant
+  if (layer('L10', S.finder[0], S.finder[1], t)) {
+    $('ph10').style.transform = `translateY(${(1 - out(prog(t, S.finder[0], S.finder[0] + .6))) * 200}px)`;
+    [['m1', 1.0], ['m2', 2.0], ['m3', 3.0]].forEach(([id, d]) => { const p = back(prog(t, V.finder + d, V.finder + d + .4)); $(id).style.opacity = clamp(p * 2); $(id).style.transform = `translateY(${(1 - clamp(p)) * 30}px) scale(${.9 + .1 * clamp(p)})`; });
+  }
+
+  // end
+  if (layer('L11', S.end[0], window.DURATION + 1, t)) {
+    const lg = back(prog(t, S.end[0] + .1, S.end[0] + .7));
+    $('logo').style.opacity = clamp(lg * 1.4); $('logo').style.transform = `scale(${.8 + .2 * clamp(lg, 0, 1.1)})`;
+    [['e1', .3], ['e2', 1.2], ['e3', 1.6], ['e4', 2.7], ['e5', 3.0]].forEach(([id, d]) => { const p = out(prog(t, S.end[0] + d, S.end[0] + d + .45)); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - p) * 30}px)`; });
+  }
+
+  // captions (narrator lines and the finder line; the friends talk in speech bubbles)
+  const w = t < S.end[0] + .2 ? WORDS.find(x => t >= x.a && t < x.b + .12) : null;
+  ['capB', 'capF'].forEach(id => { $(id).textContent = w ? w.w : ''; });
+  if (w) { const p = back(clamp((t - w.a) / .16)); $('cap').style.transform = `scale(${.7 + .3 * clamp(p, 0, 1.15)})`; $('capF').style.color = HOT.has(w.w.replace(/[^\w']/g, '')) ? '#FC734D' : '#fff'; }
+};
+
+window.ready = (async () => {
+  await buildTimeline();
+  makeTown(); makeFeed();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.renderFrame(0);
+  return true;
+})();
+</script>
+</body>
+</html>
