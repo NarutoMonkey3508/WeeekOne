@@ -19,7 +19,7 @@ rng = np.random.default_rng(7)
 # ---- timeline, same maths as ad.html ----
 d = json.load(open(os.path.join(HERE, '..', 'voice', 'durations.json')))
 ORDER = ['town', 'kid', 'fail', 'found', 'online', 'grow', 'ask', 'answer', 'noidea', 'finder', 'end']
-LEAD, GAP, TAIL = .5, .4, 2.8
+LEAD, GAP, TAIL = .3, .25, 2.8
 starts, cur = {}, LEAD
 for k in ORDER:
     starts[k] = cur; cur += d[k] + GAP
@@ -158,6 +158,30 @@ for c in CUTS:
 # End card: a soft bell chord that rings out
 for i, m in enumerate([72, 76, 79, 84]):
     add(rhodes(midi(m), 3.5, .035), END_CARD + .35 + i * .06, 1.0 - i * .15, .55 + i * .15)
+
+# ---- sound effects ----
+# a rising swell into the turn (when he finds WeeekOne)
+n = int(1.4 * SR); tt = np.arange(n) / SR
+noise = rng.standard_normal(n); swell = (lowpass(noise, 6000) - lowpass(noise, 300)) * (tt / 1.4) ** 3
+add(swell * .16, TURN - 1.4, .9, 1.0)
+# a deep thud on each "Nothing" (word timing worked out the same way as the captions in ad.html)
+def thud():
+    n = int(.6 * SR); tt = np.arange(n) / SR
+    return np.sin(2 * np.pi * (42 + 60 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 7)
+ws = "Flyers? Nothing. Knocking on doors? Nothing. Nobody could find him.".split(' ')
+wt = [len(''.join(ch for ch in w if ch.isalnum() or ch == "'")) + 2.5 + (3 if w[-1] in '.,:?' else 0) for w in ws]
+c = starts['fail'] + .05
+for w, x in zip(ws, wt):
+    if w.startswith('Nothing'): add(thud() * 1.0, c)
+    c += (d['fail'] - .15) * x / sum(wt)
+# a bright "ding" each time a customer arrives (same arrival times as ad.html)
+def ding():
+    n = int(1.0 * SR); tt = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1568 * tt) + .5 * np.sin(2 * np.pi * 2349 * tt)) * np.exp(-tt * 6)
+Dg = (starts['ask'] - .3) - starts['grow']
+for i, f in enumerate([.0, .28, .46, .6, .7, .78, .86]):
+    at = starts['grow'] - .3 + Dg * f + 1.12
+    if at < starts['ask']: add(ding() * .12, at, 1.0 - (i % 2) * .4, .6 + (i % 2) * .4)
 
 # Before the turn: darker and quieter (lowpassed, about -7 dB), opening up into the turn
 turn_n = int(TURN * SR)

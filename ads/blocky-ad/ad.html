@@ -113,18 +113,18 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 // ---------- timeline (same voice lines and timing as town-ad) ----------
 const ORDER = ['town', 'kid', 'fail', 'found', 'online', 'grow', 'ask', 'answer', 'noidea', 'finder', 'end'];
 const TEXT = {
-  town: 'In this town, money was tight, and jobs were hard to find.',
-  kid: 'But one kid worked harder than anyone. He started his own business, fixing bikes.',
-  fail: 'He made flyers. He knocked on doors. Nothing worked. Nobody could find him.',
-  found: 'Then, he found WeeekOne.',
-  online: 'One week later, he had a Google listing, a website, and an Instagram page.',
-  grow: 'And the customers kept coming. More, and more.',
+  town: 'In this town, nobody had money. Nobody had jobs.',
+  kid: 'Except one kid. He started his own business: fixing bikes.',
+  fail: 'Flyers? Nothing. Knocking on doors? Nothing. Nobody could find him.',
+  found: 'Until, he found WeeekOne.',
+  online: 'One week later? Google listing. Website. Instagram. Done.',
+  grow: 'And then, the customers came. And they kept coming.',
   ask: 'Yo, how did you do that?',
   answer: 'Easy. I used WeeekOne.',
   noidea: "But we don't even have a business idea.",
-  finder: 'No worries. Use the free idea assistant on their website. It helps you find one.',
+  finder: 'No idea? No problem. Use the free idea assistant on their website.',
 };
-const LEAD = .5, GAP = .4, TAIL = 2.8;
+const LEAD = .3, GAP = .25, TAIL = 2.8;
 const S = {}, V = {}; let Dur = {}; const WORDS = [];
 async function buildTimeline() {
   Dur = await (await fetch('voice/durations.json')).json();
@@ -390,27 +390,28 @@ function renderWorld(t) {
     light('dusk', V3(38, 0, 0));
     kid.g.visible = true; kid.face('determined');
     const fix = Math.sin(lt * 7);
-    if (lt < 2.2) { pose(kid, { tilt: -.05, armR: -.3 }); place(kid, 38.2, 1.6, -.15); shoot(V3(38.6, 3.0, 6.4), V3(38.1, 2.6, 1.6)); }
+    if (lt < 1.5) { pose(kid, { tilt: -.05, armR: -.3 }); place(kid, 38.2, 1.6, -.15); shoot(V3(38.6, 3.0, 6.4), V3(38.1, 2.6, 1.6)); }
     else { pose(kid, { armR: -1.2 + .35 * fix, armL: -.4, tilt: .25, turn: -.3 }); place(kid, 37.6, 1.5, -.9); holdItem(kid, wrench);
-      const p = out(prog(lt, 2.2, D('kid')));
+      const p = out(prog(lt, 1.5, D('kid')));
       shoot(V3(lerp(39, 42, p), lerp(3, 4.2, p), lerp(7, 10.5, p)), V3(37.2, 1.8, .2)); }
   }
   if (k === 'fail') {
     light('dusk', V3(-36, 0, 0));
     kid.g.visible = true;
-    if (lt < 2.0) {            // knock on the door, nobody comes
-      const knock = lt < 1.2 ? Math.abs(Math.sin(lt * 14)) : 0;
-      kid.face(lt < 1.3 ? 'neutral' : 'sad');
-      pose(kid, { armR: lt < 1.2 ? -1.9 + .4 * knock : 0, tilt: lt < 1.3 ? -.05 : .3 }); place(kid, -40, 0.4, Math.PI);
+    const split = 1.45, lk = lt - split;
+    if (lt >= split) {            // knock on the door, nobody comes
+      const knock = lk < 1.0 ? Math.abs(Math.sin(lt * 14)) : 0;
+      kid.face(lk < 1.1 ? 'neutral' : 'sad');
+      pose(kid, { armR: lk < 1.0 ? -1.9 + .4 * knock : 0, tilt: lk < 1.1 ? -.05 : .3 }); place(kid, -40, 0.4, Math.PI);
       door2.rotation.y = 0;
       shoot(V3(-35.2, 2.9, 3.8), V3(-40, 2.0, -1.2));
     } else {                   // flyers on the pole blow away
       kid.face('sad'); pose(kid, { tilt: .35 }); place(kid, -27.2, 6.0, .35);
       flyers.forEach((f, i) => {
-        f.visible = true; const fly = prog(t, V.fail + 2.4 + i * .35, V.fail + 4.4 + i * .35);
+        f.visible = true; const fly = prog(t, V.fail + .45 + i * .2, V.fail + 1.9 + i * .2);
         f.position.set(-30 + .2 + fly * (8 + i * 2), 1.6 + i * .9 + fly * (3 + i), 4.18 + fly * 3); f.rotation.set(fly * 4, fly * 6, (i % 2 ? .1 : -.1) + fly * 3);
       });
-      const p = prog(lt, 2.0, D('fail') + .3);
+      const p = prog(lt, 0, split);
       shoot(V3(lerp(-26, -26.6, p), lerp(3.4, 3.0, p), lerp(14, 12.4, p)), V3(-28.6, 2.8, 4.8));
     }
   }
@@ -418,10 +419,10 @@ function renderWorld(t) {
     light('night', V3(0, 0, 4));
     kid.g.visible = true; pose(kid, { sit: 1, armR: -1.1, armL: -1.1, tilt: .35 }); place(kid, 0, 4.4, 0, 1);
     holdItem(kid, phone, 1, V3(-.35, -.9, .35)); phone.rotation.set(-.9, 0, 0);
-    phoneLight.intensity = lt < 1.1 ? .5 : .12;
-    const tapT = V.found + 1.2;
+    phoneLight.intensity = lt < .9 ? .5 : .12;
+    const tapT = V.found + .75;
     kid.face(t > tapT ? 'shock' : 'sad');
-    if (lt < 1.1) shoot(V3(1.9, 3.2, 3.1), V3(.2, 1.3, 5.3));   // over his shoulder: the WeeekOne post on his phone       // kid on the bench at night, phone glowing
+    if (lt < .9) shoot(V3(1.9, 3.2, 3.1), V3(.2, 1.3, 5.3));   // over his shoulder: the WeeekOne post on his phone       // kid on the bench at night, phone glowing
     else shoot(V3(.35, 2.2, 6.9), V3(0, 2.0, 4.4));               // close-up: his face lights up
   }
   if (k === 'online') {
