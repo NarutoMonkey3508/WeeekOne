@@ -84,4 +84,4 @@ To re-render: `AD=town-ad node render.js`. Voice: edit `town-ad/voice/script.jso
 
 ## Blocky 3D version of the "In this town" ad (`blocky-ad/`)
 
-`blocky-ad/weeekone-blocky-ad.mp4` (and the smaller `-phone.mp4` copy): the same story, voices and music as `town-ad`, rebuilt as a 3D blocky town with three.js. The characters, faces, buildings and textures are original, drawn in code. Captions show one word at a time, white with a black outline, in the middle of the screen. To re-render (about 25 minutes): `AD=blocky-ad node render.js`.
+`blocky-ad/weeekone-blocky-ad.mp4` (and the smaller `-phone.mp4` copy): the same story as `town-ad`, about 37 s, with a punchier script and a livelier narrator (am_michael, voices EQd and compressed for phone speakers), shorter gaps, and sound effects in `music/make_music.py` (a thud on each "Nothing", a swell into the turn, a ding per customer), rebuilt as a 3D blocky town with three.js. The characters, faces, buildings and textures are original, drawn in code. Captions show one word at a time, white with a black outline, in the middle of the screen. To re-render (about 25 minutes): `AD=blocky-ad node render.js`.
