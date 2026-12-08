@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirocco Hair Studio · Toronto</title>
+<meta name="description" content="Cuts, colour and curls in a sunlit studio in Toronto's west end. A demo site designed by WeeekOne.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --plum: #1E1022; --plum-2: #2B1830; --cream: #FBF3EA; --sand: #F1E2D0;
+  --terra: #D9502F; --saffron: #F4B33C; --rose: #F4BDB4; --sage: #9DB59A;
+  --ink: #1E1022; --muted: #6E5A66;
+  --serif: "Bodoni Moda", Georgia, serif; --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--saffron); color: var(--plum); }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); color: var(--cream); mix-blend-mode: difference; }
+.brand { font: 700 italic 26px/1 var(--serif); letter-spacing: -.01em; text-decoration: none; }
+.nav ul { display: flex; gap: clamp(14px, 2.4vw, 34px); list-style: none; margin: 0; padding: 0; font: 500 14px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.nav ul a { text-decoration: none; }
+@media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+
+/* ---------- hero with the gust transition ---------- */
+.hero { position: relative; height: 100svh; min-height: 620px; background: var(--plum); color: var(--cream); overflow: hidden; perspective: 1400px; }
+.stage { position: absolute; inset: 0; transform-origin: 50% 0; will-change: transform; }
+.slide { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,16,34,.35) 0%, rgba(30,16,34,.05) 35%, rgba(30,16,34,.75) 100%); }
+.strips { position: absolute; inset: 0; pointer-events: none; }
+.strip { position: absolute; top: -4%; height: 108%; overflow: hidden; will-change: transform, opacity, filter; }
+.strip > i { position: absolute; top: 0; height: 100%; background-size: cover; background-position: center; }
+.hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(36px, 8vh, 90px); z-index: 5; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+.hero h1 { margin: 0; font: 500 clamp(64px, 13vw, 210px)/.86 var(--serif); letter-spacing: -.035em; }
+.hero h1 em { font-style: italic; color: var(--saffron); }
+.hero h1 .ch { display: inline-block; }
+.hero p { max-width: 34ch; margin: 22px 0 0; font-size: clamp(16px, 1.5vw, 19px); color: #F3E4DA; }
+.hero .actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font: 600 15px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .25s, background .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-hot { background: var(--terra); color: var(--cream); }
+.btn-hot:hover { background: #E8653F; }
+.btn-line { border: 1.5px solid rgba(251,243,234,.6); color: var(--cream); background: transparent; }
+.slide-meta { text-align: right; font: 500 13px/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #E9D7CC; }
+.slide-meta b { display: block; font: 500 italic 44px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--cream); }
+.dots { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.dots button { width: 34px; height: 3px; border: 0; padding: 0; background: rgba(251,243,234,.3); cursor: pointer; }
+.dots button.on { background: var(--saffron); }
+@media (max-width: 720px) { .hero-copy { grid-template-columns: 1fr; } .slide-meta { text-align: left; } .dots { justify-content: flex-start; } }
+
+/* wind overlay: streaks + petals blown across the screen */
+#wind { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+
+/* ---------- marquee ---------- */
+.marquee { background: var(--saffron); color: var(--plum); overflow: hidden; white-space: nowrap; padding: 18px 0; font: 500 italic clamp(26px, 3.6vw, 46px)/1 var(--serif); }
+.marquee .track { display: inline-block; animation: run 28s linear infinite; }
+.marquee span { padding: 0 .55em; } .marquee span.dot { color: var(--terra); font-style: normal; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+section { position: relative; }
+.wrap { padding: clamp(80px, 12vw, 160px) var(--pad); }
+.kicker { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); }
+h2 { font: 500 clamp(44px, 7vw, 108px)/.95 var(--serif); letter-spacing: -.03em; margin: 18px 0 0; }
+h2 em { font-style: italic; color: var(--terra); }
+
+/* things arrive on a gust: they drift in from the left, sheared and blurred, then settle */
+.gust { opacity: 0; transform: translateX(-90px) skewX(-14deg); filter: blur(10px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1s; transition-delay: var(--d, 0s); }
+.gust.in { opacity: 1; transform: none; filter: none; }
+
+/* intro */
+.intro { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+.intro p.lead { font: 500 clamp(22px, 2.4vw, 32px)/1.35 var(--serif); margin: 28px 0 0; max-width: 26ch; }
+.intro .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 30px; margin-top: 40px; justify-content: start; }
+.facts b { display: block; font: 500 italic 46px/1 var(--serif); color: var(--plum); }
+.facts span { font-size: 14px; color: var(--muted); }
+.intro .pic { position: relative; aspect-ratio: 4/5; border-radius: 220px 220px 18px 18px; overflow: hidden; }
+.intro .pic img { width: 100%; height: 115%; object-fit: cover; }
+.intro .sticker { position: absolute; left: -38px; bottom: 60px; width: 150px; height: 150px; border-radius: 50%; background: var(--terra); color: var(--cream); display: grid; place-items: center; text-align: center; font: 500 italic 20px/1.1 var(--serif); transform: rotate(-12deg); box-shadow: 0 18px 40px -12px rgba(30,16,34,.45); }
+@media (max-width: 860px) { .intro { grid-template-columns: 1fr; } .intro .sticker { left: 14px; } }
+
+/* ---------- 3D carousel driven by scroll ---------- */
+.carousel { height: 360vh; background: var(--plum); color: var(--cream); }
+.carousel .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; perspective: 1600px; }
+.carousel .title { position: absolute; top: 12vh; left: 0; right: 0; text-align: center; z-index: 3; pointer-events: none; }
+.carousel h2 { color: var(--cream); } .carousel h2 em { color: var(--saffron); }
+.ring { position: relative; width: min(30vw, 340px); aspect-ratio: 3/4; transform-style: preserve-3d; margin-top: 16vh; }
+.ring figure { position: absolute; inset: 0; margin: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.ring figure img { width: 100%; height: 100%; object-fit: cover; }
+.ring figcaption { position: absolute; left: 14px; bottom: 12px; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: rgba(30,16,34,.7); padding: 8px 10px; border-radius: 99px; }
+.carousel .hint { position: absolute; bottom: 6vh; font: 500 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #BFA9B5; }
+@media (max-width: 720px) { .ring { width: 52vw; } }
+
+/* ---------- services menu ---------- */
+.menu { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 90px); }
+.menu .side p { color: var(--muted); max-width: 32ch; margin-top: 22px; }
+.tabs { display: flex; gap: 8px; margin: 34px 0 0; flex-wrap: wrap; }
+.tabs button { font: 600 14px/1 var(--sans); padding: 12px 18px; border-radius: 99px; border: 1.5px solid var(--plum); background: transparent; color: var(--plum); cursor: pointer; }
+.tabs button.on { background: var(--plum); color: var(--cream); }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--plum); }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 24px 0; border-bottom: 1px solid rgba(30,16,34,.2); position: relative; cursor: default; transition: padding .35s; }
+.list li:hover { padding-left: 14px; }
+.list h3 { margin: 0; font: 500 clamp(24px, 2.4vw, 32px)/1.1 var(--serif); }
+.list .price { font: 500 italic clamp(24px, 2.4vw, 32px)/1.1 var(--serif); color: var(--terra); }
+.list p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15px; }
+.list .time { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--plum); background: var(--sand); padding: 6px 9px; border-radius: 99px; margin-left: 10px; vertical-align: middle; }
+.peek { position: fixed; width: 220px; aspect-ratio: 3/4; border-radius: 14px; overflow: hidden; pointer-events: none; z-index: 30; opacity: 0; transform: translate(-50%, -60%) scale(.8) rotate(-6deg); transition: opacity .25s, transform .35s; box-shadow: 0 24px 50px -16px rgba(30,16,34,.55); }
+.peek.on { opacity: 1; transform: translate(-50%, -60%) scale(1) rotate(-3deg); }
+.peek img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) { .menu { grid-template-columns: 1fr; } .peek { display: none; } }
+
+/* ---------- stylists ---------- */
+.team { background: var(--rose); }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); margin-top: 60px; perspective: 1200px; }
+.card { position: relative; border-radius: 18px; overflow: hidden; background: var(--plum); color: var(--cream); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 1s; }
+.card:hover img { transform: scale(1.06); }
+.card .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; background: linear-gradient(0deg, rgba(30,16,34,.92), transparent); }
+.card h3 { margin: 0; font: 500 italic 38px/1 var(--serif); }
+.card p { margin: 8px 0 0; font-size: 15px; color: #EBD9D1; }
+.card .tag { position: absolute; top: 16px; left: 16px; font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 8px 11px; border-radius: 99px; background: var(--saffron); color: var(--plum); }
+.team-grid .card:nth-child(2) { margin-top: 70px; } .team-grid .card:nth-child(3) { margin-top: 140px; }
+@media (max-width: 860px) { .team-grid { grid-template-columns: 1fr; } .team-grid .card:nth-child(n) { margin-top: 0; } }
+
+/* ---------- lookbook ---------- */
+.look { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(10px, 1.6vw, 22px); margin-top: 60px; }
+.look figure { margin: 0; border-radius: 14px; overflow: hidden; position: relative; }
+.look img { width: 100%; height: 100%; object-fit: cover; }
+.look figure:nth-child(1) { grid-column: 1 / 6; grid-row: span 2; }
+.look figure:nth-child(2) { grid-column: 6 / 9; }
+.look figure:nth-child(3) { grid-column: 9 / 13; grid-row: span 2; }
+.look figure:nth-child(4) { grid-column: 6 / 9; }
+.look figure:nth-child(n) { aspect-ratio: auto; min-height: 240px; }
+.look figcaption { position: absolute; left: 12px; bottom: 12px; font: 500 italic 20px/1 var(--serif); color: var(--cream); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+@media (max-width: 720px) { .look figure:nth-child(n) { grid-column: span 12; grid-row: auto; min-height: 320px; } }
+
+/* ---------- book ---------- */
+.book { background: var(--plum); color: var(--cream); }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); }
+.book h2 { color: var(--cream); } .book h2 em { color: var(--saffron); }
+.book dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 26px; margin: 40px 0 0; font-size: 16px; }
+.book dt { color: #BFA9B5; } .book dd { margin: 0; }
+form { display: grid; gap: 14px; background: var(--plum-2); padding: clamp(22px, 3vw, 40px); border-radius: 22px; }
+label { display: grid; gap: 8px; font: 600 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #D7C3CC; }
+input, select { font: 500 17px/1.2 var(--sans); padding: 16px; border-radius: 12px; border: 1.5px solid #4A3350; background: var(--plum); color: var(--cream); width: 100%; }
+input:focus, select:focus { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form .btn { justify-content: center; margin-top: 6px; }
+.note { font-size: 14px; color: #BFA9B5; min-height: 1.4em; }
+@media (max-width: 860px) { .book-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+
+footer { background: #140A17; color: #BFA9B5; padding: 50px var(--pad); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px; }
+footer .big { font: 700 italic clamp(60px, 14vw, 220px)/.8 var(--serif); color: var(--terra); width: 100%; letter-spacing: -.04em; }
+footer a { color: var(--cream); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gust { opacity: 1; transform: none; filter: none; transition: none; }
+  .marquee .track { animation: none; }
+  #wind { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="wind"></canvas>
+
+<nav class="nav">
+  <a class="brand" href="#top">Sirocco</a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#team">Stylists</a></li><li><a href="#look">Lookbook</a></li><li><a href="#book">Book</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="slide" id="slideBase"></div>
+    <div class="strips" id="strips"></div>
+  </div>
+  <div class="hero-copy">
+    <div>
+      <h1 id="headline">Hair that <em>moves.</em></h1>
+      <p>Cuts, colour and curls in a sunlit studio in Toronto's west end. Come in for a trim, leave with hair that catches the wind.</p>
+      <div class="actions"><a class="btn btn-hot" href="#book">Book a chair</a><a class="btn btn-line" href="#services">See prices</a></div>
+    </div>
+    <div class="slide-meta"><span id="metaKicker">This week's look</span><b id="metaTitle">Soft blonde</b><div class="dots" id="dots"></div></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span>Precision cuts</span><span class="dot">✦</span><span>Balayage</span><span class="dot">✦</span><span>Curl cuts</span><span class="dot">✦</span><span>Glosses</span><span class="dot">✦</span><span>Blowouts</span><span class="dot">✦</span><span>Event hair</span><span class="dot">✦</span>
+</div></div>
+
+<section class="wrap intro" id="about">
+  <div>
+    <div class="kicker gust">The studio</div>
+    <h2 class="gust" style="--d:.08s">Four chairs, <em>one big window.</em></h2>
+    <p class="lead gust" style="--d:.16s">We're a small team who would rather do one cut properly than three in a hurry. Every appointment starts with a proper chat, at the chair, before the scissors come out.</p>
+    <div class="facts gust" style="--d:.24s">
+      <div><b>4</b><span>chairs, never rushed</span></div>
+      <div><b>45′</b><span>minimum for any cut</span></div>
+      <div><b>Free</b><span>fringe trims between visits</span></div>
+    </div>
+  </div>
+  <div class="pic gust" style="--d:.1s" data-parallax=".12"><img src="img/studio-warm.jpg" alt="Inside the studio: styling chairs, mirrors and warm wood floors" loading="lazy"><div class="sticker">Walk-ins<br>Tuesdays</div></div>
+</section>
+
+<section class="carousel" id="carousel">
+  <div class="pin">
+    <div class="title"><div class="kicker" style="color:var(--saffron)">Scroll to spin</div><h2>Around the <em>studio</em></h2></div>
+    <div class="ring" id="ring"></div>
+    <div class="hint">Keep scrolling</div>
+  </div>
+</section>
+
+<section class="wrap" id="services">
+  <div class="menu">
+    <div class="side">
+      <div class="kicker gust">Services &amp; prices</div>
+      <h2 class="gust" style="--d:.08s">The <em>menu.</em></h2>
+      <p class="gust" style="--d:.16s">Prices include a wash, a scalp massage and a finish. Colour prices start where shown and depend on length; we'll confirm before we start.</p>
+      <div class="tabs gust" style="--d:.24s" id="tabs"><button class="on" data-t="cut">Cuts</button><button data-t="colour">Colour</button><button data-t="finish">Finishing</button></div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+<div class="peek" id="peek"><img alt="" id="peekImg"></div>
+
+<section class="wrap team" id="team">
+  <div class="kicker gust">Stylists</div>
+  <h2 class="gust" style="--d:.08s">Ask for them <em>by name.</em></h2>
+  <div class="team-grid">
+    <article class="card gust tilt" style="--d:.05s"><span class="tag">Colour</span><img src="img/balayage.jpg" alt="Long balayage hair from behind" loading="lazy"><div class="info"><h3>Noor</h3><p>Balayage, glosses and anything blonde. Twelve years behind the chair.</p></div></article>
+    <article class="card gust tilt" style="--d:.15s"><span class="tag">Cuts</span><img src="img/cut.jpg" alt="Scissors trimming the ends of long blonde hair" loading="lazy"><div class="info"><h3>Theo</h3><p>Sharp bobs, clean fades and shapes that grow out well.</p></div></article>
+    <article class="card gust tilt" style="--d:.25s"><span class="tag">Curls</span><img src="img/curls.jpg" alt="Soft brown curls from behind" loading="lazy"><div class="info"><h3>Ama</h3><p>Dry curl cuts, natural hair and big, happy volume.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="look">
+  <div class="kicker gust">Lookbook</div>
+  <h2 class="gust" style="--d:.08s">Recent <em>work.</em></h2>
+  <div class="look">
+    <figure class="gust" style="--d:.0s"><img src="img/red.jpg" alt="Glossy copper-red hair" loading="lazy"><figcaption>Copper gloss</figcaption></figure>
+    <figure class="gust" style="--d:.1s"><img src="img/pastel.jpg" alt="Pastel pink and lilac ends" loading="lazy"><figcaption>Pastel ends</figcaption></figure>
+    <figure class="gust" style="--d:.2s"><img src="img/blonde2.jpg" alt="Long honey blonde hair" loading="lazy"><figcaption>Honey blonde</figcaption></figure>
+    <figure class="gust" style="--d:.3s"><img src="img/tools.jpg" alt="A stylist's scissors and combs in a holster" loading="lazy"><figcaption>The kit</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap book" id="book">
+  <div class="book-grid">
+    <div>
+      <div class="kicker gust" style="color:var(--saffron)">Visit</div>
+      <h2 class="gust" style="--d:.08s">Pull up <em>a chair.</em></h2>
+      <dl class="gust" style="--d:.16s">
+        <dt>Where</dt><dd>214 Larkspur Ave, Toronto</dd>
+        <dt>Tue – Fri</dt><dd>10am – 8pm</dd>
+        <dt>Saturday</dt><dd>9am – 5pm</dd>
+        <dt>Sun, Mon</dt><dd>Closed</dd>
+        <dt>Call</dt><dd>(416) 555-0142</dd>
+      </dl>
+    </div>
+    <form class="gust" style="--d:.12s" id="form">
+      <label>Your name<input required name="name" autocomplete="name" placeholder="First and last"></label>
+      <div class="row2">
+        <label>Service<select name="service" id="svc"></select></label>
+        <label>Day<input type="date" name="day" required></label>
+      </div>
+      <label>Stylist<select name="stylist"><option>No preference</option><option>Noor</option><option>Theo</option><option>Ama</option></select></label>
+      <button class="btn btn-hot" type="submit">Request appointment</button>
+      <div class="note" id="note"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="big">Sirocco</div>
+  <span>Demo website designed by <a href="https://weeekone.netlify.app">WeeekOne</a>. Sirocco is a made-up studio.</span>
+  <span><a href="credits.html">Photo credits</a></span>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* ---------- hero slides + gust transition ---------- */
+const SLIDES = [
+  { img: 'img/cut.jpg', kicker: "This week's look", title: 'Soft blonde' },
+  { img: 'img/red.jpg', kicker: 'Colour', title: 'Copper gloss' },
+  { img: 'img/studio-arch.jpg', kicker: 'The studio', title: 'Larkspur Ave' },
+  { img: 'img/blonde.jpg', kicker: 'Length', title: 'Long & light' },
+];
+SLIDES.forEach(s => { const i = new Image(); i.src = s.img; });
+const base = $('#slideBase'), stripsEl = $('#strips'), dots = $('#dots');
+let cur = 0, busy = false, timer;
+base.style.backgroundImage = `url(${SLIDES[0].img})`;
+SLIDES.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Show photo ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
+const mark = () => [...dots.children].forEach((b, i) => b.classList.toggle('on', i === cur));
+mark();
+
+function go(n) {
+  if (busy || n === cur) return; busy = true;
+  const from = SLIDES[cur], to = SLIDES[n];
+  // the new photo sits underneath; the old one is cut into strips that blow away
+  const W = stripsEl.clientWidth, N = innerWidth < 720 ? 9 : 16, sw = W / N;
+  stripsEl.innerHTML = '';
+  for (let k = 0; k < N; k++) {
+    const s = document.createElement('div'); s.className = 'strip';
+    s.style.left = (k * sw - 1) + 'px'; s.style.width = (sw + 2) + 'px';
+    const im = document.createElement('i'); im.style.left = (-k * sw + 1) + 'px'; im.style.width = W + 'px'; im.style.backgroundImage = `url(${from.img})`;
+    s.appendChild(im); stripsEl.appendChild(s);
+  }
+  base.style.backgroundImage = `url(${to.img})`;
+  base.animate([{ transform: 'scale(1.12) translateX(-2%)', filter: 'blur(6px)' }, { transform: 'scale(1)', filter: 'blur(0)' }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  gustBurst(1);
+  [...stripsEl.children].forEach((s, k) => {
+    const delay = k * 38 + Math.random() * 60;
+    const lift = (Math.random() - .5) * 220, spin = 8 + Math.random() * 22;
+    s.animate([
+      { transform: 'translate(0,0) rotate(0) skewY(0)', opacity: 1, filter: 'blur(0)' },
+      { transform: `translate(${innerWidth * .25}px, ${lift * .3}px) rotate(${spin * .4}deg) skewY(${-8}deg)`, opacity: .9, filter: 'blur(2px)', offset: .35 },
+      { transform: `translate(${innerWidth * 1.1}px, ${lift}px) rotate(${spin}deg) skewY(-18deg)`, opacity: 0, filter: 'blur(14px)' },
+    ], { duration: 1100, delay, easing: 'cubic-bezier(.55,.05,.65,.4)', fill: 'forwards' });
+  });
+  // the words blow out and back in too
+  $('#metaTitle').animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateX(60px) skewX(-20deg)', filter: 'blur(8px)' }], { duration: 400, fill: 'forwards' })
+    .onfinish = () => { $('#metaKicker').textContent = to.kicker; $('#metaTitle').textContent = to.title;
+      $('#metaTitle').animate([{ opacity: 0, transform: 'translateX(-60px) skewX(20deg)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }); };
+  cur = n; mark();
+  setTimeout(() => { stripsEl.innerHTML = ''; busy = false; }, 1100 + N * 38 + 120);
+  clearInterval(timer); if (!reduce) timer = setInterval(() => go((cur + 1) % SLIDES.length), 5200);
+}
+if (!reduce) timer = setInterval(() => go((cur + 1) % SLIDES.length), 5200);
+
+/* headline letters arrive on a gust when the page opens */
+(() => {
+  const h = $('#headline'); if (reduce) return;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(wd => { if (!wd) return; if (/^\s+$/.test(wd)) { f.appendChild(document.createTextNode(' ')); return; } const w = document.createElement('span'); w.style.cssText = 'display:inline-block;white-space:nowrap'; [...wd].forEach(c => { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; w.appendChild(sp); }); f.appendChild(w); }); n.replaceWith(f); }
+    else walk(n);
+  });
+  walk(h);
+  h.querySelectorAll('.ch').forEach((c, i) => c.animate([
+    { opacity: 0, transform: 'translateX(-140px) skewX(-25deg) rotate(-8deg)', filter: 'blur(12px)' },
+    { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 1100, delay: 200 + i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+  setTimeout(() => gustBurst(1.2), 150);
+})();
+
+/* ---------- wind overlay: streaks and petals blown across ---------- */
+const cv = $('#wind'), cx = cv.getContext('2d'); let parts = [], W2, H2;
+const resize = () => { const d = Math.min(devicePixelRatio, 2); W2 = cv.width = innerWidth * d; H2 = cv.height = innerHeight * d; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; };
+resize(); addEventListener('resize', resize);
+const COLORS = ['#F4B33C', '#F4BDB4', '#D9502F', '#FBF3EA'];
+function gustBurst(power = 1) {
+  if (reduce) return;
+  const d = Math.min(devicePixelRatio, 2);
+  for (let i = 0; i < 26 * power; i++) parts.push({ kind: 'streak', x: -Math.random() * W2 * .6, y: Math.random() * H2, len: (80 + Math.random() * 260) * d, v: (18 + Math.random() * 22) * d, a: .1 + Math.random() * .25, w: (1 + Math.random() * 1.5) * d, wob: Math.random() * 6 });
+  for (let i = 0; i < 18 * power; i++) parts.push({ kind: 'petal', x: -Math.random() * W2 * .5, y: Math.random() * H2, v: (9 + Math.random() * 14) * d, r: (4 + Math.random() * 7) * d, rot: Math.random() * 6, spin: (Math.random() - .5) * .3, c: COLORS[i % 4], wob: Math.random() * 6 });
+}
+(function frame(t) {
+  cx.clearRect(0, 0, W2, H2);
+  parts = parts.filter(p => p.x < W2 + 300);
+  for (const p of parts) {
+    p.x += p.v; p.y += Math.sin(t / 300 + p.wob) * 1.6;
+    if (p.kind === 'streak') {
+      const g = cx.createLinearGradient(p.x - p.len, 0, p.x, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,248,238,${p.a})`);
+      cx.strokeStyle = g; cx.lineWidth = p.w; cx.beginPath(); cx.moveTo(p.x - p.len, p.y + 6); cx.quadraticCurveTo(p.x - p.len / 2, p.y - 10, p.x, p.y); cx.stroke();
+    } else {
+      p.rot += p.spin; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.globalAlpha = .85;
+      cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .45, 0, 0, 7); cx.fill(); cx.restore();
+    }
+  }
+  requestAnimationFrame(frame);
+})(0);
+
+/* ---------- things arrive on a gust as you scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  if (e.target.matches('h2')) gustBurst(.45);
+}), { threshold: .18 });
+document.querySelectorAll('.gust').forEach(el => io.observe(el));
+
+/* ---------- 3D: hero tilts back as you scroll, carousel spins with scroll, parallax ---------- */
+const RING = [['studio-arch.jpg', 'The front'], ['cut.jpg', 'Cutting'], ['studio-warm.jpg', 'Colour bar'], ['balayage.jpg', 'Balayage'], ['studio-arch2.jpg', 'Wash basins'], ['red.jpg', 'Copper'], ['tools.jpg', 'The kit'], ['curls.jpg', 'Curls']];
+const ring = $('#ring'), STEP = 360 / RING.length;
+RING.forEach(([f, cap], i) => { const fg = document.createElement('figure'); fg.innerHTML = `<img src="img/${f}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption>`; ring.appendChild(fg); });
+const radius = () => ring.clientWidth / 2 / Math.tan(Math.PI / RING.length) * 1.12;
+const place = () => [...ring.children].forEach((fg, i) => fg.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius()}px)`);
+place(); addEventListener('resize', place);
+const stage = $('#stage'), car = $('#carousel'), pars = [...document.querySelectorAll('[data-parallax]')];
+function onScroll() {
+  const y = scrollY, vh = innerHeight;
+  const p = Math.min(1, y / vh);
+  stage.style.transform = `rotateX(${p * 18}deg) scale(${1 - p * .08}) translateY(${p * 60}px)`;
+  stage.style.opacity = 1 - p * .5;
+  const r = car.getBoundingClientRect(), cp = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+  ring.style.transform = `translateZ(${-radius()}px) rotateX(-6deg) rotateY(${-cp * 360 * 1.25}deg)`;
+  pars.forEach(el => { const b = el.getBoundingClientRect(); el.firstElementChild.style.transform = `translateY(${(b.top + b.height / 2 - vh / 2) * -+el.dataset.parallax}px)`; });
+}
+addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); onScroll();
+
+/* stylist cards tilt in 3D under the pointer */
+document.querySelectorAll('.tilt').forEach(c => {
+  c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; c.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(10px)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* ---------- services menu with photo peek ---------- */
+const MENU = {
+  cut: [['Signature cut & finish', '$75', '60 min', 'Consultation, wash, cut and a blow-dry styled the way you wear it.', 'cut.jpg'],
+        ['Short cut or fade', '$45', '30 min', 'Clipper work, scissor-over-comb, a clean neckline.', 'tools.jpg'],
+        ['Curl cut', '$95', '90 min', 'Cut dry, curl by curl, so the shape works the way your hair falls.', 'curls.jpg'],
+        ['Kids under 12', '$35', '30 min', 'A patient cut for small people. Stickers included.', 'studio-warm.jpg']],
+  colour: [['Root touch-up', 'from $85', '75 min', 'Single-process colour on regrowth, with a gloss to finish.', 'blonde.jpg'],
+           ['Balayage', 'from $220', '3 hrs', 'Hand-painted lightness that grows out softly. Toner included.', 'balayage.jpg'],
+           ['Gloss or toner', '$60', '40 min', 'Shine and tone refresh between colour visits.', 'red.jpg'],
+           ['Fashion colour', 'from $160', '2.5 hrs', 'Pastels, coppers and brights. Strand test first.', 'pastel.jpg']],
+  finish: [['Blowout', '$55', '45 min', 'Wash and a smooth, bouncy blow-dry.', 'blonde2.jpg'],
+           ['Event styling', '$90', '60 min', 'Up-dos, waves and pinned styles for the big day.', 'studio-arch2.jpg'],
+           ['Treatment add-on', '$25', '15 min', 'Deep conditioning mask while you process.', 'studio-warm.jpg']],
+};
+const list = $('#list'), peek = $('#peek'), peekImg = $('#peekImg');
+function showMenu(k) {
+  list.innerHTML = MENU[k].map(([n, p, t, d, img]) => `<li data-img="img/${img}"><h3>${n}<span class="time">${t}</span></h3><span class="price">${p}</span><p>${d}</p></li>`).join('');
+  [...list.children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateX(-50px) skewX(-10deg)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 700, delay: i * 70, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+  [...list.children].forEach(li => { li.onpointerenter = () => { peekImg.src = li.dataset.img; peek.classList.add('on'); }; li.onpointerleave = () => peek.classList.remove('on'); });
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); showMenu(b.dataset.t); gustBurst(.35); });
+addEventListener('pointermove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
+showMenu('cut');
+$('#svc').innerHTML = Object.values(MENU).flat().map(([n, p]) => `<option>${n} (${p})</option>`).join('');
+
+/* demo booking form */
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#note').textContent = 'Thanks! This is a demo site, so nothing was sent. On the real site this books the chair.'; gustBurst(.6); });
+
+/* duplicate the marquee for a seamless loop */
+$('#track').innerHTML += $('#track').innerHTML;
+</script>
+</body>
+</html>
