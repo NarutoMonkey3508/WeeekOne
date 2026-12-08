@@ -2,12 +2,41 @@
   "voice": "af_heart",
   "speed": 0.92,
   "lines": [
-    { "id": "hook",  "text": "Do you want a website like this, for your business?" },
-    { "id": "made",  "text": "These are demo sites made by Week One." },
-    { "id": "who",   "text": "Week One is a small, student-run studio in Ontario. We help local businesses get found online, in about one week." },
-    { "id": "what",  "text": "You get a website, your Google Maps listing, an Instagram profile, and even a logo and menu." },
-    { "id": "easy",  "text": "We set it all up for you. You don't touch any of the tech." },
-    { "id": "demo",  "text": "And before you pay anything, you see a free demo of your own site. Packages start at a hundred and fifty dollars." },
-    { "id": "end",   "text": "Get your free demo today. Message Week One on Instagram, or tap the link in bio." }
+    {
+      "id": "hook",
+      "text": "Do you want a website like this, for your business?"
+    },
+    {
+      "id": "fx1",
+      "text": "Photos that blow away like a gust of wind. A gallery that spins in 3D as you scroll."
+    },
+    {
+      "id": "fx2",
+      "text": "A bakery's whole morning, told as you scroll. Menu cards that flip right over."
+    },
+    {
+      "id": "made",
+      "text": "These are demo sites made by Week One."
+    },
+    {
+      "id": "who",
+      "text": "Week One is a small, student-run studio in Ontario. We help local businesses get found online, in about one week."
+    },
+    {
+      "id": "what",
+      "text": "You get a website, your Google Maps listing, an Instagram profile, and even a logo and menu."
+    },
+    {
+      "id": "easy",
+      "text": "We set it all up for you. You don't touch any of the tech."
+    },
+    {
+      "id": "demo",
+      "text": "And before you pay anything, you see a free demo of your own site. Packages start at a hundred and fifty dollars."
+    },
+    {
+      "id": "end",
+      "text": "Get your free demo today. Message Week One on Instagram, or tap the link in bio."
+    }
   ]
 }

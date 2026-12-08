@@ -1,0 +1,20 @@
+const { scroll, glide } = require('./helpers');
+module.exports = async (p, mark) => {
+  await p.mouse.move(640, 500);
+  await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.documentElement.style.scrollBehavior = 'auto');
+  mark('headline'); await p.waitForTimeout(1500);
+  mark('gust'); await p.evaluate(() => go(1)); await p.waitForTimeout(1500);
+  await p.evaluate(() => go(2)); await p.waitForTimeout(1300);
+  mark('intro'); await scroll(p, ['#about', -40], 900); await p.waitForTimeout(500);
+  mark('carousel'); await scroll(p, ['#carousel', 0], 500);
+  await scroll(p, ['#services', -1000], 2400);
+  mark('menu'); await scroll(p, ['#services', -60], 700);
+  await p.click('#tabs button[data-t="colour"]'); await p.waitForTimeout(400);
+  const li = await p.$('#list li:nth-child(2)'); const bb = await li.boundingBox();
+  await glide(p, 400, 600, bb.x + 200, bb.y + 40, 500); await p.waitForTimeout(700);
+  mark('team'); await scroll(p, ['#team', 0], 800);
+  const c = await (await p.$('.team-grid .card:nth-child(2)')).boundingBox();
+  await glide(p, c.x + 30, c.y + 80, c.x + c.width - 30, c.y + 300, 700);
+  mark('look'); await scroll(p, ['#look', 0], 800); await p.waitForTimeout(400);
+  mark('book'); await scroll(p, 1e6, 1100); await p.waitForTimeout(500);
+};

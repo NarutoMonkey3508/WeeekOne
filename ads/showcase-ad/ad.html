@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- WeeekOne showcase ad: about 39 s, 9:16 (1080x1920). Rendered by ../render.js (AD=showcase-ad).
-     The hook uses the two screen recordings of the demo sites (media/*-clip.mp4, frames extracted to media/salon and media/bakery).
+<!-- WeeekOne showcase ad: about 55 s, 9:16 (1080x1920). Rendered by ../render.js (AD=showcase-ad).
+     The hook plays scripted screen recordings of the two whole demo sites (media/*-tour.mp4, frames in media/salon and media/bakery).
      Everything after the hook is drawn here. Calm female voice (Kokoro af_heart). -->
 <html lang="en">
 <head>
@@ -20,15 +20,18 @@
 
   /* hook: the screen recordings */
   #blur { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(60px) brightness(.45) saturate(1.3); }
-  .stage { position: absolute; left: 0; right: 0; top: 560px; height: 860px; perspective: 1800px; }
+  .stage { position: absolute; left: 0; right: 0; top: 520px; height: 900px; perspective: 1800px; }
   .browser { position: absolute; left: 30px; width: 1020px; top: 40px; border-radius: 26px; overflow: hidden; background: #11181D; box-shadow: 0 0 0 2px rgba(255,255,255,.1), 0 60px 120px -30px rgba(0,0,0,.9), 0 0 140px rgba(2,151,222,.25); transform-origin: 50% 50%; }
   .bar { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #1A232A; }
   .bar i { width: 16px; height: 16px; border-radius: 50%; display: block; }
   .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 16px; background: #0D1418; font: 700 20px/32px "Figtree"; color: #9FB3C0; padding-left: 18px; }
-  .shot { position: relative; width: 1020px; height: 700px; overflow: hidden; }
+  .shot { position: relative; width: 1020px; height: 797px; overflow: hidden; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #strips { position: absolute; inset: 0; }
-  #strips div { position: absolute; top: 0; height: 100%; background-size: 1532px 700px; }
+  #strips div { position: absolute; top: 0; height: 100%; background-size: 1020px 797px; }
+  .fx { position: absolute; left: 50%; top: 1440px; display: inline-flex; align-items: center; gap: 18px; white-space: nowrap; font: 800 42px/1 "Figtree"; color: #02070A; background: #fff; padding: 26px 38px 26px 28px; border-radius: 999px; box-shadow: 0 20px 50px -12px rgba(0,0,0,.7), 0 0 60px rgba(252,115,77,.35); opacity: 0; }
+  .fx i { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #FC734D; font: 800 30px/1 "Figtree"; font-style: normal; }
+  .count { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font: 800 26px/1 "Figtree"; letter-spacing: .16em; text-transform: uppercase; color: #9FB3C0; opacity: 0; }
   .chip { position: absolute; font: 800 28px/1 "Figtree"; letter-spacing: .1em; text-transform: uppercase; color: #02070A; padding: 16px 24px; border-radius: 999px; opacity: 0; box-shadow: 0 16px 34px -10px rgba(0,0,0,.6); }
 
   /* who */
@@ -87,9 +90,9 @@
     <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url" id="url">sirocco-hair.ca</div></div>
     <div class="shot"><img id="frame" alt=""><div id="strips"></div></div>
   </div></div>
-  <div class="chip" id="chip1" style="left:70px;top:1470px;background:#FC734D">Hair salon</div>
-  <div class="chip" id="chip2" style="right:70px;top:1470px;background:#5CC3FF">Bakery</div>
-  <div class="s" id="t1s" style="top:1600px">Demo sites made by WeeekOne</div>
+  <div class="fx" id="fx"><i>✦</i><span id="fxt"></span></div>
+  <div class="count" id="count"></div>
+  <div class="s" id="t1s" style="top:1650px">Demo sites made by WeeekOne</div>
 </div>
 
 <!-- 2. who -->
@@ -125,7 +128,7 @@
 <!-- 5. free demo + price -->
 <div class="scene" id="s5">
   <div class="h" id="t5" style="top:330px"><span class="w">See</span> <span class="w">a</span> <span class="w o">free</span> <span class="w o">demo</span> <span class="w">before</span> <span class="w">you</span> <span class="w">pay.</span></div>
-  <div class="dphone" id="ph"><div class="in"><img src="media/bakery/f040.jpg" alt="" style="object-position:22% 0"><div class="ribbon">Free demo</div></div></div>
+  <div class="dphone" id="ph"><div class="in"><img src="media/bakery/f250.jpg" alt="" style="object-position:22% 0"><div class="ribbon">Free demo</div></div></div>
   <div class="sticker" id="st"><div><small>From</small><b>$150</b><em>Canadian dollars</em></div></div>
 </div>
 
@@ -148,19 +151,25 @@ const out = p => 1 - Math.pow(1 - p, 4);
 const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
 const lerp = (a, b, p) => a + (b - a) * p;
 
-// clips: salon 4.7 s (141 frames), then bakery 3.8 s (114 frames)
-const SALON = 141, BAKERY = 114, FPS = 30, CUT = .5 + SALON / FPS, HOOK_END = CUT + BAKERY / FPS;
+// clips: my scripted tours of each whole site (1280x1000, 30 fps), played 1.4x so the hook stays tight
+const SALON = 527, BAKERY = 467, FPS = 30, SPEED = 1.4, CUT = .5 + SALON / FPS / SPEED, HOOK_END = CUT + BAKERY / FPS / SPEED;
 const pad = n => String(n).padStart(3, '0');
-const SRC = t => t < CUT ? `media/salon/f${pad(clamp(Math.floor((t - .5) * FPS), 0, SALON - 1) + 1)}.jpg` : `media/bakery/f${pad(clamp(Math.floor((t - CUT) * FPS), 0, BAKERY - 1) + 1)}.jpg`;
+const SRC = t => t < CUT ? `media/salon/f${pad(clamp(Math.floor((t - .5) * FPS * SPEED), 0, SALON - 1) + 1)}.jpg` : `media/bakery/f${pad(clamp(Math.floor((t - CUT) * FPS * SPEED), 0, BAKERY - 1) + 1)}.jpg`;
+// a label pops up for each effect as it happens (times come from the tour recordings)
+const FX_SALON = [['headline', 'Letters that blow in on the wind'], ['gust', 'Gust-of-wind photo transitions'], ['carousel', '3D gallery that spins as you scroll'], ['menu', 'Price list with photo previews'], ['team', 'Cards that tilt in 3D'], ['book', 'Online booking']];
+const FX_BAKERY = [['stack', '3D photo stack that follows you'], ['day', "The baker's day, scrolling in 3D"], ['flip', 'Menu cards that flip over'], ['story', 'Photos that float as you scroll'], ['order', 'Pre-order basket + sprinkle bursts'], ['visit', 'Tilted 3D map']];
+let FX = [];
 
-const ORDER = ['hook', 'made', 'who', 'what', 'easy', 'demo', 'end'];
+const ORDER = ['hook', 'fx1', 'fx2', 'made', 'who', 'what', 'easy', 'demo', 'end'];
 const SCENE = { who: 's2', what: 's3', easy: 's4', demo: 's5', end: 's6' };
 const GAP = .45, TAIL = 3.2;
 let S = {}; window.VOICE_STARTS = {};
 async function buildTimeline() {
   const d = await (await fetch('voice/durations.json')).json();
   const V = window.VOICE_STARTS;
-  V.hook = .5; V.made = CUT + .25;
+  const ms = await (await fetch('media/salon-marks.json')).json(), mb = await (await fetch('media/bakery-marks.json')).json();
+  FX = FX_SALON.map(([k, txt]) => [.5 + ms[k] / SPEED, txt]).concat(FX_BAKERY.map(([k, txt]) => [CUT + mb[k] / SPEED, txt]));
+  V.hook = .5; V.fx1 = V.hook + d.hook + .45; V.fx2 = CUT + .4; V.made = V.fx2 + d.fx2 + GAP;
   let cur = Math.max(HOOK_END + .35, V.made + d.made + GAP);
   ['who', 'what', 'easy', 'demo', 'end'].forEach(id => { V[id] = cur; cur += d[id] + GAP; });
   window.DURATION = cur - GAP + TAIL;
@@ -203,7 +212,7 @@ function pop(id, t, a, from = 70, rot = 0) {
 function fadeIn(id, t, a, rise = 30, base = '') { const el = $(id), p = out(prog(t, a, a + .45)); el.style.opacity = p; el.style.transform = base + `translateY(${(1 - p) * rise}px)`; }
 
 // gust-of-wind wipe between the two clips: the salon frame splits into strips that blow away
-const N = 14; $('strips').innerHTML = Array.from({ length: N }, (_, k) => `<div style="left:${k * 1020 / N - 1}px;width:${1020 / N + 2}px;background-position:${-k * 1020 / N + 1 - 256}px 0"></div>`).join('');
+const N = 14; $('strips').innerHTML = Array.from({ length: N }, (_, k) => `<div style="left:${k * 1020 / N - 1}px;width:${1020 / N + 2}px;background-position:${-k * 1020 / N + 1}px 0"></div>`).join('');
 const rnd = k => { const x = Math.sin(k * 91.7) * 4375.5; return x - Math.floor(x); };
 
 window.renderFrame = (t) => {
@@ -214,10 +223,10 @@ window.renderFrame = (t) => {
   const src = SRC(t);
   if ($('frame').getAttribute('src') !== src) $('frame').setAttribute('src', src);
   $('blur').style.backgroundImage = `url(${src})`;
-  $('url').textContent = t < CUT ? 'sirocco-hair.ca' : 'hearthandhoney.ca';
+  $('url').textContent = t < CUT ? 'Sirocco Hair Studio · demo' : 'Hearth & Honey Bakehouse · demo';
   words('t1', t, .15, .08);
   const bi = back(prog(t, 0, .7));
-  $('browser').style.transform = `rotateX(${lerp(24, 6, clamp(bi))}deg) rotateY(${Math.sin(t * .6) * 4}deg) translateY(${(1 - bi) * 200}px) scale(${.86 + .14 * clamp(bi) + prog(t, 1, HOOK_END) * .05})`;
+  $('browser').style.transform = `rotateX(${lerp(24, 6, clamp(bi))}deg) rotateY(${Math.sin(t * .6) * 2.5}deg) translateY(${(1 - bi) * 200}px) scale(${.86 + .14 * clamp(bi)})`;
   $('browser').style.opacity = clamp(bi * 1.5);
   const st = $('strips').children, gp = prog(t, CUT, CUT + .8), last = `media/salon/f${pad(SALON)}.jpg`;
   [...st].forEach((s, k) => {
@@ -226,8 +235,18 @@ window.renderFrame = (t) => {
     s.style.transform = `translate(${e * 1300}px, ${(rnd(k + 9) - .5) * 300 * e}px) rotate(${e * (10 + rnd(k + 3) * 25)}deg) skewY(${-e * 18}deg)`;
     s.style.opacity = 1 - e; s.style.filter = `blur(${e * 12}px)`;
   });
-  pop('chip1', t, 1.6, 40, -6); $('chip1').style.opacity = clamp(back(prog(t, 1.6, 2.1)) * 1.5) * (t < CUT ? 1 : .35);
-  pop('chip2', t, CUT + .3, 40, 6);
+  let cur = -1; FX.forEach(([a], i) => { if (t >= a) cur = i; });
+  if (cur >= 0 && t < HOOK_END + .2) {
+    const a = FX[cur][0], q = back(prog(t, a, a + .45));
+    if ($('fxt').textContent !== FX[cur][1]) $('fxt').textContent = FX[cur][1];
+    $('fx').style.opacity = clamp(q * 1.6) * (1 - prog(t, HOOK_END - .1, HOOK_END + .2));
+    $('fx').style.transform = `translateX(-50%) translateY(${(1 - q) * 50}px) scale(${.8 + .2 * clamp(q, 0, 1.1)})`;
+    $('fx').querySelector('i').style.transform = `rotate(${(t - a) * 200}deg)`;
+    $('count').textContent = (t < CUT ? 'Hair salon demo' : 'Bakery demo') + ' · effect ' + (cur < FX_SALON.length ? cur + 1 : cur - FX_SALON.length + 1) + ' of 6';
+    $('count').style.opacity = out(prog(t, .8, 1.2)) * (1 - prog(t, HOOK_END - .1, HOOK_END + .2));
+    // little zoom pulse on the browser each time a new effect appears
+    $('browser').style.scale = 1 + .035 * Math.sin(Math.PI * prog(t, a, a + .5));
+  } else { $('fx').style.opacity = 0; $('count').style.opacity = 0; }
   fadeIn('t1s', t, V.made);
 
   // 2. who: the week fills in
