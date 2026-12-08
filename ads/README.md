@@ -85,3 +85,11 @@ To re-render: `AD=town-ad node render.js`. Voice: edit `town-ad/voice/script.jso
 ## Blocky 3D version of the "In this town" ad (`blocky-ad/`)
 
 `blocky-ad/weeekone-blocky-ad.mp4` (and the smaller `-phone.mp4` copy): the same story as `town-ad`, about 37 s, with a punchier script and a livelier narrator (am_michael, voices EQd and compressed for phone speakers), shorter gaps, and sound effects in `music/make_music.py` (a thud on each "Nothing", a swell into the turn, a ding per customer), rebuilt as a 3D blocky town with three.js. The characters, faces, buildings and textures are original, drawn in code. Captions show one word at a time, white with a black outline, in the middle of the screen. To re-render (about 25 minutes): `AD=blocky-ad node render.js`.
+
+## Showcase ad (`showcase-ad/`)
+
+`showcase-ad/weeekone-showcase-ad.mp4` (and the smaller `-phone.mp4` copy): about 43 seconds, 9:16. The hook uses screen recordings of the two demo sites, Sirocco (salon) and Hearth & Honey (bakery), trimmed in `media/*-clip.mp4`, inside a browser window with a gust-of-wind wipe between them. A calm female voice (Kokoro `af_heart`, speed 0.92) asks "Do you want a website like this, for your business?", then explains what WeeekOne does: online in about a week, website, Google Maps listing, Instagram, logo and menu, all set up for you, a free demo before you pay, from $150. The rest is drawn in `ad.html`.
+
+**Music:** "Touch the Sky", supplied by the owner, is not in the repo. `music/make_music.py <mp3> <duration>` makes `music.wav`: it starts quiet, gets slowly louder through the whole ad and fades out at the end. Check that you're allowed to use the song before posting. Instagram may mute a commercial song in an ad or reel; if it does, post `weeekone-showcase-ad-voice-only.mp4` and add the song from Instagram's own music library.
+
+To re-render: extract the hook frames (`ffmpeg -i media/salon-clip.mp4 -vf "fps=30,scale=-2:720" -q:v 3 media/salon/f%03d.jpg`, the same for bakery), then `AD=showcase-ad MUSIC_VOL=0.32 node render.js`. `MUSIC_VOL` sets how loud the music sits under the voice (default 0.22).

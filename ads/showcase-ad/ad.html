@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- WeeekOne showcase ad: about 39 s, 9:16 (1080x1920). Rendered by ../render.js (AD=showcase-ad).
+     The hook uses the two screen recordings of the demo sites (media/*-clip.mp4, frames extracted to media/salon and media/bakery).
+     Everything after the hook is drawn here. Calm female voice (Kokoro af_heart). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeeekOne showcase ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #02070A; font-family: "Figtree", sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .h { position: absolute; left: 60px; right: 60px; text-align: center; font: 800 104px/1.02 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+  .h .w { display: inline-block; opacity: 0; }
+  .o { color: #FC734D; } .b { color: #5CC3FF; }
+  .s { position: absolute; left: 80px; right: 80px; text-align: center; font: 700 48px/1.3 "Figtree"; color: #DCE8EE; opacity: 0; }
+  .sweep { position: absolute; top: -10%; height: 120%; width: 70%; left: 0; opacity: 0; mix-blend-mode: screen; z-index: 50; filter: blur(18px);
+    background: linear-gradient(100deg, transparent 0%, rgba(252,115,77,.75) 42%, rgba(2,151,222,.75) 62%, transparent 85%); }
+
+  /* hook: the screen recordings */
+  #blur { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(60px) brightness(.45) saturate(1.3); }
+  .stage { position: absolute; left: 0; right: 0; top: 560px; height: 860px; perspective: 1800px; }
+  .browser { position: absolute; left: 30px; width: 1020px; top: 40px; border-radius: 26px; overflow: hidden; background: #11181D; box-shadow: 0 0 0 2px rgba(255,255,255,.1), 0 60px 120px -30px rgba(0,0,0,.9), 0 0 140px rgba(2,151,222,.25); transform-origin: 50% 50%; }
+  .bar { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #1A232A; }
+  .bar i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+  .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 16px; background: #0D1418; font: 700 20px/32px "Figtree"; color: #9FB3C0; padding-left: 18px; }
+  .shot { position: relative; width: 1020px; height: 700px; overflow: hidden; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #strips { position: absolute; inset: 0; }
+  #strips div { position: absolute; top: 0; height: 100%; background-size: 1532px 700px; }
+  .chip { position: absolute; font: 800 28px/1 "Figtree"; letter-spacing: .1em; text-transform: uppercase; color: #02070A; padding: 16px 24px; border-radius: 999px; opacity: 0; box-shadow: 0 16px 34px -10px rgba(0,0,0,.6); }
+
+  /* who */
+  .cal { position: absolute; left: 90px; right: 90px; top: 980px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+  .day { height: 150px; border-radius: 24px; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.12); display: grid; place-items: center; font: 800 30px/1 "Figtree"; color: #8FA6B4; position: relative; opacity: 0; }
+  .day b { position: absolute; inset: 0; border-radius: 22px; background: #FC734D; transform: scale(0); display: grid; place-items: center; color: #02070A; font: 800 54px/1 "Figtree"; }
+  .day:last-child b { background: #4CC584; }
+  .badge { position: absolute; left: 50%; transform: translateX(-50%); top: 1260px; display: inline-flex; gap: 16px; align-items: center; background: rgba(255,255,255,.95); color: #02070A; font: 800 40px/1 "Figtree"; padding: 26px 38px; border-radius: 999px; white-space: nowrap; opacity: 0; }
+
+  /* what */
+  .item { position: absolute; left: 110px; right: 110px; height: 150px; border-radius: 34px; background: rgba(13,24,31,.9); border: 2px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 34px; padding: 0 36px; box-sizing: border-box; opacity: 0; box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+  .item .ic { flex: none; width: 92px; height: 92px; border-radius: 26px; display: grid; place-items: center; }
+  .item .ic svg { width: 56px; height: 56px; }
+  .item b { font: 800 54px/1 "Bricolage Grotesque"; letter-spacing: -.01em; }
+  .item span { display: block; font: 700 28px/1.2 "Figtree"; color: #9FB3C0; margin-top: 8px; }
+  .item .tick { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: #4CC584; display: grid; place-items: center; transform: scale(0); }
+
+  /* easy */
+  .lap { position: absolute; left: 140px; width: 800px; top: 830px; }
+  .lap .scr { height: 470px; border-radius: 26px 26px 0 0; background: #0D1418; border: 14px solid #1D272E; border-bottom: 0; padding: 40px; box-sizing: border-box; }
+  .lap .base { height: 34px; margin: 0 -60px; border-radius: 0 0 30px 30px; background: linear-gradient(#2A353D, #161E23); }
+  .row { display: flex; align-items: center; gap: 22px; font: 700 34px/1 "Figtree"; color: #DCE8EE; padding: 18px 0; border-bottom: 2px dashed rgba(255,255,255,.08); opacity: 0; }
+  .row i { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #3A4A55; display: grid; place-items: center; flex: none; }
+  .row i::after { content: ""; width: 22px; height: 12px; border: 6px solid #02070A; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(2px, -3px); opacity: var(--c, 0); }
+  .row.done i { background: #4CC584; border-color: #4CC584; }
+  .hands { position: absolute; left: 50%; top: 1420px; transform: translateX(-50%); font: 800 44px/1 "Figtree"; color: #02070A; background: #5CC3FF; padding: 24px 36px; border-radius: 999px; white-space: nowrap; opacity: 0; }
+
+  /* demo + price */
+  .dphone { position: absolute; left: 140px; top: 780px; width: 420px; height: 820px; border-radius: 60px; background: #0B1014; padding: 14px; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(255,255,255,.08), 0 40px 90px -20px rgba(0,0,0,.8); opacity: 0; }
+  .dphone .in { width: 100%; height: 100%; border-radius: 48px; overflow: hidden; position: relative; background: #FFF5E6; }
+  .dphone img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+  .dphone .ribbon { position: absolute; left: -60px; top: 50px; width: 300px; transform: rotate(-35deg); background: #FC734D; color: #02070A; text-align: center; font: 800 26px/1 "Figtree"; letter-spacing: .14em; padding: 14px 0; }
+  .sticker { position: absolute; left: 560px; top: 1010px; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FF9A7A, #FC734D 60%, #E5582F); color: #02070A; display: grid; place-items: center; text-align: center;
+    box-shadow: 0 0 0 14px rgba(255,255,255,.95), 0 0 120px rgba(252,115,77,.6); opacity: 0; }
+  .sticker small { display: block; font: 800 40px/1 "Figtree"; letter-spacing: .06em; text-transform: uppercase; }
+  .sticker b { display: block; font: 800 150px/1 "Bricolage Grotesque"; letter-spacing: -.04em; }
+  .sticker em { display: block; font: 700 24px/1.2 "Figtree"; font-style: normal; }
+
+  /* end */
+  #logo { position: absolute; left: 50%; top: 560px; width: 860px; margin-left: -430px; opacity: 0; }
+  .cta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .pill { display: inline-block; font: 800 62px/1 "Figtree"; padding: 38px 64px; border-radius: 999px; background: #FC734D; color: #02070A; box-shadow: 0 0 60px rgba(252,115,77,.55); }
+  .handle { font: 800 52px/1 "Figtree"; color: #fff; } .site { font: 700 42px/1 "Figtree"; color: #9FB3C0; }
+  .fine { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; font: 700 26px/1.3 "Figtree"; color: #6F8593; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- 1. hook: the demo sites -->
+<div class="scene" id="s1">
+  <div id="blur"></div>
+  <div class="h" id="t1" style="top:190px"><span class="w">Do</span> <span class="w">you</span> <span class="w">want</span> <span class="w">a</span> <span class="w">website</span> <span class="w o">like</span> <span class="w o">this</span> <span class="w">for</span> <span class="w">your</span> <span class="w b">business?</span></div>
+  <div class="stage"><div class="browser" id="browser">
+    <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url" id="url">sirocco-hair.ca</div></div>
+    <div class="shot"><img id="frame" alt=""><div id="strips"></div></div>
+  </div></div>
+  <div class="chip" id="chip1" style="left:70px;top:1470px;background:#FC734D">Hair salon</div>
+  <div class="chip" id="chip2" style="right:70px;top:1470px;background:#5CC3FF">Bakery</div>
+  <div class="s" id="t1s" style="top:1600px">Demo sites made by WeeekOne</div>
+</div>
+
+<!-- 2. who -->
+<div class="scene" id="s2">
+  <div class="h" id="t2" style="top:430px"><span class="w">Get</span> <span class="w">found</span> <span class="w">online</span> <span class="w">in</span> <span class="w o">about</span> <span class="w o">one</span> <span class="w o">week.</span></div>
+  <div class="cal" id="cal"><div class="day">M<b>✓</b></div><div class="day">T<b>✓</b></div><div class="day">W<b>✓</b></div><div class="day">T<b>✓</b></div><div class="day">F<b>✓</b></div><div class="day">S<b>✓</b></div><div class="day">S<b>Live</b></div></div>
+  <div class="badge" id="b2">Student-run studio · Ontario 🇨🇦</div>
+</div>
+
+<!-- 3. what you get -->
+<div class="scene" id="s3">
+  <div class="h" id="t3" style="top:260px"><span class="w">Everything</span> <span class="w">your</span> <span class="w">business</span> <span class="w b">needs.</span></div>
+  <div class="item" id="i1" style="top:640px"><div class="ic" style="background:#FC734D"><svg viewBox="0 0 24 24" fill="none" stroke="#02070A" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><div><b>Website</b><span>Looks great on phones</span></div><div class="tick">✓</div></div>
+  <div class="item" id="i2" style="top:820px"><div class="ic" style="background:#4CC584"><svg viewBox="0 0 24 24" fill="none" stroke="#02070A" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>Google Maps listing</b><span>Right hours, photos, phone</span></div><div class="tick">✓</div></div>
+  <div class="item" id="i3" style="top:1000px"><div class="ic" style="background:linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01" stroke-linecap="round"/></svg></div><div><b>Instagram</b><span>Profile, bio and link</span></div><div class="tick">✓</div></div>
+  <div class="item" id="i4" style="top:1180px"><div class="ic" style="background:#5CC3FF"><svg viewBox="0 0 24 24" fill="none" stroke="#02070A" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>Logo</b><span>For your sign, bags and socials</span></div><div class="tick">✓</div></div>
+  <div class="item" id="i5" style="top:1360px"><div class="ic" style="background:#F5A524"><svg viewBox="0 0 24 24" fill="none" stroke="#02070A" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></div><div><b>Menu</b><span>Online and ready to print</span></div><div class="tick">✓</div></div>
+</div>
+
+<!-- 4. we set it up -->
+<div class="scene" id="s4">
+  <div class="h" id="t4" style="top:360px"><span class="w">We</span> <span class="w">set</span> <span class="w">it</span> <span class="w">all</span> <span class="w o">up</span> <span class="w o">for</span> <span class="w o">you.</span></div>
+  <div class="lap"><div class="scr">
+    <div class="row" id="r1"><i></i>Domain and hosting</div>
+    <div class="row" id="r2"><i></i>Website pages</div>
+    <div class="row" id="r3"><i></i>Google listing verified</div>
+    <div class="row" id="r4"><i></i>Instagram linked</div>
+    <div class="row" id="r5" style="border:0"><i></i>Live for customers</div>
+  </div><div class="base"></div></div>
+  <div class="hands" id="hands">You don't touch any of the tech</div>
+</div>
+
+<!-- 5. free demo + price -->
+<div class="scene" id="s5">
+  <div class="h" id="t5" style="top:330px"><span class="w">See</span> <span class="w">a</span> <span class="w o">free</span> <span class="w o">demo</span> <span class="w">before</span> <span class="w">you</span> <span class="w">pay.</span></div>
+  <div class="dphone" id="ph"><div class="in"><img src="media/bakery/f040.jpg" alt="" style="object-position:22% 0"><div class="ribbon">Free demo</div></div></div>
+  <div class="sticker" id="st"><div><small>From</small><b>$150</b><em>Canadian dollars</em></div></div>
+</div>
+
+<!-- 6. end -->
+<div class="scene" id="s6">
+  <img id="logo" src="../../assets/logo/weeekone-logo-dark.svg" alt="">
+  <div class="cta" id="e1" style="top:880px"><div style="font:700 56px/1.3 Figtree">Your business, online in one week.</div></div>
+  <div class="cta" id="e2" style="top:1060px"><span class="pill">Get your free demo</span></div>
+  <div class="cta" id="e3" style="top:1290px"><span class="handle">DM @weeek.one · link in bio</span></div>
+  <div class="cta" id="e4" style="top:1400px"><span class="site">weeekone.netlify.app</span></div>
+  <div class="fine" id="fine">Sirocco and Hearth &amp; Honey are made-up demo businesses.</div>
+</div>
+<div class="sweep" id="sweep"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = p => 1 - Math.pow(1 - p, 4);
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// clips: salon 4.7 s (141 frames), then bakery 3.8 s (114 frames)
+const SALON = 141, BAKERY = 114, FPS = 30, CUT = .5 + SALON / FPS, HOOK_END = CUT + BAKERY / FPS;
+const pad = n => String(n).padStart(3, '0');
+const SRC = t => t < CUT ? `media/salon/f${pad(clamp(Math.floor((t - .5) * FPS), 0, SALON - 1) + 1)}.jpg` : `media/bakery/f${pad(clamp(Math.floor((t - CUT) * FPS), 0, BAKERY - 1) + 1)}.jpg`;
+
+const ORDER = ['hook', 'made', 'who', 'what', 'easy', 'demo', 'end'];
+const SCENE = { who: 's2', what: 's3', easy: 's4', demo: 's5', end: 's6' };
+const GAP = .45, TAIL = 3.2;
+let S = {}; window.VOICE_STARTS = {};
+async function buildTimeline() {
+  const d = await (await fetch('voice/durations.json')).json();
+  const V = window.VOICE_STARTS;
+  V.hook = .5; V.made = CUT + .25;
+  let cur = Math.max(HOOK_END + .35, V.made + d.made + GAP);
+  ['who', 'what', 'easy', 'demo', 'end'].forEach(id => { V[id] = cur; cur += d[id] + GAP; });
+  window.DURATION = cur - GAP + TAIL;
+  S.hook = [0, V.who - .3];
+  const seq = ['who', 'what', 'easy', 'demo', 'end'];
+  seq.forEach((id, i) => { S[id] = [V[id] - .3, i < seq.length - 1 ? V[seq[i + 1]] - .3 : window.DURATION]; });
+}
+
+const GLOW = { hook: [30, 10, 70, 95], who: [50, 30, 50, 80], what: [80, 0, 20, 100], easy: [20, 15, 80, 90], demo: [50, 45, 50, 55], end: [50, 0, 50, 100] };
+function background(t) {
+  let a = GLOW.hook;
+  ['who', 'what', 'easy', 'demo', 'end'].forEach(id => { const g = GLOW[id], p = out(prog(t, S[id][0] - .3, S[id][0] + .5)); a = a.map((v, i) => lerp(v, g[i], p)); });
+  $('bg').style.background = `radial-gradient(ellipse 70% 45% at ${a[0]}% ${a[1]}%, rgba(2,151,222,.55), transparent 70%),
+    radial-gradient(ellipse 65% 40% at ${a[2]}% ${a[3]}%, rgba(252,115,77,.45), transparent 70%), #02070A`;
+}
+function scenes(t) {
+  const hb = S.hook[1];
+  $('s1').style.opacity = 1 - prog(t, hb, hb + .35);
+  Object.entries(SCENE).forEach(([id, sid]) => {
+    const [a, b] = S[id], el = $(sid), vis = t >= a - .15 && t < b + .35;
+    el.style.opacity = vis ? out(prog(t, a - .15, a + .3)) * (1 - prog(t, b, b + .35)) : 0;
+    const punch = (1 - out(prog(t, a - .15, a + .5))) * .06;
+    el.style.transform = `scale(${1 + punch + prog(t, a, b) * .03})`;
+  });
+  let sw = 0, swp = 0;
+  [CUT, ...Object.keys(SCENE).map(id => S[id][0])].forEach(c => { const q = prog(t, c - .35, c + .35); if (q > 0 && q < 1) { sw = Math.sin(q * Math.PI); swp = q; } });
+  $('sweep').style.opacity = sw; $('sweep').style.transform = `translateX(${lerp(-90, 190, swp)}%) skewX(-12deg)`;
+}
+function words(id, t, a, step = .09) {
+  $(id).querySelectorAll('.w').forEach((w, i) => {
+    const p = back(prog(t, a + i * step, a + i * step + .4));
+    w.style.opacity = clamp(p * 1.4); w.style.transform = `translateY(${(1 - p) * 60}px) scale(${.85 + .15 * clamp(p)})`;
+  });
+}
+function pop(id, t, a, from = 70, rot = 0) {
+  const el = $(id), p = back(prog(t, a, a + .5));
+  el.style.opacity = clamp(p * 1.5);
+  el.style.transform = `translateY(${(1 - p) * from}px) scale(${.75 + .25 * clamp(p)}) rotate(${rot * (1 - clamp(p))}deg)`;
+}
+function fadeIn(id, t, a, rise = 30, base = '') { const el = $(id), p = out(prog(t, a, a + .45)); el.style.opacity = p; el.style.transform = base + `translateY(${(1 - p) * rise}px)`; }
+
+// gust-of-wind wipe between the two clips: the salon frame splits into strips that blow away
+const N = 14; $('strips').innerHTML = Array.from({ length: N }, (_, k) => `<div style="left:${k * 1020 / N - 1}px;width:${1020 / N + 2}px;background-position:${-k * 1020 / N + 1 - 256}px 0"></div>`).join('');
+const rnd = k => { const x = Math.sin(k * 91.7) * 4375.5; return x - Math.floor(x); };
+
+window.renderFrame = (t) => {
+  background(t); scenes(t);
+  const V = window.VOICE_STARTS, D = id => S[id][1] - V[id];
+
+  // 1. hook
+  const src = SRC(t);
+  if ($('frame').getAttribute('src') !== src) $('frame').setAttribute('src', src);
+  $('blur').style.backgroundImage = `url(${src})`;
+  $('url').textContent = t < CUT ? 'sirocco-hair.ca' : 'hearthandhoney.ca';
+  words('t1', t, .15, .08);
+  const bi = back(prog(t, 0, .7));
+  $('browser').style.transform = `rotateX(${lerp(24, 6, clamp(bi))}deg) rotateY(${Math.sin(t * .6) * 4}deg) translateY(${(1 - bi) * 200}px) scale(${.86 + .14 * clamp(bi) + prog(t, 1, HOOK_END) * .05})`;
+  $('browser').style.opacity = clamp(bi * 1.5);
+  const st = $('strips').children, gp = prog(t, CUT, CUT + .8), last = `media/salon/f${pad(SALON)}.jpg`;
+  [...st].forEach((s, k) => {
+    const q = clamp((gp - k * .025 - rnd(k) * .05) / .6), e = q * q;
+    s.style.backgroundImage = t >= CUT && gp < 1 ? `url(${last})` : 'none';
+    s.style.transform = `translate(${e * 1300}px, ${(rnd(k + 9) - .5) * 300 * e}px) rotate(${e * (10 + rnd(k + 3) * 25)}deg) skewY(${-e * 18}deg)`;
+    s.style.opacity = 1 - e; s.style.filter = `blur(${e * 12}px)`;
+  });
+  pop('chip1', t, 1.6, 40, -6); $('chip1').style.opacity = clamp(back(prog(t, 1.6, 2.1)) * 1.5) * (t < CUT ? 1 : .35);
+  pop('chip2', t, CUT + .3, 40, 6);
+  fadeIn('t1s', t, V.made);
+
+  // 2. who: the week fills in
+  words('t2', t, V.who - .1, .1);
+  [...$('cal').children].forEach((d, i) => {
+    const a = V.who + .3 + i * .08; d.style.opacity = out(prog(t, a, a + .35)); d.style.transform = `translateY(${(1 - out(prog(t, a, a + .35))) * 40}px)`;
+    const f = back(prog(t, V.who + 2.2 + i * .45, V.who + 2.6 + i * .45)); d.querySelector('b').style.transform = `scale(${clamp(f, 0, 1.15)})`;
+  });
+  fadeIn('b2', t, V.who + 1.0, 30, 'translateX(-50%) ');
+
+  // 3. what: each item as it's said
+  words('t3', t, V.what - .2);
+  const W = f => V.what + D('what') * f;
+  [['i1', .05], ['i2', .2], ['i3', .42], ['i4', .66], ['i5', .8]].forEach(([id, f], k) => {
+    pop(id, t, W(f), 60, k % 2 ? 3 : -3);
+    $(id).querySelector('.tick').style.transform = `scale(${clamp(back(prog(t, W(f) + .5, W(f) + .9)), 0, 1.2)})`;
+  });
+
+  // 4. checklist ticks itself
+  words('t4', t, V.easy - .1);
+  ['r1', 'r2', 'r3', 'r4', 'r5'].forEach((id, i) => {
+    const a = V.easy + .2 + i * .42; fadeIn(id, t, a, 20);
+    const c = prog(t, a + .3, a + .5); $(id).classList.toggle('done', c > 0); $(id).style.setProperty('--c', c);
+  });
+  pop('hands', t, V.easy + 1.6, 40); $('hands').style.transform = 'translateX(-50%) ' + $('hands').style.transform;
+
+  // 5. demo phone, then price sticker when "a hundred and fifty" is said
+  words('t5', t, V.demo - .1);
+  pop('ph', t, V.demo + .3, 140, -4);
+  $('ph').querySelector('img').style.objectPosition = `22% ${prog(t, V.demo + .8, S.demo[1]) * 100}%`;
+  const sp = back(prog(t, V.demo + D('demo') * .58, V.demo + D('demo') * .58 + .6));
+  $('st').style.opacity = clamp(sp * 1.5); $('st').style.transform = `scale(${clamp(sp, 0, 1.2)}) rotate(${lerp(-25, -6, clamp(sp))}deg)`;
+
+  // 6. end
+  const lg = back(prog(t, S.end[0] + .1, S.end[0] + .7));
+  $('logo').style.opacity = clamp(lg * 1.4); $('logo').style.transform = `scale(${.8 + .2 * clamp(lg, 0, 1.1)})`;
+  [['e1', .5], ['e2', .8], ['e3', 1.5], ['e4', 1.8], ['fine', 2.2]].forEach(([id, d]) => fadeIn(id, t, S.end[0] + d));
+  $('e2').querySelector('.pill').style.transform = `scale(${1 + .03 * Math.sin(Math.max(0, t - S.end[0] - 1.2) * 5)})`;
+};
+
+window.ready = (async () => {
+  await buildTimeline();
+  await document.fonts.ready;
+  // preload every hook frame so each rendered frame is ready
+  const all = [...Array(SALON)].map((_, i) => `media/salon/f${pad(i + 1)}.jpg`).concat([...Array(BAKERY)].map((_, i) => `media/bakery/f${pad(i + 1)}.jpg`));
+  window._pre = await Promise.all(all.map(s => { const im = new Image(); im.src = s; return im.decode().then(() => im).catch(() => im); }));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.renderFrame(0);
+  return true;
+})();
+</script>
+</body>
+</html>

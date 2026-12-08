@@ -38,7 +38,7 @@ const FPS = 30, AD = process.env.AD || 'launch-ad', dir = path.join(__dirname, A
     const musicFile = path.join(dir, 'music', 'music.wav'), hasMusic = fs.existsSync(musicFile);
     const voiceMix = `${delays};${ids.map((_, i) => `[a${i}]`).join('')}amix=inputs=${ids.length}:normalize=0,apad`;
     const mix = hasMusic
-      ? `${voiceMix},asplit=2[vo][vsc];[${ids.length + 1}]volume=0.22[m0];[m0][vsc]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=450[mduck];` +
+      ? `${voiceMix},asplit=2[vo][vsc];[${ids.length + 1}]volume=${process.env.MUSIC_VOL || 0.22}[m0];[m0][vsc]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=450[mduck];` +
         `[vo][mduck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]`
       : `${voiceMix},loudnorm=I=-14:TP=-1.5:LRA=11[aout]`;
     if (hasMusic) { inputs.push('-i', musicFile); console.log('mixing in music:', musicFile); }
