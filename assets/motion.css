@@ -1,0 +1,51 @@
+/* WeeekOne motion layer: 3D scroll reveals, path-switch wipe, tilt and scroll-linked 3D.
+   Loaded by index.html together with assets/motion.js. Nothing here hides content unless
+   motion.js has started (it adds .motion to <html>), and none of it runs with reduced motion. */
+
+/* scroll progress bar */
+.m-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 1000; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #FC734D, #0297DE); }
+
+/* 3D rise-in: things tip up from below, like a card being stood up on a table */
+html.motion .m-rise { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(-28deg) scale(.96);
+  transform-origin: 50% 100%; transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.75,.2,1.05);
+  transition-delay: var(--md, 0s); will-change: transform, opacity; }
+html.motion .m-rise.m-in { opacity: 1; transform: none; }
+
+/* headline words flip up one by one */
+html.motion .m-words .m-w { display: inline-block; opacity: 0; transform: perspective(600px) translateY(.5em) rotateX(-70deg);
+  transform-origin: 50% 100%; transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1.1); transition-delay: calc(var(--i) * 60ms + var(--md, 0s)); }
+html.motion .m-words.m-in .m-w { opacity: 1; transform: none; }
+
+/* step badges spin in like a coin */
+html.motion .step .num { transform: perspective(500px) rotateY(-180deg) scale(.6); opacity: 0;
+  transition: transform 1s cubic-bezier(.3,1.4,.5,1), opacity .5s; transition-delay: calc(var(--md, 0s) + .15s); }
+html.motion .step.m-in .num { transform: none; opacity: 1; }
+
+/* pointer tilt with a soft glare */
+.m-tilt { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); position: relative; }
+.m-tilt.m-tilting { transition: transform .08s linear; }
+.m-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), transparent 55%); mix-blend-mode: soft-light; z-index: 2; }
+.m-tilt.m-tilting .m-glare { opacity: 1; }
+
+/* hero phone floats in 3D */
+html.motion .hero .stage { perspective: 1200px; }
+html.motion .hero .phone { transition: transform .6s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+
+/* example designs: a 3D gallery that straightens up as it reaches the middle of the screen */
+html.motion .gallery { perspective: 1400px; }
+html.motion .gallery figure { will-change: transform; }
+
+/* path switch: three brand panels fold away in 3D to reveal the new page */
+.m-wipe { position: fixed; inset: 0; z-index: 999; pointer-events: none; display: flex; perspective: 1600px; }
+.m-wipe i { flex: 1; transform-origin: 100% 50%; }
+.m-wipe i:nth-child(1) { background: #02070A; }
+.m-wipe i:nth-child(2) { background: #FC734D; }
+.m-wipe i:nth-child(3) { background: #0297DE; }
+.m-wipe b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 800 clamp(40px, 8vw, 96px)/1 "Bricolage Grotesque", system-ui, sans-serif;
+  color: #fff; letter-spacing: -.03em; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-progress, .m-wipe { display: none; }
+}
