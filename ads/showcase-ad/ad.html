@@ -160,7 +160,7 @@ const FX_SALON = [['headline', 'Letters that blow in on the wind'], ['gust', 'Gu
 const FX_BAKERY = [['stack', '3D photo stack that follows you'], ['day', "The baker's day, scrolling in 3D"], ['flip', 'Menu cards that flip over'], ['story', 'Photos that float as you scroll'], ['order', 'Pre-order basket + sprinkle bursts'], ['visit', 'Tilted 3D map']];
 let FX = [];
 
-const ORDER = ['hook', 'fx1', 'fx2', 'made', 'who', 'what', 'easy', 'demo', 'end'];
+const ORDER = ['hook', 'made', 'who', 'what', 'easy', 'demo', 'end'];
 const SCENE = { who: 's2', what: 's3', easy: 's4', demo: 's5', end: 's6' };
 const GAP = .45, TAIL = 3.2;
 let S = {}; window.VOICE_STARTS = {};
@@ -169,7 +169,7 @@ async function buildTimeline() {
   const V = window.VOICE_STARTS;
   const ms = await (await fetch('media/salon-marks.json')).json(), mb = await (await fetch('media/bakery-marks.json')).json();
   FX = FX_SALON.map(([k, txt]) => [.5 + ms[k] / SPEED, txt]).concat(FX_BAKERY.map(([k, txt]) => [CUT + mb[k] / SPEED, txt]));
-  V.hook = .5; V.fx1 = V.hook + d.hook + .45; V.fx2 = CUT + .4; V.made = V.fx2 + d.fx2 + GAP;
+  V.hook = .5; V.made = HOOK_END - d.made - 2.9;  // no talking over the site tours, just music; then the reveal near the end
   let cur = Math.max(HOOK_END + .35, V.made + d.made + GAP);
   ['who', 'what', 'easy', 'demo', 'end'].forEach(id => { V[id] = cur; cur += d[id] + GAP; });
   window.DURATION = cur - GAP + TAIL;
