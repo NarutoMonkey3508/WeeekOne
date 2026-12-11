@@ -1364,7 +1364,7 @@
     el.querySelectorAll("[data-insta-name]").forEach(n => { n.textContent = "@" + INSTAGRAM; });
     if (el.hasAttribute("data-insta-name")) el.textContent = "@" + INSTAGRAM;
   });
-  const BOOKING_URL = ""; // paste the working Google Calendar booking link here
+  const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ts9lkf_Vu0mlry6KmYuEhUoeTVF2xrub0bf2frj_-fNzUI2vzxb_-p4P4R8N85E6WovGz-ms-?gv=true";
   document.querySelectorAll("[data-booking]").forEach(el => {
     el.hidden = !BOOKING_URL;
     if (el.tagName === "A" && BOOKING_URL) { el.href = BOOKING_URL; el.target = "_blank"; el.rel = "noopener"; }
