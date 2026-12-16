@@ -478,6 +478,9 @@
   .idea-price b { font-family: var(--font-head); font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -.02em; }
   .idea-price span { color: var(--muted); font-weight: 600; }
   .idea-note { color: var(--muted); font-size: 1rem; margin-top: 10px; }
+  .idea-addon { margin-top: 22px; padding: 20px 22px; border: 2px dashed var(--line, rgba(0,0,0,.18)); border-radius: 18px; }
+  .idea-addon > p { margin-top: 10px; }
+  .idea-addon .idea-list { margin-top: 10px; }
   .idea-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; align-content: start; }
   .idea-steps li { display: flex; gap: 14px; align-items: flex-start; background: var(--bg); border-radius: 18px; padding: 16px 18px; }
   .idea-steps .n { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; }
@@ -674,7 +677,7 @@
           <p>Turn it into something real: a name, a logo and a page where people can sign up, so you can see who wants it.</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your idea stays yours</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>$400</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>$400, or +$150 to sell online</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ready in about a week</li>
           </ul>
           <span class="btn">Launch my idea <span aria-hidden="true">→</span></span>
@@ -927,7 +930,7 @@
       <div class="price-note">
         <p><strong>The only extra cost is your domain name</strong> (like yourbakery.ca), about $20 a year. All prices are in Canadian dollars.</p>
         <p>It's registered in your name, so your site and your address are always yours.</p>
-        <p>Have a business idea instead of a shop? See <a href="#ideas">Idea Launch, $400</a>.</p>
+        <p>Have a business idea instead of a shop? See <a href="#ideas">Idea Launch, $400</a> (add an online shop for +$150).</p>
       </div>
     </div>
   </section>
@@ -1008,7 +1011,7 @@
         <ul class="assure">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your idea stays yours</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Talking it through first is free</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One clear price: $400</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>$400 · want to sell online? +$150</li>
         </ul>
       </div>
       <div class="stage plain" aria-label="Example: a waitlist page for a made-up business idea, on a phone">
@@ -1048,8 +1051,19 @@
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>2 rounds of changes included</span></li>
           </ul>
           <div class="idea-price"><b>$400</b><span>one time</span></div>
+          <div class="idea-addon" id="online-shop">
+            <div class="idea-price" style="margin-top:0"><b style="font-size:2rem">+$150</b><span>Online Shop add-on</span></div>
+            <p>Want to sell online from day one? I add a shop page to your site:</p>
+            <ul class="idea-list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Up to 15 products with photos, prices and descriptions</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A Buy button for each one, through your own Square, Stripe or Shopify account, so every payment goes straight to you</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Shipping or pickup info and a refund policy page (you choose the rules, I set up the page)</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A 15-minute walkthrough: how to add a product and handle an order</span></li>
+            </ul>
+            <p class="idea-note">You open the payment account in your own name, and its fees (and any Shopify plan) are paid by you, like your domain. I never handle your customers' money.</p>
+          </div>
           <p class="idea-free"><strong>Your idea stays yours.</strong> You don't pay for the idea. You pay for the work: the name, logo, page and guide. Talking it through first is free.</p>
-          <p class="idea-note">Apps, logins, online stores and payment systems aren't included. Ask and I'll quote them separately or tell you honestly if I can't help.</p>
+          <p class="idea-note">Apps, logins and custom payment systems aren't included. Ask and I'll quote them separately or tell you honestly if I can't help.</p>
           <div class="hero-ctas">
             <a class="btn" href="#contact">
               <svg aria-hidden="true"><use href="#i-mail"/></svg>Tell me your idea
@@ -1127,7 +1141,7 @@
         </details>
         <details data-for="business">
           <summary>What exactly is included?</summary>
-          <div class="answer"><p>Before I start, I write down exactly what's in your package and you agree to it. No surprises on either side.</p><p>Online stores, apps, logins and payment systems aren't included. If you need one, ask and I'll quote it separately or tell you honestly if I can't help.</p></div>
+          <div class="answer"><p>Before I start, I write down exactly what's in your package and you agree to it. No surprises on either side.</p><p>Apps, logins and custom payment systems aren't included. If you need one, ask and I'll quote it separately or tell you honestly if I can't help. Want to sell online? See the <a href="#online-shop">Online Shop add-on, +$150</a>.</p></div>
         </details>
         <details data-for="business">
           <summary>Is the demo really free?</summary>
@@ -1151,7 +1165,7 @@
         </details>
         <details data-for="idea">
           <summary>Can you build my app or online store too?</summary>
-          <div class="answer"><p>Not as part of Idea Launch. Apps, logins, online stores and payment systems aren't included.</p><p>Ask anyway. I'll quote it separately, or tell you honestly if it's more than I can take on.</p></div>
+          <div class="answer"><p>An online store, yes: add the <a href="#online-shop">Online Shop add-on for +$150</a>. You get a shop page with up to 15 products and a Buy button through your own Square, Stripe or Shopify account, so payments go straight to you.</p><p>Apps and logins aren't included. Ask anyway. I'll quote it separately, or tell you honestly if it's more than I can take on.</p><p>One thing to know: Google Maps listings are only for businesses that meet customers in person, so an online-only shop can't get one. Your website and Instagram do that job instead.</p></div>
         </details>
         <details data-for="idea">
           <summary>When and how do I pay?</summary>
