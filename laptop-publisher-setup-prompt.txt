@@ -1,0 +1,25 @@
+Set up WeeekOne's laptop publisher on this Windows laptop. The founder asked for it: "through Playwright, by opening my Google, typing YouTube and posting the videos, same for Insta."
+
+Daily list (public JSON, refreshed daily by the cloud publisher):
+https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/queue.json
+Each item has: id, platform ("youtube" or "instagram"), when (America/Toronto), video URL. YouTube items also have: cover, title, description, tags, madeForKids, alteredContent, category, visibility. Instagram items also have: caption, aiLabel.
+
+1. In C:\WeeekOne\publisher: install Node LTS if missing, then: npm init -y; npm i playwright. Use the installed Google Chrome (channel 'chrome').
+
+2. Write post.js. Each run it should:
+   - Download queue.json and skip ids already in done.json.
+   - Post at most 1 item: the oldest one whose 'when' has passed. Download its video and cover to a temp folder.
+   - Use chromium.launchPersistentContext('C:\\WeeekOne\\chrome-profile', {channel:'chrome', headless:false}). This is a dedicated Chrome profile that the founder signs into once.
+   - YouTube: go to studio.youtube.com, then Create > Upload videos > choose the file. Fill in the title, the description and the thumbnail (cover). Pick "No, it's not made for kids". Open Show more: Altered content = Yes, add the tags, set the category. Set Visibility to Public and Publish. Save the link.
+   - Instagram: go to instagram.com, then Create (+) > Post > choose the video (pick Reels if asked). Keep the original crop > Next > Next. Paste the caption. Turn on "Add AI label" if Instagram offers it (under Advanced settings). Share, then wait for "Your reel has been shared".
+   - Wait 1–3 random seconds between steps. Find buttons by their role or visible text (getByRole/getByText), not by CSS.
+   - After a successful post: add {id, link, time} to done.json and log.txt, and save a screenshot to shots\<id>.png.
+   - SAFETY: NEVER type a password, email, phone number or code. If a sign-in screen, "verify it's you", captcha, "suspicious activity" or "action blocked" page appears: STOP, take a screenshot, write it to log.txt, and show a Windows popup saying "WeeekOne publisher stopped: please check Instagram/YouTube".
+
+3. First run, with the founder watching: run post.js. When the dedicated Chrome window opens, the founder signs in to YouTube (the WeeekOne channel) and Instagram (weeek.one) themselves. Then post the first item that's due (video 4). Fix the selectors until it works. Show a screenshot and get the founder's yes before the first Publish/Share click.
+
+4. Windows Task Scheduler task "WeeekOne publisher": run `node C:\WeeekOne\publisher\post.js` daily at 17:05, 18:35, 19:20 and 20:05, only when the user is logged on, with "Wake the computer to run this task" on.
+
+5. When done, tell the founder: the links of what was posted, where the log is, and how to stop it (disable the task).
+
+Don't change anything else on the computer, and don't automate any other accounts.
