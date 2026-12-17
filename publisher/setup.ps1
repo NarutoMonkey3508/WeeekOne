@@ -19,7 +19,7 @@ Write-Host "3/5 Downloading the publisher and installing Playwright..." -Foregro
 Invoke-WebRequest 'https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/publisher/post.js' -OutFile "$dir\post.js"
 if (-not (Test-Path "$dir\package.json")) { & npm init -y | Out-Null }
 & npm install playwright@1 --no-audit --no-fund
-Write-Host "4/5 Sign in: a Chrome window opens. Sign in to YouTube (WeeekOne) and Instagram (weeek.one) YOURSELF, then come back here and press Enter." -ForegroundColor Yellow
+Write-Host "4/5 Sign in: a normal Chrome window opens. Sign in to YouTube (WeeekOne) and Instagram (weeek.one) YOURSELF, close that Chrome window, then press Enter here." -ForegroundColor Yellow
 & $node "$dir\post.js" --login
 Write-Host "5/5 Scheduling daily runs at 17:05, 18:35, 19:20, 20:05..." -ForegroundColor Cyan
 $action = New-ScheduledTaskAction -Execute $node -Argument "`"$dir\post.js`"" -WorkingDirectory $dir

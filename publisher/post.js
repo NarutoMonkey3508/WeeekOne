@@ -92,15 +92,24 @@ async function instagram(page, it, dl, confirm) {
   return 'shared on instagram.com/weeek.one';
 }
 
+function chromeExe() {
+  const c = [process.env.ProgramFiles + '\\Google\\Chrome\\Application\\chrome.exe', (process.env['ProgramFiles(x86)'] || '') + '\\Google\\Chrome\\Application\\chrome.exe', (process.env.LOCALAPPDATA || '') + '\\Google\\Chrome\\Application\\chrome.exe'];
+  return c.find(f => fs.existsSync(f));
+}
+
 (async () => {
+  if (flag('--login')) {
+    // Sign-in happens in a NORMAL Chrome window (not controlled by Playwright), because Google refuses
+    // sign-in inside automated browsers. The founder signs in themselves; later runs reuse this profile.
+    const exe = chromeExe(); if (!exe) { console.log('Google Chrome not found. Install Chrome and run again.'); return; }
+    const { spawn } = require('child_process');
+    spawn(exe, ['--user-data-dir=' + PROFILE, '--no-first-run', 'https://accounts.google.com/ServiceLogin?continue=https://studio.youtube.com', 'https://www.instagram.com/accounts/login/'], { detached: true, stdio: 'ignore' }).unref();
+    await ask('A normal Chrome window opened. Sign in to Google/YouTube (WeeekOne channel) and Instagram (weeek.one) yourself, tick "remember me", then CLOSE that Chrome window completely and press Enter here... ');
+    log('login step done'); return;
+  }
   const ctx = await chromium.launchPersistentContext(PROFILE, { channel: 'chrome', headless: false, viewport: { width: 1366, height: 860 } });
   const page = ctx.pages()[0] || await ctx.newPage();
   try {
-    if (flag('--login')) {
-      await page.goto('https://studio.youtube.com'); const p2 = await ctx.newPage(); await p2.goto('https://www.instagram.com/');
-      await ask('Sign in to YouTube (WeeekOne channel) and Instagram (weeek.one) in this Chrome window yourself. Press Enter here when both are signed in... ');
-      log('login step done'); return;
-    }
     const q = JSON.parse(await get(QUEUE)); const done = fs.existsSync(DONE) ? JSON.parse(fs.readFileSync(DONE, 'utf8')) : [];
     const ids = new Set(done.map(d => d.id)); const now = torontoNow();
     let it = val('--id') ? q.items.find(i => i.id === val('--id')) : q.items.filter(i => !ids.has(i.id) && new Date(i.when) <= now).sort((a, b) => a.when.localeCompare(b.when))[0];
