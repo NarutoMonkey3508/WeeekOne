@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:10Z",
+ "updated": "2026-12-20",
  "note": "Posted by weeekone-publisher through Composio. One reel per run, oldest due first. Before posting, check the last 15 Instagram posts and skip any item already live (Metricool may have posted it). Dec 17 only: if Metricool's 17:05 reel (r25) is already live at the 17:07 run, Metricool still works: post no reels via Composio that day. Reels: pass the item's 'cover' as cover_url in INSTAGRAM_POST_IG_USER_MEDIA (never let Instagram pick the blank first frame).",
  "items": [
   {
@@ -274,6 +274,15 @@
    "aiLabel": true,
    "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r43.jpg",
    "caption": "If your shop has reviews, search it on Google right now 🔍\nIf you see \"Claim this business\", nobody has claimed your listing yet, so you can't reply to those reviews. When we scanned Markham shops this month we found listings with over a hundred reviews that still said it.\n\nComment PREVIEW 👇 and we'll check your listing for free.\n\n▶ Watch the full video on our YouTube channel: search \"WeeekOne\" (\"If Your Shop Has Great Reviews But Nobody Calls, Watch This\").\nFollow @weeek.one for more. Bella's cupcake shop is a made-up example. Benny's voice is an AI clone of the founder's voice. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #googlebusinessprofile #localbusiness"
+  },
+  {
+   "id": "r44",
+   "platform": "instagram",
+   "when": "2026-12-22T19:30",
+   "video": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/r44.mp4",
+   "caption": "If you post reels and nobody watches, check your first second 👀\nThese are our own Instagram insights. Our reels that opened on a slow or empty frame were swiped away by 66–88% of viewers in the first 3 seconds. The ones that opened on a full scene with the hook on screen: 34–46%. Same account, same week.\n\nThe fix: open on the full picture, say the problem in the first second, no slow build-in.\n\nComment PREVIEW 👇 and we'll make your shop a free preview site.\nFollow @weeek.one, we post what we learn from our own numbers. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #instagramreels #contentcreator",
+   "aiLabel": true,
+   "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r44.jpg"
   }
  ],
  "note_7steps": "Dec 19: r25-r26 re-cut to follow video 6's steps: captions above Instagram's bottom overlay (step 7), cover slam in the first 0.4 s (step 4), first caption line 'If you...' (step 2).",
