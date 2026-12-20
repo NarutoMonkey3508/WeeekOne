@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:50Z",
+ "updated": "2026-12-20T19:10Z",
  "note": "Posted by weeekone-publisher through Composio. One reel per run, oldest due first. Before posting, check the last 15 Instagram posts and skip any item already live (Metricool may have posted it). Dec 17 only: if Metricool's 17:05 reel (r25) is already live at the 17:07 run, Metricool still works: post no reels via Composio that day. Reels: pass the item's 'cover' as cover_url in INSTAGRAM_POST_IG_USER_MEDIA (never let Instagram pick the blank first frame).",
  "items": [
   {
@@ -247,6 +247,33 @@
    "caption": "If a customer asks for your website and you say \"just check our Instagram\"… 🙃\nBenny shows Bella the 3 steps. Do not do step 3.\n\n(Or just get a website. We set them up in one week. Comment WEBSITE and we'll make you a free preview.)\n\nFollow @weeek.one for more. Bella, Maple Café and everyone in it are made up. Benny's voice is an AI clone of the founder's voice. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #websitedesign #localbusiness",
    "aiLabel": true,
    "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r40.jpg"
+  },
+  {
+   "id": "r41",
+   "platform": "instagram",
+   "when": "2026-12-21T17:35",
+   "video": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/r41.mp4",
+   "aiLabel": true,
+   "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r41.jpg",
+   "caption": "If you own a garage or any shop people call, which one would YOU call? 🔧\nSaturday morning, the car goes clunk, you search \"mechanic near me\". Garage 1 has five stars but no website. Garage 2 has four stars and a site with prices, hours and a call button. Most people tap the one that looks ready.\n\nComment PREVIEW 👇 and we'll build your shop a free preview first. Starter is $150, half price for our first 3 shops.\n\nFollow @weeek.one for more. Both garages are made-up examples. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #autorepair #localbusiness"
+  },
+  {
+   "id": "r42",
+   "platform": "instagram",
+   "when": "2026-12-22T17:30",
+   "video": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/r42.mp4",
+   "aiLabel": true,
+   "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r42.jpg",
+   "caption": "If you close on Boxing Day, check your Google hours today 📅\nGoogle can't read the sign on your door. If it says you're open on Dec 26 and the door is locked, that's how one-star reviews happen. The fix is called special hours, and it takes a minute.\n\nComment PREVIEW 👇 and we'll check your Google listing for free.\n\n▶ Watch the full video on our YouTube channel: search \"WeeekOne\" (\"If Your Shop Has Great Reviews But Nobody Calls, Watch This\").\nFollow @weeek.one for more. Bella's cupcake shop is a made-up example. Benny's voice is an AI clone of the founder's voice. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #googlebusinessprofile #boxingday"
+  },
+  {
+   "id": "r43",
+   "platform": "instagram",
+   "when": "2026-12-22T18:30",
+   "video": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/r43.mp4",
+   "aiLabel": true,
+   "cover": "https://raw.githubusercontent.com/NarutoMonkey3508/WeeekOne/media-tmp/q/cover-r43.jpg",
+   "caption": "If your shop has reviews, search it on Google right now 🔍\nIf you see \"Claim this business\", nobody has claimed your listing yet, so you can't reply to those reviews. When we scanned Markham shops this month we found listings with over a hundred reviews that still said it.\n\nComment PREVIEW 👇 and we'll check your listing for free.\n\n▶ Watch the full video on our YouTube channel: search \"WeeekOne\" (\"If Your Shop Has Great Reviews But Nobody Calls, Watch This\").\nFollow @weeek.one for more. Bella's cupcake shop is a made-up example. Benny's voice is an AI clone of the founder's voice. Made with AI voice and animation tools.\n\n#markham #yorkregion #smallbusinessowner #googlebusinessprofile #localbusiness"
   }
  ],
  "note_7steps": "Dec 19: r25-r26 re-cut to follow video 6's steps: captions above Instagram's bottom overlay (step 7), cover slam in the first 0.4 s (step 4), first caption line 'If you...' (step 2).",
