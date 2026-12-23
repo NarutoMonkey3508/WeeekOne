@@ -1,6 +1,6 @@
 """Puppet rig: the reference painting, cut into layers, drawn as deforming meshes. World units = reference pixels (1672x941)."""
 from engine import *
-ART = os.environ.get('ART', '/tmp/claude-0/s/489915747211/scratchpad/ref'); K = W/1672
+ART = os.environ.get('ART', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art')); K = W/1672
 _im = {}
 def art(n):
     if n not in _im:
