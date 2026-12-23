@@ -38,13 +38,12 @@ def rgb(c):
 def C(c, a=1.): r = rgb(c); return skia.Color4f(r[0], r[1], r[2], clamp(a))
 def cm(a, b, t): return mix(rgb(a), rgb(b), clamp(t))
 def P(c='#fff', a=1., w=None, blur=0, mode=None, cap=True, shader=None):
-    p = skia.Paint(AntiAlias=True, Color4f=C(c, a))
+    p = skia.Paint(AntiAlias=True, Color4f=C(c, a)) if shader is None else skia.Paint(AntiAlias=True, Color4f=C(c, a), Shader=shader)      # setShader() re-encodes the whole texture: 100 ms
     if w is not None:
         p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w)
         if cap: p.setStrokeCap(skia.Paint.kRound_Cap); p.setStrokeJoin(skia.Paint.kRound_Join)
     if blur: p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
     if mode: p.setBlendMode(mode)
-    if shader is not None: p.setShader(shader)
     return p
 PLUS, MUL, SCR, OVER = skia.BlendMode.kPlus, skia.BlendMode.kMultiply, skia.BlendMode.kScreen, skia.BlendMode.kOverlay
 def lin(p0, p1, cols, pos=None):
@@ -171,7 +170,7 @@ class Frame:
             s.surf = skia.Surface(1, 1); s.gsurf = skia.Surface(1, 1); s.c = s.surf.getCanvas(); s.g = s.gsurf.getCanvas(); s.c.clipRect(skia.Rect.MakeEmpty()); s.g.clipRect(skia.Rect.MakeEmpty())
     def begin(s, n, N, mute=False):
         s.n, s.N, s.t, s.p = n, N, n/FPS, n/max(1, N-1)
-        s.t2 = (n//2*2)/FPS                    # characters move on twos
+        s.t2 = n/FPS                            # full-rate character motion
         s.new = n == 0; s.caps = []; s.barh = 0; s.occ = 0.; s.post = dict(glow=1., grain=1., vig=.35)
         for c in (s.c, s.g): c.restoreToCount(1); c.save()
         s.c.clear(skia.ColorBLACK); s.g.clear(skia.ColorBLACK)
@@ -252,7 +251,7 @@ class Frame:
             if g.any():
                 k = SC/2; small = cv2.resize(g, (PW//8, PH//8), interpolation=cv2.INTER_AREA).astype(np.float32)
                 g1 = cv2.GaussianBlur(g, (0, 0), 3.2*k+.01).astype(np.float32)
-                b = cv2.GaussianBlur(small, (0, 0), 7*k)*.75+cv2.GaussianBlur(small, (0, 0), 26*k)*.95
+                b = cv2.GaussianBlur(small, (0, 0), 7*k)*.80+cv2.GaussianBlur(small, (0, 0), 26*k)*.95+cv2.resize(cv2.GaussianBlur(cv2.resize(small, (PW//32, PH//32), interpolation=cv2.INTER_AREA), (0, 0), 20*k), (PW//8, PH//8))*.55
                 b = cv2.resize(b, (PW//4, PH//4), interpolation=cv2.INTER_LINEAR)+g1*.55
                 b = cv2.resize(np.clip(b*o['glow'], 0, 255).astype(np.uint8), (PW, PH), interpolation=cv2.INTER_LINEAR)
                 if s.barh: q = int(s.barh*SC); b[:q] = 0; b[-q:] = 0
@@ -260,6 +259,8 @@ class Frame:
         if o.get('sat') is not None:
             g = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); a = cv2.addWeighted(a, o['sat'], g, 1-o['sat'], 0)
         q = int(s.barh*SC); keep = (a[:q].copy(), a[-q:].copy()) if q else None      # captions stay clean
+        if o.get('shock'): a = shock(a, o['shock'], q)
+        if o.get('grade', 1): a = cv2.LUT(a, GRADE)
         if o.get('impact'):                      # two-tone impact frame
             m = o['impact']; g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY); th = o.get('ith') or min(190, max(34, float(np.median(g[::8, ::8]))*1.22+15))
             g = np.clip((g.astype(np.int16)-th)*9+128, 0, 255).astype(np.uint8)
@@ -282,6 +283,16 @@ class Frame:
         if o.get('fade'): a = cv2.convertScaleAbs(a, alpha=1-clamp(o['fade']))
         if o.get('grain'): a = cv2.subtract(cv2.add(a, grain(s.n, 0)), grain(s.n, 1))
         return a
+def _grade():      # filmic contrast, indigo blacks, clean neon highlights. BGR
+    x = np.linspace(0, 1, 256); s = x*x*(3-2*x); L = np.zeros((256, 1, 3), np.uint8)
+    for i, (lift, g, k) in enumerate(((.040, .90, .30), (.004, 1.06, .42), (.016, .98, .38))): v = x**g; L[:, 0, i] = np.clip((lift*(1-x)**3+(1-k)*v+k*s)*255+.5, 0, 255)
+    return L
+GRADE = _grade()
+def shock(a, ws, bar=0):
+    """refracting shockwaves: (x, y, radius, width, strength) in design units"""
+    w, h = W//8, H//8; y, x = np.mgrid[0:h, 0:w].astype(np.float32)*8+4; dx = np.zeros((h, w), np.float32); dy = dx.copy()
+    for cx, cy, r, wd, k in ws: u, v = x-cx, y-cy; d = np.hypot(u, v)+1e-3; q = (d-r)/wd; b = -k*q*np.exp(-q*q)*2.3; dx += u/d*b; dy += v/d*b
+    mx = cv2.resize((x+dx)*SC-.5, (PW, PH), interpolation=cv2.INTER_LINEAR); my = cv2.resize((y+dy)*SC-.5, (PW, PH), interpolation=cv2.INTER_LINEAR); my = np.clip(my, bar, PH-1-bar) if bar else my; return cv2.remap(a, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 _vig = {}
 def vignette(k):
     if k not in _vig:

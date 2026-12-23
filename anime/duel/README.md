@@ -2,16 +2,18 @@
 
 Source for a five-minute 3840×2160, 24 fps animated duel. A single reference picture is cut into
 layers (two characters, sky, clouds, pagoda, trees, torii, lanterns), rigged, and animated with
-drawn effects: cel flames, sword arcs, claw rakes, impact frames, petals, lightning.
+procedural light effects: plasma orbs, neon flames, sword arcs, sky vortices, a galaxy that tears
+across the scene, drifting glass, ink-splash cuts, refracting shockwaves, petals, lightning.
 
 | File | What it does |
 | --- | --- |
-| `engine.py` | Canvas, textures, post effects, impact frames, captions |
+| `engine.py` | Canvas, textures, bloom, colour grade, shockwave refraction, impact frames, captions |
 | `rig.py` | Character rigs, camera, layered background |
-| `fx.py` | Flames, slashes, shock rings, sparks, petals, lightning |
+| `fx.py` | Flames, orbs, vortex, galaxies and the sky tear, glass shards, ink cuts, slashes, petals, lightning |
 | `base.py` | Shot list, shared staging helpers |
 | `film_a.py`, `film_b.py` | The 33 shots and their sound cues |
 | `score.py` | Music and sound effects, timed from the same cues |
+| `rim_light.py` | Bakes the neon edge light into the character layers (already applied in the zip) |
 | `render.py` | Stills and the full render (4 processes, resumable) |
 
 The artwork layers are not in this repository because it is public. Put the `.webp` files from the

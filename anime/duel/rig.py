@@ -50,11 +50,11 @@ def mooncam(X=960, Y=540, z=3., r=0., sx=0., sy=0., x=836, y=470.5):      # tilt
     c = Cam(x, y, z, r); mx, my, _ = moonpos(c); return Cam(x, y, z, r, sx, sy, X-mx, Y-my)
 def scene(f, cam, t=None, tint=None, dim=1., red=0., lamps=1., moonc=None, skip=(), drift=6., lampred=0.):
     """whole background with parallax. red: 0..1 blood-moon grade. lamps: float or list per lamp."""
-    t = f.t if t is None else t; q = mix((1, 1, 1), (1.25, .42, .50), red); dk = 1.
+    t = f.t if t is None else t; q = mix((.80, .84, 1.14), (.98, .36, .84), red); dk = 1.
     if dim < 1: dk = dim
     else: q = tuple(v*dim for v in q)
     if tint: q = tuple(a*b for a, b in zip(q, rgb(tint)))
-    cf = (None if q == (1, 1, 1) else (q, 1-.25*red)) if red in (0, 1) else tintf(q, sat=1-.25*red)
+    cf = (None if False else (q, 1-.25*red)) if red in (0, 1) else tintf(q, sat=1-.25*red)
     layer(f, cam, 'sky', cf); mq = cm(moonc or '#ffffff', '#ff2a30', red); x, y, r = moonpos(cam); lk = min(1, 150/r); f.soft(x, y, r*3.4, cm('#8fa6ff', '#ff1428', red), .55*dim*lk)
     layer(f, cam, 'moon', tintf(tuple(v*min(1, dim*1.25) for v in mq))); f.g.drawCircle(x, y, r, P(mq, .30*dim*lk**1.5, mode=PLUS))
     for n, sp in (('cloud', drift), ('far', 0), ('mid', 0), ('near', 0)):
@@ -78,7 +78,7 @@ def blurset(red=0):
     if red not in _bl:
         s_ = skia.Surface(W//2, H//2); g = Frame.__new__(Frame); g.surf = s_; g.c = s_.getCanvas(); g.c.scale(.5, .5); g.gsurf = skia.Surface(8, 8); g.g = g.gsurf.getCanvas(); g.n = 0; g.t = 0
         cam = Cam(836, 470, .72)
-        for n in ('sky', 'moon', 'cloud', 'far', 'mid', 'near'): layer(g, cam, n, tintf((1.25, .42, .5)) if red else None)
+        for n in ('sky', 'moon', 'cloud', 'far', 'mid', 'near'): layer(g, cam, n, tintf((.98, .36, .84) if red else (.80, .84, 1.14)))
         a = cv2.GaussianBlur(s_.toarray(colorType=skia.kRGBA_8888_ColorType), (0, 0), 9); a[..., 3] = 255; _bl[red] = img_from(a)
     return _bl[red]
 def bokeh(f, dx=0., dy=0., z=1.25, tint=None, red=0, a=1.):
@@ -92,6 +92,10 @@ def level(n, k):      # texture pyramids: 4, 2, 1 px per unit
     if (n, k) not in _lv:
         a = np.load(f'{ART}/T_{n}.npy') if k == 4 else level(n, k*2); a = a if k == 4 else cv2.resize(a, (a.shape[1]//2, a.shape[0]//2), interpolation=cv2.INTER_AREA); _lv[(n, k)] = np.ascontiguousarray(a)
     return _lv[(n, k)]
+_rm = {}; RIM = [1.]
+def rimtex(n):
+    if n not in _rm: _rm[n] = np.ascontiguousarray(np.load(f'{ART}/G_{n}.npy'))
+    return _rm[n]
 def aff(c=(0, 0), a=0., sx=1., d=(0, 0)):      # rotate+scale about c, then shift
     k, q = cos(a)*sx, sin(a)*sx; return np.array([[k, -q, c[0]-k*c[0]+q*c[1]+d[0]], [q, k, c[1]-q*c[0]-k*c[1]+d[1]], [0, 0, 1.]])
 def mesh(f, n, soft, cf=None, a=1., A=None, sil=None, occ=1.):
@@ -109,7 +113,10 @@ def mesh(f, n, soft, cf=None, a=1., A=None, sil=None, occ=1.):
     if sil is not None: pt.setColorFilter(skia.ColorFilters.Blend(C(sil).toColor(), skia.BlendMode.kSrcIn))
     elif cf is not None: pt.setColorFilter(cf)
     f.c.save(); f.c.resetMatrix(); f.c.drawImage(skia.Image.fromarray(im, colorType=skia.kRGBA_8888_ColorType, copy=False), X0, Y0, skia.SamplingOptions(), pt); f.c.restore()
-    if occ: sm = np.zeros((max(1, h_//4), max(1, w_//4), 4), np.uint8); sm[..., 3] = cv2.resize(im[::2, ::2, 3], (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_AREA); f.g.save(); f.g.resetMatrix(); f.g.drawImageRect(img_from(sm), skia.Rect.MakeXYWH(X0/4, Y0/4, w_/4, h_/4), LINEAR, P(a=occ*a)); f.g.restore()
+    if occ:
+        sm = np.zeros((max(1, h_//4), max(1, w_//4), 4), np.uint8)
+        if sil is None: gq = cv2.remap(rimtex(n), cv2.resize(mp, (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_NEAREST)/k, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); sm[..., :3] = gq*RIM[0]
+        sm[..., 3] = cv2.resize(im[::2, ::2, 3], (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_AREA); sm[..., :3] = np.minimum(sm[..., :3], sm[..., 3:]); f.g.save(); f.g.resetMatrix(); f.g.drawImageRect(img_from(sm), skia.Rect.MakeXYWH(X0/4, Y0/4, w_/4, h_/4), LINEAR, P(a=occ*a)); f.g.restore()
 def ap(A, p): p = np.asarray(p, float); return p @ A[:2, :2].T+A[:2, 2]
 def flut(p, t, amp, k=.035, w=6., dx=1., dy=.35, ph=0.):      # travelling cloth wave
     s = np.sin(p[:, 0]*k*.7+p[:, 1]*k-t*w+ph)*.65+np.sin(p[:, 1]*k*1.9-p[:, 0]*k*.5-t*w*1.63+ph*2)*.35; return np.stack([s*amp*dx, s*amp*dy], 1)
